@@ -23,7 +23,8 @@ patient_ids = ["G-06", "G-04", "G-05", "G-01", "G-02","G-03", "EL030","EL033","E
 # (picture naming only) left this list with the move to the 03_ERSP tree - neither can enter
 # a three-condition cohort, and the new tree is built for the cohort only. Their presets
 # and bad lists below stay; their 04_ersp_LM* outputs stay as they were.
-patient_ids = ["G-06", "G-04", "G-01","G-02", "G-03", "EL030","EL031","EL033","EL034","EL035","EL036","EL037","EL038","EL040","EL042","EL043","EL045","EL046","EL048", "EL051","EL052","PAT_3455","PAT_2868","PAT_3066", "PAT_3390","PAT_3415","PAT_3965","PAT_3975","PAT_3780","PAT_6953","PAT_1327"]
+patient_ids = ["G-06", "G-04", "G-01","G-02", "G-03", "EL030","EL031","EL033","EL034","EL035","EL036","EL037","EL038","EL040","EL042","EL043","EL045","EL046","EL048", "EL051","EL052","EL056","PAT_3455","PAT_2868","PAT_3066", "PAT_3390","PAT_3415","PAT_3965","PAT_3975","PAT_3780","PAT_6953","PAT_1327",
+               "PAT_6717"]   # PAT_6717: new HUG patient of 2026-11-16 (Lora), see RAW_CONCAT and WHOLE_CAR_PATIENTS
 
 block_name  = "LM"
 conditions_expected = ("picture", "audio", "reading")
@@ -62,7 +63,17 @@ GRID_CAR_PATIENTS = {"EL044"}
 # this set 140 writes "_CAR_" files instead of "_WM_" ones; both land in the same patient
 # folder and are told apart by that tag, so do not run 142 --delete between a CAR run and
 # a WM one - it would take the older set as stale.
-WHOLE_CAR_PATIENTS = {"EL031"} #set()   # EL052 until 2026-09-29: its Lookup had no plugged WM contact; its BIDS TSV has 29
+# PAT_6717 (2026-11-16, Lora): recorded today and not localised yet - there is no electrodes
+# table, so no contact can be named white matter and the WM route has nothing to use. Whole-
+# recording average until the anatomy exists; then take it out of this set and rerun (its
+# files go from "_CAR_" to "_WM_", see the note on 142 --delete above). The id is matched as
+# the --patient argument is typed: PAT_6717.
+# PAT_3975 was here on the evening of 2026-11-19 (Lora: "rerun PAT_3975 with CAR"; the 17:46
+# run, mean of 141 contacts) and LEFT THE SET the same evening ("then i will rerun wm
+# rereferencing"): back to the manual white-matter reference, with a longer list
+# (MANUAL_WM_CHANNELS). The "_CAR_" files of that run sit beside the "_WM_" ones until
+# 152 --delete, which removes whatever is not the route of the last run.
+WHOLE_CAR_PATIENTS = {"EL031", "PAT_6717", "EL056"} #set()   # EL056 (Lora, 2026-11-19): CAR so every contact gets an ERSP, the 34 Lookup-WM ones included   # EL052 until 2026-09-29: its Lookup had no plugged WM contact; its BIDS TSV has 29
 EL_GRID_KEEP_PREFIXES = {"EL044": ("P", "p", "T")}
 # EL depth patients whose contacts are NOT named the Bern way (shaft_L1 / shaft-L1): the EL
 # name filter keeps a name only when it has an underscore or a dash, which for EL031 kept
@@ -183,7 +194,26 @@ bad_channels_manual = {
                  # contacts away from IAG1-4 and IMD16-18, so anything shaft-wide here is
                  # still inside the mean through those three.
                  "AG6", *[f"IAG{i}" for i in range(1, 5)],
-                 *[f"IMD{i}" for i in range(16, 19)]],
+                 *[f"IMD{i}" for i in range(16, 19)],
+                 # 2026-11-19 (Lora, "remove all AG channels"): the rest of the AG shaft, so no AG contact
+                 # is left (AG1-6 were already out). None of the six is a reference contact.
+                 *[f"AG{i}" for i in range(7, 13)],
+                 # 2026-11-19, later (Lora): five more. CPG3 is also in MANUAL_WM_CHANNELS (9.1 mm from
+                 # cortex, the 4th deepest white-matter contact of the patient): bad-listed, it is dropped
+                 # before any reference, like CPD2 and CPD3 (see the note at that list).
+                 "FOG1", "FOD2", "CPG1", "CPG2", "CPG3",
+                 # 2026-11-25 (Lora, "must plus safe"): discharges that SURVIVE the white-matter subtraction
+                 # (probes/probe_baseline_events.py + scratch wmref_event_scan.py, audio): the rest of HAD (9-12),
+                 # HAG (4-12; HAG6 was a reference contact and kept 0.09 / s), PHD (7-12), PHG (3-12), IAG5 and
+                 # IAD3-5. The 20 reference contacts see the spikes as recorded through the amplifier reference;
+                 # on far contacts the subtraction cancels them (< 0.01 / s left), so the reference injects nothing.
+                 *[f"HAD{i}" for i in range(9, 13)], *[f"HAG{i}" for i in range(4, 13)],
+                 *[f"PHD{i}" for i in range(7, 13)], *[f"PHG{i}" for i in range(3, 13)],
+                 "IAG5", "IAD3", "IAD4", "IAD5",
+                 # 2026-11-26 (Lora): IAG14. Not one of the 19 white-matter reference contacts of the 11-25
+                 # run (the MANUAL list minus the bad-listed CPD2 / CPD3 / CPG3 / HAG6), so the other 83
+                 # cubes do not move; its 24 products of the 20:52 run were deleted the same day.
+                 "IAG14"],
     # 2026-10-02 (Lora). The photodiode channel she also named for PAT_3455 (and PAT_3415)
     # is not a contact and is not data, but its ERSP and HFA figures are kept as a trigger
     # check: 140 carries it as a figures-only channel (no cube, no score rows, no Signal).
@@ -212,7 +242,21 @@ bad_channels_manual = {
                  "OPD1", "PHD1",                             # 1.87x, 1.71x sd
                  "CPD2", "CPD9", "CPD10", "CPD11", "CPD12",  # wm-rh-supramarginal / -posteriorcingulate
                  "OPD5",                                     # wm-rh-postcentral
-                 "TSP4", "TSP5", "TSP6"],                    # wm-rh-superiortemporal
+                 "TSP4", "TSP5", "TSP6",                     # wm-rh-superiortemporal
+                 # 2026-11-18 (Lora, from the HFA trial rasters of the 11-18 run): no task response
+                 # or shared bursts only; CPD1 and the whole AD / PHD shafts, IMD10
+                 "CPD1", "IMD10", "AD2", "AD3", "AD4", "AD5", "AD6",
+                 "PHD2", "PHD3", "PHD4", "PHD5", "PHD6", "PHD7", "PHD8",
+                 # 2026-11-25 (Lora: "remove the PAT_3455 electrodes in ad had and other channels with
+                 # similar stuff"): the pre-stimulus broadband level (probes/probe_reference_hf.py and
+                 # probe_baseline_events.py: continuous 100-400 Hz, shared along the shafts, no spikes).
+                 # Rule = cube mid-trial > 170 Hz level <= -1.0 dB (the level of AD7 / AD8), 24 contacts:
+                 # the rest of AD and HAD, and the same on HPD, PHD, TOD, TSP, OTD. The nine reference
+                 # contacts carry it too (each -0.7 .. -1.9 dB against the other eight) and stay: with
+                 # them out there is no white-matter reference left.
+                 "AD7", "AD8", "HAD2", "HAD3", "HAD4", "HAD5", "HAD6", "HAD7", "HAD8",
+                 "HPD3", "HPD8", "HPD9", "HPD10", "PHD9", "PHD10", "TOD2", "TOD4", "TOD12",
+                 "TSP1", "TSP2", "TSP7", "TSP8", "OTD4", "OTD5"],
     "PAT_3390": ["PHG12"],
     # PAT_3965, 2026-10-02: cmd12 was one of the 44 white-matter reference contacts. In the raw
     # TRC it is cmd11's twin (already listed): SD 356 uV against a median of 73, 60-390 Hz floor
@@ -223,7 +267,22 @@ bad_channels_manual = {
     # band. The reference stays at 43 contacts.
     "PAT_3965": ["cmd11", "y1", "y2", "y3", "y4", "cmd12",
                  "had2",   # 2026-10-13 (Lora, from 148): 5.9x broadband
-                 "had1", "had3", "had4", "ad1", "ad2", "ad3", "ad4", "ad5", "cmd1", "cmd2", "cmd3", "cmd4"],
+                 "had1", "had3", "had4", "ad1", "ad2", "ad3", "ad4", "ad5", "cmd1", "cmd2", "cmd3", "cmd4",
+                 # 2026-11-25 (Lora, from probes/probe_reference_hf.py + probe_common_hf.py): a trial-locked
+                 # broadband (100-400 Hz) bump sits in the pre-stimulus window of every trial, shared by the
+                 # whole montage and strongest toward the skull on the temporal depth shafts (as recorded:
+                 # ad6 -1.6 ... ad10 -2.3 dB, had5 -1.3 ... had10 -1.7, cad10-12 -1.2 ... -1.6, imd12 -1.2;
+                 # the reference contacts ad9 -2.7, had7 -2.1, hag7 -2.0 carried it at twice the montage
+                 # level). Muscle, not brain; it made v17 type "broadband down" (61 of its 164 electrodes).
+                 # The whole ad and had shafts leave the data and the reference, hag7 leaves the reference.
+                 "ad6", "ad7", "ad8", "ad9", "ad10", "had5", "had6", "had7", "had8", "had9", "had10",
+                 "hag7", "cad10", "cad11", "cad12", "imd12",
+                 # 2026-11-26 (Lora): the whole ag shaft. ag5-10 made the reading "negative network" of
+                 # the 11-25 run (montage-referenced HG over the stimulus period -1.4 dB on average; -2.9 dB
+                 # in the third of the trials with the loudest 150-400 Hz pre-stimulus window, -0.5 .. -0.7
+                 # in the quietest third). None of the ten is among the 39 white-matter reference contacts
+                 # of the 11-25 run, so dropping them leaves the other 135 cubes unchanged.
+                 "ag1", "ag2", "ag3", "ag4", "ag5", "ag6", "ag7", "ag8", "ag9", "ag10"],
                  # 2026-10-16 (Lora): seizure / ictal activity on had1-4, ad1-5, cmd1-4. cmd3 was a WM
                  # reference contact of the 10-05 run (leaves the reference at the next run); cmd1 is
                  # not in the recording's montage.
@@ -290,7 +349,10 @@ bad_channels_manual = {
                  "HAG1", "HAG3", "HAG4", "HAG5", "HAG6", "HAG7", "HAG8", "HAG9", "HAG10", "HAG11", "HAG12",
                  # 2026-10-16 (Lora): the whole HAG shaft. HAG5 was a WM reference contact of the 10-12 run;
                  # listed here it leaves the reference at the next run.
-                 "AG4", "AG5", "AG6", "AG7", "AG9", "AG10"],   # 2026-10-16 (Lora): AG4-10 (AG8 above)
+                 "AG4", "AG5", "AG6", "AG7", "AG9", "AG10",    # 2026-10-16 (Lora): AG4-10 (AG8 above)
+                 # 2026-11-25 (Lora: "remove the whole shafts"): the rest of AG. probes/probe_baseline_events.py:
+                 # the AG7-10 / HAG1-4 discharges (0.9-1.2 / s, 2-5x rarer mid-trial) reach AG1-3 at 0.3-0.6 / s.
+                 "AG1", "AG2", "AG3"],
     # PAT_6684 (G-05) on its TRC, 2026-09-13, by visual review. CAG1/CAG2 are WM contacts:
     # listing them here also keeps them out of the WM reference.
     "PAT_6684": ["FPG10", "FPG5", "FPG9", "FPG8", "FOM7", "FOM11","CAG1", "FOL8", "CAG2",
@@ -303,7 +365,8 @@ bad_channels_manual = {
              *[f"HADm{i}" for i in range(1, 13)],
              *[f"PHDm{i}" for i in range(1, 13)],
              *[f"TPDm{i}" for i in range(1, 13)],
-             *[f"FODm{i}" for i in range(1, 13)]],
+             *[f"FODm{i}" for i in range(1, 13)],
+             "AD12"],   # 2026-11-25 (Lora, "must plus safe"): noisy contact (probe_baseline_events; HF noise 0.97 vs 0.88 on its shaft)
 "PAT_6854": ["IAD1", "TBG1", "TBG2", "HAG1", "HAG2", "IAD10",
              "IMG1",  # 2026-10-12 (Lora, from 148): 13.4x HG, and it was IN the WM reference
              # 2026-10-12 (Lora, by eye on the Signal and HFA figures). Only HAD1/HAD2 stand
@@ -313,6 +376,12 @@ bad_channels_manual = {
              # other channels of this patient still carry it in their mean.
              "TBG3", "TBG4", "IPG16", "IMG2", "HAG3", "HAD1", "HAD2",
              "AG1", "AG2", "AD1", "AD2",
+             # 2026-11-25 (Lora: "remove the whole shafts"): the rest of AD, HAD, AG and HAG.
+             # probes/probe_baseline_events.py: HAG1 discharges at 0.3 / s (z 40, 2-3x rarer mid-trial),
+             # HAD1-3 rare but large (z 14-31); in bursts the field runs over both shafts end to end.
+             # AD8 and HAG5 were in the 36-contact WM reference and leave it at the next run.
+             *[f"AD{i}" for i in range(3, 10)], *[f"HAD{i}" for i in range(3, 10)],
+             *[f"AG{i}" for i in range(3, 10)], *[f"HAG{i}" for i in range(4, 10)],
              # and the microwires, 8 per bundle in the export
              *[f"HADm{i}" for i in range(1, 9)],
              *[f"ADm{i}" for i in range(1, 9)],
@@ -330,7 +399,8 @@ bad_channels_manual = {
     # the top of the axis (400 Hz, never notched), the 84.5 / 115.5 Hz pair and the 12.5 Hz
     # comb of the audio block. Dropped here it leaves the reference at 10 contacts.
     "EL048": ["EKG","pH_R13","EKG-", "aH_L1"],
-    "PAT_6619": ["CAD15"],
+    "PAT_6619": ["CAD15",
+                 "HAD9"],   # 2026-11-25 (Lora, "must plus safe"): outer-contact noise (probe_baseline_events, 0.42 / s bipolar, low z)
     # EL052: the minus poles of the chin EMG, EKG and EMG pairs. The EL aux filter knows
     # MRK/X/ECG/EX/AUDIO prefixes only, and the EL name filter keeps any name with a dash,
     # so these three survive as "leads" - they would enter the whole-recording CAR mean
@@ -347,6 +417,11 @@ bad_channels_manual = {
               "pSPL_3",
               "EKG+", "EKG-",
               *[f"aSMG_{i}" for i in range(4, 9)]],         # aSMG 4-8
+    # EL056 (2026-11-19): the aux names with a dash that pass the EL name filter; aH_L3 (isOut)
+    # comes in through LOOKUP_OUT_OF_BRAIN. No channel review yet.
+    "EL056": ["EKG-", "EMG-",
+              "FP_R9", "FP_R6", "aH_L6", "aH_L7",    # 2026-11-19 (Lora, from the first run's rasters)
+              "pOF_L11", "pOF_L12", "pOF_L13", "pCiG_L13", "pCiG_L14", "ANT_L10"],   # 2026-11-19 evening (Lora, CAR run)
     "EL052": ["Chin-", "EKG-", "EMG-",
               *[f"A_L{i}"  for i in range(9, 14)],     # A_L9-13
               *[f"A_R{i}"  for i in range(9, 14)],     # A_R9-13
@@ -359,6 +434,15 @@ bad_channels_manual = {
               # 350 Hz in every condition - an artefact contact, out of everything. The other five
               # (aI_R17/18, mI_R6/7/15) are quiet: floors 0.6-2 dB below the median, HG within 0.45 dB.
               "Pul_R16"],
+    # 2026-11-25 (Lora, "must plus safe"; probes/probe_baseline_events.py + scratch wmref_event_scan.py,
+    # audio): discharges that survive the white-matter subtraction. HAD1-2 and TMD1-8 are the generators
+    # (0.12-0.30 / s), HAD8-10 and PHD1-2 0.07-0.11, the whole AD shaft 0.04-0.10 with baseline-window
+    # rates 3-10x mid-trial; HAG and HPD are clean. Whole shafts: AD, HAD, TMD, PHD. AD6, PHD4 and PHD7
+    # were reference contacts (the 30-contact BIDS list) and leave it at this run.
+    "PAT_6953": [*[f"AD{i}" for i in range(1, 13)], *[f"HAD{i}" for i in range(1, 11)],
+                 *[f"TMD{i}" for i in range(1, 11)], *[f"PHD{i}" for i in range(1, 13)]],
+    # 2026-11-25 (Lora, "must plus safe"): small local transients on the HAG5-HAG6 pair (0.45 / s, low z).
+    "PAT_5533": ["HAG5", "HAG6"],
 }
 
 # ----------------------------------------------------------------------------
@@ -382,7 +466,7 @@ bad_channels_manual = {
 # BIDS_elec/SEEG-BERN now, so the TSV route finds them first and the Lookup entries below
 # are no longer reached. The set is left empty rather than deleted, with the dirs, so a
 # patient can be put back on the workbook route if a table ever goes missing.
-LOOKUP_ANATOMY_PATIENTS = {"EL031"}
+LOOKUP_ANATOMY_PATIENTS = {"EL031", "EL056"}
 LOOKUP_ANATOMY_DIRS = {
     # EL031 (2026-10-07): no BIDS electrodes table; Electrodes/Lookup.xlsx has the 48 lead
     # contacts under their recording names (natus), all with MNI coordinates, 8 of them
@@ -395,6 +479,10 @@ LOOKUP_ANATOMY_DIRS = {
     "EL048": r"\\nasac-m2.unige.ch\m-HumanNeuronLab\DATARAW\SEEG_EXPERIMENTS_BERN\EL048\anatomy\overview",
     "EL051": r"\\nasac-m2.unige.ch\m-HumanNeuronLab\DATARAW\SEEG_EXPERIMENTS_BERN\EL051\anatomy\raw",
     "EL052": r"\\nasac-m2.unige.ch\m-HumanNeuronLab\DATARAW\SEEG_EXPERIMENTS_BERN\EL052\anatomy\raw",
+    # EL056 (2026-11-19): no BIDS electrodes table yet; EL056_Lookup.xlsx (the Bern download's
+    # "Lookup (8).xlsx", copied here as the anatomy readme prescribes) has 116 plugged lead contacts
+    # under their recording names, 34 isWM, 1 isOut (aH_L3).
+    "EL056": r"\\nasac-m2.unige.ch\m-HumanNeuronLab\DATARAW\SEEG_EXPERIMENTS_BERN\EL056\anatomy\raw\overview",
 }
 
 # ---- WM contacts kept OUT of the reference, analysed as ordinary contacts --------
@@ -502,7 +590,28 @@ MANUAL_WM_CHANNELS = {
     # PAT_3975, and wm_indices_for_patient logs how many of the 11 it matched.
     "PAT_3975": ["CPG3", "CPG4", "CPG5", "CPG6", "CPG7",     # CPD2 taken out 2026-10-16: bad-listed (ictal), so it was dropped
                                                             # before the reference anyway ("manual list matched 10/11")
-                 "FOG3", "IAD9", "IAG8", "IMD9", "IMD10"],
+                 "FOG3", "IAD9", "IAG8", "IMD9", "IMD10",
+                 # 2026-11-19 (Lora, from the MRI crops and the ERSPs of the nine contacts of the old
+                 # gyral reference that hold white matter only within 3 mm): these four join the
+                 # reference. FreeSurfer segmentation at the contact: 123 white-matter and 0 grey-matter
+                 # voxels within 3 mm, 3.2-5.4 mm from the nearest cortex voxel. In the table they are
+                 # wm-rh-parstriangularis (FOD9), wm-rh-rostralmiddlefrontal (FOD11) and
+                 # wm-rh-supramarginal (CPD6, CPD7), and they were data until now. The reference goes
+                 # 10 -> 14, every channel changes: 140 must be re-run for PAT_3975, and the four's old
+                 # products go with 152 --delete. The other five of the nine (IMG8, FOD5, IMD7, IMD12,
+                 # IMD14) stay data.
+                 "FOD9", "FOD11", "CPD6", "CPD7",
+                 # 2026-11-19 evening (Lora, picked from the contacts ranked by distance to the nearest
+                 # cortex voxel - FreeSurfer segmentation at the native positions, contacts centred in
+                 # white matter): nine more names. CPD2 8.1 mm, IAD10 7.3, CPD3 7.1, IMD11 6.6, IMD8 6.4,
+                 # FOD10 6.0, IMG7 5.9, FOG7 5.7 and HAG6 3.2; all nine hold white matter only within
+                 # 3 mm. The list has 23 names and the reference averages 20: CPD2 and CPD3 are in
+                 # bad_channels_manual (ictal, 2026-10-16) and CPG3 since this evening, and a bad-listed
+                 # contact is dropped before the reference ("manual list matched 20/23"). The seven
+                 # others (IAD10, IMD11, IMD8, FOD10, IMG7, FOG7, HAG6) were data until now. Against the
+                 # 15:47 run (14 averaged) CPG3 leaves and these seven join, every channel changes: 140
+                 # must be re-run for PAT_3975.
+                 "HAG6", "CPD2", "IAD10", "CPD3", "IMD11", "IMD8", "FOD10", "IMG7", "FOG7"],
 }
 
 # Contacts flagged isOut=TRUE in the Lookup sit OUTSIDE the brain, so they are
@@ -521,6 +630,8 @@ LOOKUP_OUT_OF_BRAIN = {
     # EL031, read 2026-10-07 from Electrodes/Lookup.xlsx: five plugged contacts flagged isOut,
     # all recorded under these names in the three EDF files.
     "EL031": ["latSFG8", "SPL9", "SPL10", "SPL11", "SPL12"],
+    # EL056, read 2026-11-19 from EL056_Lookup.xlsx: one plugged contact flagged isOut
+    "EL056": ["aH_L3"],
 }
 for _pid, _out in LOOKUP_OUT_OF_BRAIN.items():
     bad_channels_manual[_pid] = sorted(
@@ -540,6 +651,16 @@ LOOKUP_NO_MNI = {}
 bad_channels_manual["EL040"] = sorted(set(
     bad_channels_manual.get("EL040", [])) | {
     "FP-R10", "FP-R11", "FP-R12", "FP-R13", "FP-R14", "FP-R15"})
+
+# PAT_6717 (2026-11-16, Lora), a CAR patient: a bad-listed contact is out of the common average
+# and has no outputs. Measured on the raw recording in the three task blocks (134 contacts).
+#   TSP6  broken: raw 329 uV against a montage median of 74, at the amplifier rails, 34x the
+#         montage at 70-150 Hz after the average, and it holds the mains lines of the average -
+#         with it out of the mean the other contacts lose 9 dB of mains (median), 0.3 dB at
+#         70-150 Hz and 0.6 dB at 250-400 Hz.
+#   HPD1  loud on its own: 6.1x the montage at 70-150 Hz after the average, +16 dB at 1-30 Hz,
+#         raw 195 uV. It does not change the other contacts (< 0.1 dB); out on Lora's word.
+bad_channels_manual["PAT_6717"] = ["TSP6", "HPD1"]
 
 # Placeholder for PSD suggestions you accept (copy printed line from driver here)
 bad_channels_auto = {
@@ -720,7 +841,7 @@ ersp_trial_reject_z = {"PAT_6684": 3.0}
 ersp_trial_reject_hg_mad = {"default": 3.5, "PAT_6684": 3.5}
 ersp_trial_reject_hg_z = {}
 
-notch_patients  = ["G-06", "G-04", "PAT_6684", "G-01","G-02", "G-03", "EL030","EL031","EL033","EL034","EL035","EL036","EL037","EL038","EL040","EL042","EL043","EL044","EL045","EL046","EL048","EL049","EL051","EL052", "PAT_3455","PAT_2868","PAT_3066", "PAT_3301","PAT_3390","PAT_3415","PAT_3965","PAT_3975","PAT_3780","PAT_6953","PAT_1327"]
+notch_patients  = ["G-06", "G-04", "PAT_6684", "G-01","G-02", "G-03", "EL030","EL031","EL033","EL034","EL035","EL036","EL037","EL038","EL040","EL042","EL043","EL044","EL045","EL046","EL048","EL049","EL051","EL052","EL056", "PAT_3455","PAT_2868","PAT_3066", "PAT_3301","PAT_3390","PAT_3415","PAT_3965","PAT_3975","PAT_3780","PAT_6953","PAT_1327","PAT_6717"]
 # IDs or substrings to match
     
 # notch_patients  = ["3415","EL034","EL035","EL036","EL040","EL042"]   # IDs or substrings to match
@@ -943,6 +1064,12 @@ iqr_k        = 1.5
 # iqr_k. PAT_3975: more lenient towards fast responses (3.0 keeps picture trial 34 at 1.40 s,
 # the one fast response the 1.5 fence took; the other duration outliers are slow ones).
 iqr_k_low    = {"PAT_3975": 3.0}
+# NO IQR RULE for the listed conditions of a patient (2026-11-16, Lora): {patient: (conditions)}.
+# The duration-outlier rule is skipped there; the stimulus floor, min_post_s .. max_post_s and
+# "correct only" still apply. PAT_6717 reading: 23 trials over two runs, all correct, and the
+# rule took two of them (responses of 6.3 s and 9.3 s; fence 5.8 s). The first reading trial
+# (17.6 s) stays out through max_post_s.
+iqr_skip     = {"PAT_6717": ("reading",)}
 hg_band      = (70.0, 150.0)
 hg_smooth_ms = 25
 hg_vmin      = -6.5
@@ -977,6 +1104,15 @@ PAT_PRESETS = {
     # what produced the 14-row picture table in prep0/prep0/ with stimulus "durations" of
     # 0.06 s and 117 s. pat_1327_build_triggers.py does it properly and writes all three
     # tables; the trial-by-trial check is prep0/PAT_1327_LM_photodiode_check.png.
+    #
+    # PAT_6717 (2026-11-16) has NO entry here, on purpose. Its diode is split over X1 and X2
+    # like PAT_1327's, so 140 --pd cannot read it on one channel; with no preset --pd only
+    # prints "[skip] no preset" and writes nothing. Its prep0 tables
+    # (PAT_6717_LM_*__X1minusX2_2026-11-16.tsv) come from X1 - X2, 25 ms mean, Schmitt
+    # trigger at +-40 uV, matched row by row to the five logs: picture 51, audio 50 (two
+    # runs), reading 23 (two runs, the first three of each kept on Lora's word). Left out:
+    # the three training trials of the picture and audio blocks, and the 15 rows clicked
+    # through at the four restarts. The figure is outputs/photodiode_check/PAT_6717_photodiode.png.
 
 }
 
@@ -1053,6 +1189,20 @@ EL_PRESETS = {
     "EL052": dict(trig="DC6", flip=True, time_range=(0, 1640), invalid_trials=[],
                   trial_ids=["auditory"]*53 + ["reading"]*53 + ["picture"]*54, fake_trials=[],
                   manual_trig="prep0/EL052_LM_manual_trigs.tsv"),
+    # EL056 (Bern, 2026-11-17; added 2026-11-19): the Natus restarted between the audio block and
+    # the sentence reading, so the task sits in two h5 files joined by RAW_CONCAT (picture + audio
+    # in the 09:24 file, reading in the 09:44 file; the 08:33 file is not the task). One events
+    # log, 54 / 53 / 53 rows. Photodiode = DC6, INVERTED like EL052's (dark while a stimulus is
+    # on): checked 11-19 per file, 107 + 53 dark pulses of 1.0 s (picture), 3.2-7.2 s (audio, GER
+    # set) and 3.5 s (reading), onset intervals within 30 ms of the log, no stray pulse longer
+    # than 20 ms. The ~75 s of recording lost at the restart only shifts the lag between the
+    # files; pulses pair with the log in order.
+    # The detector finds 162 dark pulses: #107 (0.12 s at 1087.1 s) is the Natus stop at the end
+    # of file 1, #161 (14 s at 1617 s) the dark screen after the last reading trial. fake_trials
+    # drops them; invalid_trials would only flag them and parse_and_save still counts 162.
+    "EL056": dict(trig="DC6", flip=True, time_range=(0, -1), invalid_trials=[],
+                  trial_ids=["picture"]*54 + ["auditory"]*53 + ["reading"]*53, fake_trials=[107, 161],
+                  manual_trig=None),
 }
 
 # ---- recordings split over several files ------------------------------------------------
@@ -1064,6 +1214,10 @@ EL_PRESETS = {
 # and sampling rate must agree across the files; the loader checks.
 RAW_CONCAT = {
     "EL051": ["EL051_20260901_09h45m28_15min.h5", "EL051_20260901_14h29m54_18min.h5"],
+    # EL056 (2026-11-19): picture + audio in the 18-min file, reading in the 9-min file recorded
+    # after the Natus restart (see EL_PRESETS). File 2 begins at sample 1,113,344 = 1087.25 s of the
+    # joined axis. The 39-min file of 08:33 is not the task and is left out.
+    "EL056": ["EL056_20261117_09h24m56_18min.h5", "EL056_20261117_09h44m19_9min.h5"],
     # PAT_1327 (2026-09-24): the task spans two Micromed files - it starts in the last
     # third of the 36-min one (the photodiode is flat for the first 23 minutes) and runs
     # to the end of the 10-min one. Without this entry load_first_raw_in_dir takes the
@@ -1094,6 +1248,15 @@ RAW_CONCAT = {
     "EL031": ["EL031_20240319_HUG_picturesLM.EDF",
               "EL031_20240319_HUG_audioLM.EDF",
               "EL031_20240320_HUG_sentenceLM.EDF"],
+    # PAT_6717 (2026-11-16): ONE file, on purpose. raw/ holds two Micromed files and the task
+    # is entirely in the second. EEG_2945814.TRC (35 min, recorded first) has no trial: the
+    # photodiode inputs X1 / X2 were not plugged in until 570 s and are flat afterwards.
+    # Without this entry load_first_raw_in_dir takes that first file. The prep0 tables are in
+    # samples of EEG_2945818.TRC alone (2048 Hz, 33.7 min, 4,145,280 samples).
+    # The task was stopped and started again four times, so there are five logs; raw/
+    # sub-6717_task-LanguageMapping_merged_events.tsv is the five on one clock (onset +
+    # 49.603 s = time in this file), every row tied to its photodiode pulse.
+    "PAT_6717": ["EEG_2945818.TRC"],
 }
 
 # A shaft spelled differently in one of a patient's RAW_CONCAT files: {patient: {old
