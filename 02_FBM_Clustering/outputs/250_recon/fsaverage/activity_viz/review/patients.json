@@ -2026,7 +2026,7 @@
 "reference": "WM reference, 39 contacts (skipped as data)",
 "wm_n": 39,
 "wm_source": "BIDS TSV",
-"bad_n": 35,
+"bad_n": 45,
 "bad_list": [
 "cmd11",
 "y1",
@@ -2062,7 +2062,17 @@
 "cad10",
 "cad11",
 "cad12",
-"imd12"
+"imd12",
+"ag1",
+"ag2",
+"ag3",
+"ag4",
+"ag5",
+"ag6",
+"ag7",
+"ag8",
+"ag9",
+"ag10"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "40-1311 s",
@@ -2097,11 +2107,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 218,
-"n_data": 145,
+"n_data": 135,
 "n_status": {
-"data": 145,
+"data": 135,
 "wm_ref": 39,
-"bad": 31,
+"bad": 41,
 "unknown": 3,
 "not_recorded": 0,
 "not_run": 0,
@@ -2118,7 +2128,7 @@
 "reference": "WM reference, 19 contacts (MANUAL list)",
 "wm_n": 19,
 "wm_source": "BIDS TSV",
-"bad_n": 101,
+"bad_n": 102,
 "bad_list": [
 "TPG1",
 "CPD1",
@@ -2220,7 +2230,8 @@
 "IAG5",
 "IAD3",
 "IAD4",
-"IAD5"
+"IAD5",
+"IAG14"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "200-1550 s",
@@ -2255,11 +2266,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 212,
-"n_data": 84,
+"n_data": 83,
 "n_status": {
-"data": 84,
+"data": 83,
 "wm_ref": 19,
-"bad": 101,
+"bad": 102,
 "unknown": 8,
 "not_recorded": 0,
 "not_run": 0,
@@ -2721,7 +2732,7 @@
 "hfa_dir": "PerTrial/HFA",
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
-"n_contacts": 0,
+"n_contacts": 83,
 "n_data": 0,
 "n_status": {
 "data": 0,
@@ -2729,7 +2740,7 @@
 "bad": 0,
 "unknown": 0,
 "not_recorded": 0,
-"not_run": 0,
+"not_run": 83,
 "aux": 0
 }
 }
