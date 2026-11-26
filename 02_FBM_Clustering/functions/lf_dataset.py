@@ -52,6 +52,21 @@ DEFAULT_MIN_PROP_POS     = 0.02
 DEFAULT_THR_NEG          = -3.0
 DEFAULT_MIN_PROP_NEG     = 0.04
 DEFAULT_NOISE_K          = 2.0   # a bin counts only beyond k x the cube's split-half noise (2026-09-23); 0 = fixed thresholds
+# ---- the gate rule (2026-11-21, Lora: blob gating, stricter, the same limit for - and +) ------------
+# "share": today's rule - the share of the cube's bins beyond the thresholds (min_prop_pos / _neg).
+# "blob":  the LM visualizer's gate-window rule (key v) on the full cube, with the SAME noise-scaled
+#          thresholds: lf_blob_metrics.s21_segment_valley_blobs - seeds beyond thr+ (thr-) grown to
+#          thr+ - delta (thr- + delta), 8-connected, a blob kept when its mean is beyond 0.7 thr+
+#          (0.8 thr-, lf_blob_clustering_config's factors); its score is its cluster mass, |mean| (dB)
+#          x area (% of the cube's bins); the cube passes when its best blob of EITHER sign scores
+#          >= DEFAULT_BLOB_MIN_SCORE: one number = the same cut for both signs, a (pos, neg) pair = the
+#          window's '+ min' / '- min'. The page computes the same on its 103 x 150 thumbnails (time
+#          halved, 0.08 dB steps), so its numbers are close to these, not identical.
+#          The three constants enter params.json only under the blob rule: the share-rule caches
+#          (v18 and before) keep their key. A blob cache is a new version (rebuild_concat_cache.py).
+DEFAULT_GATE_RULE        = "blob"        # Lora, 2026-11-26: the blob rule from cohort v19 on (v18 and before: share)
+DEFAULT_BLOB_DELTA       = 0.5         # dB (Lora, 2026-11-26; 0.7 in the gate window of 2026-11-21)
+DEFAULT_BLOB_MIN_SCORE   = (2.5, 3.5)  # |mean| dB x area %, (+ min, - min); Lora 2026-11-26 (2.8 / 3.5 on 2026-11-21); None = refuse
 
 
 # ============================================================
@@ -227,6 +242,9 @@ def prepare_dataset(
     thr_neg: float = DEFAULT_THR_NEG,
     min_prop_neg: float = DEFAULT_MIN_PROP_NEG,
     noise_k: float = DEFAULT_NOISE_K,
+    gate_rule: str = DEFAULT_GATE_RULE,
+    blob_delta: float = DEFAULT_BLOB_DELTA,
+    blob_min_score = DEFAULT_BLOB_MIN_SCORE,
     apply_high_activity: bool = True,
     exclude_micro: bool = True,
     cache_dir = None,
@@ -249,6 +267,14 @@ def prepare_dataset(
         <cache_dir>/X_3d.npy
     """
     input_dir = Path(input_dir)
+    if gate_rule not in ("share", "blob"):
+        raise ValueError(f"gate_rule must be 'share' or 'blob', not {gate_rule!r}")
+    if gate_rule == "blob" and blob_min_score is None:
+        raise ValueError("the blob rule needs a score cut: set lf_dataset.DEFAULT_BLOB_MIN_SCORE to the cut "
+                         "applied in the LM visualizer's gate window (|mean| dB x area %)")
+    if gate_rule == "blob":
+        cut_pos, cut_neg = ((float(blob_min_score), float(blob_min_score)) if np.isscalar(blob_min_score)
+                            else (float(blob_min_score[0]), float(blob_min_score[1])))
     params = {
         "input_dir": str(input_dir),
         "task": task,
@@ -265,6 +291,9 @@ def prepare_dataset(
         "min_prop_neg": float(min_prop_neg),
         "noise_k": float(noise_k),
         "apply_high_activity": bool(apply_high_activity),
+        # the blob rule's keys only under the blob rule (see DEFAULT_GATE_RULE)
+        **({"gate_rule": "blob", "blob_delta": float(blob_delta), "blob_min_score": [cut_pos, cut_neg],
+            "blob_mean_floor": [0.7, 0.8]} if gate_rule == "blob" else {}),
         # Version tag: bump if filter logic changes incompatibly so old caches invalidate
         # 2 (2026-09-22): the micro rule is the lower-case-m spelling; IDM / POM of PAT_2868 are data
         # 3 (2026-09-23): gate thresholds scale with the split-half noise (noise_k); noise_db,
@@ -408,10 +437,29 @@ def prepare_dataset(
               f"noise median {np.nanmedian(nd):.2f} dB, threshold raised above {thr_pos} dB for {raised}")
     df_meta["prop_above_pos"] = prop_pos
     df_meta["prop_below_neg"] = prop_neg
-    df_meta["high_activity"] = [
-        (p >= min_prop_pos) or (n >= min_prop_neg)
-        for p, n in zip(prop_pos, prop_neg)
-    ]
+    share_pass = [(p >= min_prop_pos) or (n >= min_prop_neg) for p, n in zip(prop_pos, prop_neg)]
+    if gate_rule == "blob":
+        # the gate window's blob rule on the full cube, same thresholds per cube (DEFAULT_GATE_RULE)
+        try:
+            from functions.lf_blob_metrics import s21_segment_valley_blobs
+        except ImportError:                                   # functions/ itself on the path
+            from lf_blob_metrics import s21_segment_valley_blobs
+        s_pos, s_neg = [], []
+        for arr, tu, td in zip(ersp_list, thr_up, thr_dn):
+            a = np.asarray(arr, dtype=float)
+            blobs = s21_segment_valley_blobs(a, thr_pos=tu, thr_neg=td, delta_valley=blob_delta,
+                                             min_mean_pos=0.7 * tu, max_mean_neg=0.8 * td,
+                                             max_blobs=10 ** 6, sign_mode="both")
+            s_pos.append(max([b["score_raw"] for b in blobs if b["sign"] > 0], default=0.0) / a.size * 100.0)
+            s_neg.append(max([b["score_raw"] for b in blobs if b["sign"] < 0], default=0.0) / a.size * 100.0)
+        df_meta["blob_score_pos"] = s_pos
+        df_meta["blob_score_neg"] = s_neg
+        df_meta["high_activity"] = [(sp >= cut_pos) or (sn >= cut_neg) for sp, sn in zip(s_pos, s_neg)]
+        if verbose and len(df_meta):
+            print(f"  blob gate: delta {blob_delta:g} dB, min score + {cut_pos:g} / - {cut_neg:g} (|mean| dB x area %), "
+                  f"{int(sum(df_meta['high_activity']))} of {len(df_meta)} cubes pass; the share rule would pass {int(sum(share_pass))}")
+    else:
+        df_meta["high_activity"] = share_pass
 
     if apply_high_activity:
         keep = df_meta["high_activity"].to_numpy()

@@ -349,12 +349,65 @@ def gate_constants() -> dict:
             m = re.search(r"^DEFAULT_" + key.upper() + r"\s*=\s*([-+]?\d*\.?\d+)", txt, flags=re.M)
             if m:
                 out[key] = float(m.group(1))
+        # the blob rule's constants (2026-11-21, [[blob-gate-rule]]): rule name, delta, and the cut as
+        # one number (both signs) or a (pos, neg) pair - the page opens its blob rule on these
+        m = re.search(r"^DEFAULT_GATE_RULE\s*=\s*[\"']([a-z]+)[\"']", txt, flags=re.M)
+        out["rule"] = m.group(1) if m else "share"
+        m = re.search(r"^DEFAULT_BLOB_DELTA\s*=\s*([-+]?\d*\.?\d+)", txt, flags=re.M)
+        out["blob_delta"] = float(m.group(1)) if m else None
+        m = re.search(r"^DEFAULT_BLOB_MIN_SCORE\s*=\s*(\(?\s*[-+]?\d*\.?\d+(?:\s*,\s*[-+]?\d*\.?\d+)?\s*\)?)", txt, flags=re.M)
+        if m:
+            nums = [float(x) for x in re.findall(r"[-+]?\d*\.?\d+", m.group(1))]
+            out["min_blob_pos"], out["min_blob_neg"] = nums[0], (nums[1] if len(nums) > 1 else nums[0])
+        else:
+            out["min_blob_pos"] = out["min_blob_neg"] = None
     except OSError:
         pass
     return out
 
 
 GATE = gate_constants()
+
+
+def newest_cache():
+    """lf_concat's rule for the current dataset cache: the newest outputs/_dataset/concat_source_v<N>
+    (looked up here, no import: the two `functions` packages clash)."""
+    d = os.path.join(os.path.dirname(A01), "02_FBM_Clustering", "outputs", "_dataset")
+    found = []
+    for c in glob.glob(os.path.join(d, "concat_source_v*")):
+        tail = os.path.basename(c)[len("concat_source_v"):]
+        if os.path.isdir(c) and tail.isdigit():
+            found.append((int(tail), c))
+    return max(found)[1] if found else None
+
+
+_VERDICT = None
+
+
+def verdict_of(cube_path: str):
+    """The dataset's own gate verdict for one cube (2026-11-26): df_meta.parquet of the newest cache,
+    keyed by the cube file's name - `gate` = high_activity as lf_dataset decided it under its rule
+    (blob since cohort v19), `blob_pos` / `blob_neg` = the best blob mass per sign when the cache
+    carries them. None for a cube the cache never saw (then gate_numbers' share verdict stands)."""
+    global _VERDICT
+    if _VERDICT is None:
+        table, cdir = {}, newest_cache()
+        f = os.path.join(cdir, "df_meta.parquet") if cdir else None
+        if f and os.path.exists(f):
+            df = pd.read_parquet(f)
+            has_blob = {"blob_score_pos", "blob_score_neg"} <= set(df.columns)
+            for r in df.itertuples(index=False):
+                rec = {"gate": bool(r.high_activity)}
+                if has_blob:
+                    rec["blob_pos"] = round(float(r.blob_score_pos), 4)
+                    rec["blob_neg"] = round(float(r.blob_score_neg), 4)
+                table[os.path.basename(str(r.file_path))] = rec
+            print(f"[gate] the dataset's verdicts: {len(table)} cubes of {os.path.basename(cdir)} "
+                  f"({GATE['rule']} rule{', blob scores' if has_blob else ''})")
+        else:
+            print("[gate] no dataset cache found - the share verdict computed here stands")
+        _VERDICT = (table, os.path.basename(cdir) if cdir else None)
+    return _VERDICT[0].get(os.path.basename(cube_path))
 
 
 def load_halves(stem_path: str):
@@ -629,6 +682,15 @@ def build_patient(raw, pid, audit, coords, aparc, args, prev, tmp_prefix):
             row["file"] = f"{tmp_prefix}{n_tmp}.bin"
             n_tmp += 1
             arr.tofile(os.path.join(OUT, row["file"]))
+        if status == "data":
+            # the dataset's verdict replaces the share verdict of gate_numbers (both paths: a fresh
+            # compute and a --relabel copy); prop_pos / prop_neg stay the share numbers
+            for c in CONDS:
+                f = cubes[c].get(name)
+                v = verdict_of(f) if f else None
+                if v is not None and c in row["m"]:
+                    row["m"][c].update(v)
+                    row["m"][c]["gate_rule"] = GATE["rule"]
         rows.append(row)
 
     # one shaft, one spelling: contacts of a shaft that the recording names aH_L and the
@@ -751,7 +813,12 @@ def main() -> None:
         "conditions": CONDS, "n_cond": len(CONDS), "n_freq": NF, "f_hz": [0.0, (NF - 1) * F_STEP], "fmax_source_hz": (NF - 1) * F_STEP,
         "n_time": NT // T_DS, "time_downsample": T_DS, "n_time_source": NT,
         "dtype": "uint8", "order": ["cond", "freq", "time"], "vmin": -VLIM, "vmax": VLIM, "nan_byte": 0,
-        "gate": {**GATE, "score": "per contact: max over conditions of prop_pos (share of bins above max(thr_pos, noise_k x noise)); passes at >= min_prop_pos, or prop_neg >= min_prop_neg"},
+        "gate": {**GATE, "verdict_cache": (_VERDICT[1] if _VERDICT else None),
+                 "score": ("per cube: the dataset's own verdict (df_meta.high_activity of the newest cache, lf_dataset's blob rule: "
+                           "best blob of either sign >= min_blob_pos / min_blob_neg in |mean| dB x area %, grown to thr -/+ blob_delta); "
+                           "a contact's m[cond].gate is that verdict, blob_pos / blob_neg its best blob per sign; prop_pos / prop_neg stay the share numbers"
+                           if GATE["rule"] == "blob" else
+                           "per contact: max over conditions of prop_pos (share of bins above max(thr_pos, noise_k x noise)); passes at >= min_prop_pos, or prop_neg >= min_prop_neg")},
         "file": "each contact row's `file`",
         "hg_path": "{hg_root}/{patient}/LM/{hfa_dir}/{cond}/{patient}_{cond}_{hg_reref}_{hfa_stem}_{name}.png (hfa_dir / hfa_stem per patient in patients.json: PerTrial/HFA + HFAtrials in 03_ERSP)",
         "psd_path": "{hg_root}/{patient}/LM/PSD_clean/{cond}/PSD/psd_by_shaft.png (per-shaft patients) or psd_allch_full.png",
