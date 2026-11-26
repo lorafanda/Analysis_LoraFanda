@@ -4,12 +4,12 @@
 "raw_id": "G-06",
 "system": "MicroEPI",
 "ran": true,
-"run_start": "2026-10-12 13:53",
+"run_start": "2026-11-25 20:04",
 "status": "ok",
-"reference": "WM reference, 36 contacts (selective: WM contacts stay as data)",
-"wm_n": 36,
+"reference": "WM reference, 34 contacts (selective: WM contacts stay as data)",
+"wm_n": 34,
 "wm_source": "BIDS TSV (MicroEPI)",
-"bad_n": 50,
+"bad_n": 77,
 "bad_list": [
 "IAD1",
 "TBG1",
@@ -29,6 +29,33 @@
 "AG2",
 "AD1",
 "AD2",
+"AD3",
+"AD4",
+"AD5",
+"AD6",
+"AD7",
+"AD8",
+"AD9",
+"HAD3",
+"HAD4",
+"HAD5",
+"HAD6",
+"HAD7",
+"HAD8",
+"HAD9",
+"AG3",
+"AG4",
+"AG5",
+"AG6",
+"AG7",
+"AG8",
+"AG9",
+"HAG4",
+"HAG5",
+"HAG6",
+"HAG7",
+"HAG8",
+"HAG9",
 "HADm1",
 "HADm2",
 "HADm3",
@@ -65,25 +92,25 @@
 "notch": "interp \u00b7 per shaft",
 "crop": "700-2080 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "49",
+"unexplained_peaks": "40",
 "trials": {
 "audio": {
 "in": "53",
 "kept": "41",
 "used": "41",
-"cubes": "163"
+"cubes": "136"
 },
 "picture": {
 "in": "54",
 "kept": "47",
 "used": "47",
-"cubes": "163"
+"cubes": "136"
 },
 "reading": {
 "in": "53",
 "kept": "28",
 "used": "28",
-"cubes": "163"
+"cubes": "136"
 }
 },
 "hg_reref": "WM",
@@ -95,11 +122,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 184,
-"n_data": 163,
+"n_data": 136,
 "n_status": {
-"data": 163,
+"data": 136,
 "wm_ref": 0,
-"bad": 18,
+"bad": 45,
 "unknown": 3,
 "not_recorded": 0,
 "not_run": 0,
@@ -111,12 +138,12 @@
 "raw_id": "G-04",
 "system": "MicroEPI",
 "ran": true,
-"run_start": "2026-09-30 19:27",
+"run_start": "2026-11-25 21:14",
 "status": "ok",
 "reference": "WM reference, 18 contacts (selective: WM contacts stay as data)",
 "wm_n": 18,
 "wm_source": "BIDS TSV (MicroEPI)",
-"bad_n": 57,
+"bad_n": 58,
 "bad_list": [
 "ainp1",
 "IAD1",
@@ -174,7 +201,8 @@
 "FODm9",
 "FODm10",
 "FODm11",
-"FODm12"
+"FODm12",
+"AD12"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "540-1840 s",
@@ -185,19 +213,19 @@
 "in": "53",
 "kept": "46",
 "used": "46",
-"cubes": "127"
+"cubes": "126"
 },
 "picture": {
 "in": "54",
 "kept": "51",
 "used": "51",
-"cubes": "127"
+"cubes": "126"
 },
 "reading": {
 "in": "53",
 "kept": "46",
 "used": "46",
-"cubes": "127"
+"cubes": "126"
 }
 },
 "hg_reref": "WM",
@@ -209,11 +237,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 146,
-"n_data": 127,
+"n_data": 126,
 "n_status": {
-"data": 127,
+"data": 126,
 "wm_ref": 0,
-"bad": 8,
+"bad": 9,
 "unknown": 7,
 "not_recorded": 4,
 "not_run": 0,
@@ -284,13 +312,16 @@
 "raw_id": "G-02",
 "system": "MicroEPI",
 "ran": true,
-"run_start": "2026-09-30 19:56",
+"run_start": "2026-11-25 21:45",
 "status": "ok",
 "reference": "WM reference, 27 contacts (selective: WM contacts stay as data)",
 "wm_n": 27,
 "wm_source": "BIDS TSV (MicroEPI)",
-"bad_n": 0,
-"bad_list": [],
+"bad_n": 2,
+"bad_list": [
+"HAG5",
+"HAG6"
+],
 "notch": "interp \u00b7 per shaft",
 "crop": "10-1295 s",
 "conditions": "audio/picture/reading",
@@ -300,19 +331,19 @@
 "in": "53",
 "kept": "46",
 "used": "46",
-"cubes": "164"
+"cubes": "162"
 },
 "picture": {
 "in": "54",
 "kept": "44",
 "used": "44",
-"cubes": "164"
+"cubes": "162"
 },
 "reading": {
 "in": "53",
 "kept": "46",
 "used": "46",
-"cubes": "164"
+"cubes": "162"
 }
 },
 "hg_reref": "WM",
@@ -324,11 +355,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 181,
-"n_data": 164,
+"n_data": 162,
 "n_status": {
-"data": 164,
+"data": 162,
 "wm_ref": 0,
-"bad": 0,
+"bad": 2,
 "unknown": 5,
 "not_recorded": 12,
 "not_run": 0,
@@ -340,37 +371,38 @@
 "raw_id": "G-03",
 "system": "MicroEPI",
 "ran": true,
-"run_start": "2026-09-30 20:51",
+"run_start": "2026-11-25 22:29",
 "status": "ok",
 "reference": "WM reference, 17 contacts (selective: WM contacts stay as data)",
 "wm_n": 17,
 "wm_source": "BIDS TSV (MicroEPI)",
-"bad_n": 1,
+"bad_n": 2,
 "bad_list": [
-"CAD15"
+"CAD15",
+"HAD9"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "1690-290 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "25",
+"unexplained_peaks": "24",
 "trials": {
 "audio": {
 "in": "53",
 "kept": "36",
 "used": "36",
-"cubes": "133"
+"cubes": "132"
 },
 "picture": {
 "in": "54",
 "kept": "42",
 "used": "42",
-"cubes": "133"
+"cubes": "132"
 },
 "reading": {
 "in": "53",
 "kept": "46",
 "used": "46",
-"cubes": "133"
+"cubes": "132"
 }
 },
 "hg_reref": "WM",
@@ -382,11 +414,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 157,
-"n_data": 133,
+"n_data": 132,
 "n_status": {
-"data": 133,
+"data": 132,
 "wm_ref": 0,
-"bad": 1,
+"bad": 2,
 "unknown": 10,
 "not_recorded": 13,
 "not_run": 0,
@@ -1554,16 +1586,86 @@
 }
 },
 {
+"patient": "EL056",
+"raw_id": "EL056",
+"system": "Bern",
+"ran": true,
+"run_start": "2026-11-19 16:45",
+"status": "ok",
+"reference": "WM reference, 0 contacts (skipped as data)",
+"wm_n": 0,
+"wm_source": "Lookup workbook",
+"bad_n": 13,
+"bad_list": [
+"ANT_L10",
+"EKG-",
+"EMG-",
+"FP_R6",
+"FP_R9",
+"aH_L3",
+"aH_L6",
+"aH_L7",
+"pCiG_L13",
+"pCiG_L14",
+"pOF_L11",
+"pOF_L12",
+"pOF_L13"
+],
+"notch": "interp \u00b7 per shaft",
+"crop": "none",
+"conditions": "audio/picture/reading",
+"unexplained_peaks": "16",
+"trials": {
+"audio": {
+"in": "53",
+"kept": "37",
+"used": "37",
+"cubes": "105"
+},
+"picture": {
+"in": "54",
+"kept": "37",
+"used": "37",
+"cubes": "105"
+},
+"reading": {
+"in": "53",
+"kept": "32",
+"used": "32",
+"cubes": "105"
+}
+},
+"hg_reref": "CAR",
+"anatomy_source": "EL056_Lookup.xlsx",
+"in_cohort": true,
+"cohort_note": "",
+"tree": "03_ERSP",
+"hfa_dir": "PerTrial/HFA",
+"hfa_stem": "HFAtrials",
+"report_dir": "PerTrial/Report",
+"n_contacts": 116,
+"n_data": 105,
+"n_status": {
+"data": 105,
+"wm_ref": 0,
+"bad": 11,
+"unknown": 0,
+"not_recorded": 0,
+"not_run": 0,
+"aux": 0
+}
+},
+{
 "patient": "PAT_3455",
 "raw_id": "PAT_3455",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-11-19 00:10",
+"run_start": "2026-11-25 19:49",
 "status": "ok",
 "reference": "WM reference, 9 contacts (skipped as data)",
 "wm_n": 9,
 "wm_source": "BIDS TSV",
-"bad_n": 33,
+"bad_n": 57,
 "bad_list": [
 "HAD9",
 "HAD10",
@@ -1597,30 +1699,54 @@
 "PHD5",
 "PHD6",
 "PHD7",
-"PHD8"
+"PHD8",
+"AD7",
+"AD8",
+"HAD2",
+"HAD3",
+"HAD4",
+"HAD5",
+"HAD6",
+"HAD7",
+"HAD8",
+"HPD3",
+"HPD8",
+"HPD9",
+"HPD10",
+"PHD9",
+"PHD10",
+"TOD2",
+"TOD4",
+"TOD12",
+"TSP1",
+"TSP2",
+"TSP7",
+"TSP8",
+"OTD4",
+"OTD5"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "250-1836 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "20",
+"unexplained_peaks": "13",
 "trials": {
 "audio": {
 "in": "48",
 "kept": "33",
 "used": "33",
-"cubes": "74"
+"cubes": "50"
 },
 "picture": {
 "in": "53",
 "kept": "40",
 "used": "40",
-"cubes": "74"
+"cubes": "50"
 },
 "reading": {
 "in": "51",
 "kept": "25",
 "used": "25",
-"cubes": "74"
+"cubes": "50"
 }
 },
 "hg_reref": "WM",
@@ -1632,11 +1758,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 116,
-"n_data": 74,
+"n_data": 50,
 "n_status": {
-"data": 74,
+"data": 50,
 "wm_ref": 9,
-"bad": 33,
+"bad": 57,
 "unknown": 0,
 "not_recorded": 0,
 "not_run": 0,
@@ -1895,12 +2021,12 @@
 "raw_id": "PAT_3965",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-10-16 16:45",
+"run_start": "2026-11-25 19:29",
 "status": "ok",
-"reference": "WM reference, 42 contacts (skipped as data)",
-"wm_n": 42,
+"reference": "WM reference, 39 contacts (skipped as data)",
+"wm_n": 39,
 "wm_source": "BIDS TSV",
-"bad_n": 19,
+"bad_n": 35,
 "bad_list": [
 "cmd11",
 "y1",
@@ -1920,30 +2046,46 @@
 "cmd1",
 "cmd2",
 "cmd3",
-"cmd4"
+"cmd4",
+"ad6",
+"ad7",
+"ad8",
+"ad9",
+"ad10",
+"had5",
+"had6",
+"had7",
+"had8",
+"had9",
+"had10",
+"hag7",
+"cad10",
+"cad11",
+"cad12",
+"imd12"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "40-1311 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "19",
+"unexplained_peaks": "13",
 "trials": {
 "audio": {
 "in": "50",
 "kept": "45",
 "used": "45",
-"cubes": "158"
+"cubes": "145"
 },
 "picture": {
 "in": "51",
 "kept": "48",
 "used": "48",
-"cubes": "158"
+"cubes": "145"
 },
 "reading": {
 "in": "51",
 "kept": "43",
 "used": "43",
-"cubes": "158"
+"cubes": "145"
 }
 },
 "hg_reref": "WM",
@@ -1955,11 +2097,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 218,
-"n_data": 158,
+"n_data": 145,
 "n_status": {
-"data": 158,
-"wm_ref": 42,
-"bad": 15,
+"data": 145,
+"wm_ref": 39,
+"bad": 31,
 "unknown": 3,
 "not_recorded": 0,
 "not_run": 0,
@@ -1971,12 +2113,12 @@
 "raw_id": "PAT_3975",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-10-16 16:19",
+"run_start": "2026-11-25 20:52",
 "status": "ok",
-"reference": "WM reference, 10 contacts (MANUAL list)",
-"wm_n": 10,
+"reference": "WM reference, 19 contacts (MANUAL list)",
+"wm_n": 19,
 "wm_source": "BIDS TSV",
-"bad_n": 57,
+"bad_n": 101,
 "bad_list": [
 "TPG1",
 "CPD1",
@@ -2034,30 +2176,74 @@
 "IAG4",
 "IMD16",
 "IMD17",
-"IMD18"
+"IMD18",
+"AG7",
+"AG8",
+"AG9",
+"AG10",
+"AG11",
+"AG12",
+"FOG1",
+"FOD2",
+"CPG1",
+"CPG2",
+"CPG3",
+"HAD9",
+"HAD10",
+"HAD11",
+"HAD12",
+"HAG4",
+"HAG5",
+"HAG6",
+"HAG7",
+"HAG8",
+"HAG9",
+"HAG10",
+"HAG11",
+"HAG12",
+"PHD7",
+"PHD8",
+"PHD9",
+"PHD10",
+"PHD11",
+"PHD12",
+"PHG3",
+"PHG4",
+"PHG5",
+"PHG6",
+"PHG7",
+"PHG8",
+"PHG9",
+"PHG10",
+"PHG11",
+"PHG12",
+"IAG5",
+"IAD3",
+"IAD4",
+"IAD5"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "200-1550 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "15",
+"unexplained_peaks": "6",
 "trials": {
 "audio": {
 "in": "50",
-"kept": "36",
-"used": "36",
-"cubes": "137"
+"kept": "33",
+"used": "33",
+"cubes": "84"
 },
 "picture": {
 "in": "50",
 "kept": "37",
 "used": "37",
-"cubes": "137"
+"cubes": "84"
 },
 "reading": {
 "in": "50",
 "kept": "26",
 "used": "26",
-"cubes": "137"
+"cubes": "84"
 }
 },
 "hg_reref": "WM",
@@ -2069,11 +2255,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 212,
-"n_data": 137,
+"n_data": 84,
 "n_status": {
-"data": 137,
-"wm_ref": 10,
-"bad": 57,
+"data": 84,
+"wm_ref": 19,
+"bad": 101,
 "unknown": 8,
 "not_recorded": 0,
 "not_run": 0,
@@ -2147,35 +2333,80 @@
 "raw_id": "PAT_6953",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-09-30 20:17",
+"run_start": "2026-11-25 20:28",
 "status": "ok",
-"reference": "WM reference, 30 contacts (skipped as data)",
-"wm_n": 30,
+"reference": "WM reference, 27 contacts (skipped as data)",
+"wm_n": 27,
 "wm_source": "BIDS TSV",
-"bad_n": 0,
-"bad_list": [],
+"bad_n": 44,
+"bad_list": [
+"AD1",
+"AD2",
+"AD3",
+"AD4",
+"AD5",
+"AD6",
+"AD7",
+"AD8",
+"AD9",
+"AD10",
+"AD11",
+"AD12",
+"HAD1",
+"HAD2",
+"HAD3",
+"HAD4",
+"HAD5",
+"HAD6",
+"HAD7",
+"HAD8",
+"HAD9",
+"HAD10",
+"TMD1",
+"TMD2",
+"TMD3",
+"TMD4",
+"TMD5",
+"TMD6",
+"TMD7",
+"TMD8",
+"TMD9",
+"TMD10",
+"PHD1",
+"PHD2",
+"PHD3",
+"PHD4",
+"PHD5",
+"PHD6",
+"PHD7",
+"PHD8",
+"PHD9",
+"PHD10",
+"PHD11",
+"PHD12"
+],
 "notch": "interp \u00b7 per shaft",
 "crop": "189-1182 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "16",
+"unexplained_peaks": "17",
 "trials": {
 "audio": {
 "in": "53",
 "kept": "39",
 "used": "39",
-"cubes": "147"
+"cubes": "107"
 },
 "picture": {
 "in": "51",
 "kept": "42",
 "used": "42",
-"cubes": "147"
+"cubes": "107"
 },
 "reading": {
 "in": "53",
 "kept": "38",
 "used": "38",
-"cubes": "147"
+"cubes": "107"
 }
 },
 "hg_reref": "WM",
@@ -2187,12 +2418,12 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 182,
-"n_data": 147,
+"n_data": 107,
 "n_status": {
-"data": 147,
-"wm_ref": 30,
-"bad": 0,
-"unknown": 5,
+"data": 107,
+"wm_ref": 27,
+"bad": 44,
+"unknown": 4,
 "not_recorded": 0,
 "not_run": 0,
 "aux": 0
@@ -2203,12 +2434,12 @@
 "raw_id": "PAT_1327",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-10-16 01:24",
+"run_start": "2026-11-25 20:37",
 "status": "ok",
 "reference": "WM reference, 43 contacts (skipped as data)",
 "wm_n": 43,
 "wm_source": "BIDS TSV",
-"bad_n": 25,
+"bad_n": 28,
 "bad_list": [
 "CAG5",
 "CPG1",
@@ -2234,30 +2465,33 @@
 "AG6",
 "AG7",
 "AG9",
-"AG10"
+"AG10",
+"AG1",
+"AG2",
+"AG3"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "none",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "12",
+"unexplained_peaks": "9",
 "trials": {
 "audio": {
 "in": "52",
 "kept": "34",
 "used": "34",
-"cubes": "146"
+"cubes": "143"
 },
 "picture": {
 "in": "54",
 "kept": "51",
 "used": "51",
-"cubes": "146"
+"cubes": "143"
 },
 "reading": {
 "in": "53",
 "kept": "43",
 "used": "43",
-"cubes": "146"
+"cubes": "143"
 }
 },
 "hg_reref": "WM",
@@ -2269,11 +2503,11 @@
 "hfa_stem": "HFAtrials",
 "report_dir": "PerTrial/Report",
 "n_contacts": 224,
-"n_data": 146,
+"n_data": 143,
 "n_status": {
-"data": 146,
+"data": 143,
 "wm_ref": 43,
-"bad": 25,
+"bad": 28,
 "unknown": 10,
 "not_recorded": 0,
 "not_run": 0,

@@ -1,9 +1,9 @@
 {
- "built": "2026-11-19 14:04",
- "source_tree": "//nasac-m2.unige.ch/m-HumanNeuronLab/ANALYSIS/FLM/Analysis_LoraFanda/01_FBM_Analysis/outputs/03_ERSP",
- "n_patient": 35,
- "n_contact": 5204,
- "n_data": 3109,
+ "built": "2026-11-26 11:14",
+ "source_tree": "S:/HumanNeuronLab/ANALYSIS/FLM/Analysis_LoraFanda/01_FBM_Analysis/outputs/03_ERSP",
+ "n_patient": 36,
+ "n_contact": 5320,
+ "n_data": 3050,
  "non_cohort": {
   "EL044": "ECoG grids only, and only the audio block was recorded",
   "PAT_3301": "picture naming only - no audio or reading block",
@@ -39,6 +39,10 @@
   "min_prop_pos": 0.02,
   "thr_neg": -3.0,
   "min_prop_neg": 0.04,
+  "rule": "share",
+  "blob_delta": 0.7,
+  "min_blob_pos": 2.8,
+  "min_blob_neg": 3.5,
   "score": "per contact: max over conditions of prop_pos (share of bins above max(thr_pos, noise_k x noise)); passes at >= min_prop_pos, or prop_neg >= min_prop_neg"
  },
  "file": "each contact row's `file`",
