@@ -8,16 +8,16 @@ PAT_2893	OK	173	129	44	spherical
 PAT_3066	OK	200	154	46	spherical
 PAT_3301	OK	202	149	53	spherical
 PAT_3390	OK	118	96	22	spherical
-PAT_3415	OK	148	138	10	spherical
+PAT_3415	OK	148	140	8	spherical
 PAT_3455	OK	116	95	21	spherical
 PAT_3780	OK	136	121	15	spherical
 PAT_3965	OK	218	174	44	spherical
-PAT_3975	OK	212	164	48	spherical
+PAT_3975	OK	212	202	10	spherical
 PAT_5515	OK	150	150	0	spherical
 PAT_5533	OK	169	169	0	spherical
 PAT_648	OK	156	143	13	spherical
 PAT_6619	OK	144	144	0	spherical
-PAT_6684	OK	138	138	0	spherical
+PAT_6684	OK	138	98	40	spherical
 PAT_6704	OK	141	141	0	spherical
 PAT_6739	OK	166	148	18	spherical
 PAT_6854	OK	184	184	0	spherical
@@ -40,5 +40,5 @@ EL044	OK	128	128	0	spherical
 EL045	OK	124	120	4	spherical
 EL046	OK	178	166	12	spherical
 EL048	OK	78	67	11	spherical
-EL051	OK	171	166	5	spherical
+EL051	OK	171	167	4	spherical
 EL052	OK	224	214	10	spherical
