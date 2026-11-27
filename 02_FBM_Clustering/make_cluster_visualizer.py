@@ -613,9 +613,10 @@ const u2CSS = c => `rgb(${c[0]},${c[1]},${c[2]})`;
 // loop lives here once: the same icosphere, the same loading gate, the same size and
 // grey ramp. A contact in more than one SELECTED cluster is drawn white and larger —
 // the overlap is what the overlay exists to show.
-function u2Mesh(lab, load, want, colourOf, minLoad, cohortId) {
+function u2Mesh(lab, load, want, colourOf, minLoad, cohortId, K) {
   if (!CONTACTS || !lab || !want || !want.size) return null;
   const pts = [], tris = [], cols = [];
+  const uni = 1 / Math.max(2, Number(K) || Number(KSEL) || 7);   // chance loading at the K drawn
   let vi = 0;
   for (const i of (CONTACTS.cohorts[cohortId] || [])) {
     const L = lab[i];
@@ -629,10 +630,10 @@ function u2Mesh(lab, load, want, colourOf, minLoad, cohortId) {
       const lv = load[i];
       if (lv === null || lv === undefined) continue;
       if (lv < minLoad) continue;
-      w = Math.max(0, Math.min(1, (lv - 0.14) / (0.85 - 0.14)));
+      w = Math.max(0, Math.min(1, (lv - uni) / (0.85 - uni)));
       r = 1.05 + 2.18 * w;
       if (lv < 0.5) {
-        const g = Math.max(0, Math.min(1, (lv - 0.14) / (0.5 - 0.14))), G = 148;
+        const g = Math.max(0, Math.min(1, (lv - uni) / (0.5 - uni))), G = 148;
         colr = [Math.round(G + (colr[0] - G) * g), Math.round(G + (colr[1] - G) * g),
                 Math.round(G + (colr[2] - G) * g)];
       }
@@ -1253,7 +1254,7 @@ async function u2Snap(p, box, w) {
   const az = nv.scene.renderAzimuth, el = nv.scene.renderElevation;
   if (elecMesh) { try { nv.removeMesh(elecMesh); } catch (e) {} elecMesh = null; }
   const m = u2Mesh(D.lab, D.load, new Set([cid]), () => u2Hue(p.pos, p.K),
-                   state.minLoad, D.cohort);
+                   state.minLoad, D.cohort, p.K);
   if (m) { elecMesh = m; nv.addMesh(m); }
   const im = box ? await captureRaw(az, el, w, box, true)
                  : await captureView(az, el, w, true);
