@@ -1,6 +1,18 @@
 {
   "concat_bands15": 30,
   "concat_bands5": 30,
-  "concat_bands2": 29,
-  "concat_hfa": 29
+  "concat_bands2": 30,
+  "concat_hfa": 28,
+  "concat_bands15z": 30,
+  "concat_bands15s": 30,
+  "concat_bands15t": 30,
+  "concat_bands15n": 30,
+  "concat_bands15nu": 30,
+  "concat_bands5s": 30,
+  "concat_bands5n": 30,
+  "concat_bands5nu": 30,
+  "concat_hfas": 28,
+  "concat_bands15dct": 30,
+  "concat_bands15grad": 30,
+  "concat_bands15mom": 14
 }

@@ -33,7 +33,7 @@
     },
     {
       "id": "minus101",
-      "label": "−1 / 0 / +1 Segmentation"
+      "label": "\u22121 / 0 / +1 Segmentation"
     },
     {
       "id": "hg",
@@ -41,7 +41,7 @@
     },
     {
       "id": "rawds",
-      "label": "Raw ERSP (band-aware downsampled 15×30)"
+      "label": "Raw ERSP (band-aware downsampled 15\u00d730)"
     },
     {
       "id": "concat_hg",
@@ -61,11 +61,11 @@
     },
     {
       "id": "lana_all",
-      "label": "LanA · all electrodes"
+      "label": "LanA \u00b7 all electrodes"
     },
     {
       "id": "lana_concat",
-      "label": "LanA · concatenated cohort"
+      "label": "LanA \u00b7 concatenated cohort"
     },
     {
       "id": "concat_hg_all",
@@ -90,6 +90,54 @@
     {
       "id": "concat_hfa",
       "label": "concat_hfa"
+    },
+    {
+      "id": "concat_bands15z",
+      "label": "concat_bands15z"
+    },
+    {
+      "id": "concat_bands15s",
+      "label": "concat_bands15s"
+    },
+    {
+      "id": "concat_bands15t",
+      "label": "concat_bands15t"
+    },
+    {
+      "id": "concat_bands15n",
+      "label": "concat_bands15n"
+    },
+    {
+      "id": "concat_bands15nu",
+      "label": "concat_bands15nu"
+    },
+    {
+      "id": "concat_bands5s",
+      "label": "concat_bands5s"
+    },
+    {
+      "id": "concat_bands5n",
+      "label": "concat_bands5n"
+    },
+    {
+      "id": "concat_bands5nu",
+      "label": "concat_bands5nu"
+    },
+    {
+      "id": "concat_hfas",
+      "label": "concat_hfas"
+    },
+    {
+      "id": "concat_bands15dct",
+      "label": "concat_bands15dct"
+    },
+    {
+      "id": "concat_bands15grad",
+      "label": "concat_bands15grad"
+    },
+    {
+      "id": "concat_bands15mom",
+      "label": "concat_bands15mom"
     }
   ],
   "runs": [
@@ -207,6 +255,36 @@
     },
     {
       "method": "atlas",
+      "feature_set": "lana_all",
+      "run_id": "20261019_pbins",
+      "path": "atlas/lana_all/runs/20261019_pbins",
+      "n_clusters": 5,
+      "n_samples": 2946,
+      "silhouette": null,
+      "created_at": "2026-10-19T15:33:08Z"
+    },
+    {
+      "method": "atlas",
+      "feature_set": "lana_all",
+      "run_id": "20261019_thr0p05",
+      "path": "atlas/lana_all/runs/20261019_thr0p05",
+      "n_clusters": 2,
+      "n_samples": 2946,
+      "silhouette": null,
+      "created_at": "2026-10-19T15:33:08Z"
+    },
+    {
+      "method": "atlas",
+      "feature_set": "lana_all",
+      "run_id": "20261019_thr0p1",
+      "path": "atlas/lana_all/runs/20261019_thr0p1",
+      "n_clusters": 2,
+      "n_samples": 2946,
+      "silhouette": null,
+      "created_at": "2026-10-19T15:33:08Z"
+    },
+    {
+      "method": "atlas",
       "feature_set": "lana_concat",
       "run_id": "20260905_pbins",
       "path": "atlas/lana_concat/runs/20260905_pbins",
@@ -296,6 +374,36 @@
       "created_at": "2026-09-07T13:18:23Z"
     },
     {
+      "method": "atlas",
+      "feature_set": "lana_concat",
+      "run_id": "20261019_pbins",
+      "path": "atlas/lana_concat/runs/20261019_pbins",
+      "n_clusters": 5,
+      "n_samples": 2946,
+      "silhouette": null,
+      "created_at": "2026-10-19T15:33:09Z"
+    },
+    {
+      "method": "atlas",
+      "feature_set": "lana_concat",
+      "run_id": "20261019_thr0p05",
+      "path": "atlas/lana_concat/runs/20261019_thr0p05",
+      "n_clusters": 2,
+      "n_samples": 2946,
+      "silhouette": null,
+      "created_at": "2026-10-19T15:33:08Z"
+    },
+    {
+      "method": "atlas",
+      "feature_set": "lana_concat",
+      "run_id": "20261019_thr0p1",
+      "path": "atlas/lana_concat/runs/20261019_thr0p1",
+      "n_clusters": 2,
+      "n_samples": 2946,
+      "silhouette": null,
+      "created_at": "2026-10-19T15:33:08Z"
+    },
+    {
       "method": "cnmf",
       "feature_set": "concat_bands5z",
       "run_id": "20261012_190229",
@@ -366,6 +474,259 @@
     },
     {
       "method": "hierarchical",
+      "feature_set": "concat_bands15",
+      "run_id": "20261121_010253",
+      "created_at": "2026-11-21T00:03:04Z",
+      "n_samples": 1723,
+      "n_clusters": 28,
+      "silhouette": 0.057205502246098085,
+      "path": "hierarchical/concat_bands15/runs/20261121_010253",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15",
+      "run_id": "20261126_144452",
+      "created_at": "2026-11-26T13:45:01Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.06654780610785747,
+      "path": "hierarchical/concat_bands15/runs/20261126_144452",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15dct",
+      "run_id": "20261123_120037",
+      "created_at": "2026-11-23T11:00:48Z",
+      "n_samples": 1723,
+      "n_clusters": 8,
+      "silhouette": 0.06181360360427815,
+      "path": "hierarchical/concat_bands15dct/runs/20261123_120037",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15dct",
+      "run_id": "20261126_144643",
+      "created_at": "2026-11-26T13:46:50Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.0920502829428732,
+      "path": "hierarchical/concat_bands15dct/runs/20261126_144643",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15grad",
+      "run_id": "20261123_120049",
+      "created_at": "2026-11-23T11:00:59Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.07244520458852766,
+      "path": "hierarchical/concat_bands15grad/runs/20261123_120049",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15grad",
+      "run_id": "20261126_144651",
+      "created_at": "2026-11-26T13:47:07Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.09654292482762225,
+      "path": "hierarchical/concat_bands15grad/runs/20261126_144651",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15mom",
+      "run_id": "20261123_120059",
+      "created_at": "2026-11-23T11:01:03Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.04770501909530144,
+      "path": "hierarchical/concat_bands15mom/runs/20261123_120059",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15mom",
+      "run_id": "20261126_144708",
+      "created_at": "2026-11-26T13:47:15Z",
+      "n_samples": 1357,
+      "n_clusters": 22,
+      "silhouette": 0.06488963526486818,
+      "path": "hierarchical/concat_bands15mom/runs/20261126_144708",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261120_232752",
+      "created_at": "2026-11-20T22:27:57Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.05759204141130518,
+      "path": "hierarchical/concat_bands15n/runs/20261120_232752",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261121_010357",
+      "created_at": "2026-11-21T00:04:08Z",
+      "n_samples": 1723,
+      "n_clusters": 30,
+      "silhouette": 0.06770948805108261,
+      "path": "hierarchical/concat_bands15n/runs/20261121_010357",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261126_144552",
+      "created_at": "2026-11-26T13:46:01Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.08173408939881582,
+      "path": "hierarchical/concat_bands15n/runs/20261126_144552",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261120_232758",
+      "created_at": "2026-11-20T22:28:03Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.05759204140578397,
+      "path": "hierarchical/concat_bands15nu/runs/20261120_232758",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261121_010408",
+      "created_at": "2026-11-21T00:04:18Z",
+      "n_samples": 1723,
+      "n_clusters": 30,
+      "silhouette": 0.06770948806571511,
+      "path": "hierarchical/concat_bands15nu/runs/20261121_010408",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261126_144602",
+      "created_at": "2026-11-26T13:46:11Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.08173408942091512,
+      "path": "hierarchical/concat_bands15nu/runs/20261126_144602",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261120_232741",
+      "created_at": "2026-11-20T22:27:46Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.0500542356983375,
+      "path": "hierarchical/concat_bands15s/runs/20261120_232741",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261121_010337",
+      "created_at": "2026-11-21T00:03:47Z",
+      "n_samples": 1723,
+      "n_clusters": 29,
+      "silhouette": 0.06349000438992564,
+      "path": "hierarchical/concat_bands15s/runs/20261121_010337",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261126_144535",
+      "created_at": "2026-11-26T13:45:44Z",
+      "n_samples": 1357,
+      "n_clusters": 28,
+      "silhouette": 0.07196538751390626,
+      "path": "hierarchical/concat_bands15s/runs/20261126_144535",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261120_232746",
+      "created_at": "2026-11-20T22:27:52Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.05457673427124319,
+      "path": "hierarchical/concat_bands15t/runs/20261120_232746",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261121_010347",
+      "created_at": "2026-11-21T00:03:57Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.0536746522634782,
+      "path": "hierarchical/concat_bands15t/runs/20261121_010347",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261126_144544",
+      "created_at": "2026-11-26T13:45:52Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.06187833758181084,
+      "path": "hierarchical/concat_bands15t/runs/20261126_144544",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261120_232736",
+      "created_at": "2026-11-20T22:27:41Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.052190957999944394,
+      "path": "hierarchical/concat_bands15z/runs/20261120_232736",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261121_010326",
+      "created_at": "2026-11-21T00:03:37Z",
+      "n_samples": 1723,
+      "n_clusters": 30,
+      "silhouette": 0.06408025402498915,
+      "path": "hierarchical/concat_bands15z/runs/20261121_010326",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261126_144525",
+      "created_at": "2026-11-26T13:45:34Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.07952669463908847,
+      "path": "hierarchical/concat_bands15z/runs/20261126_144525",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
       "feature_set": "concat_bands2",
       "run_id": "20261013_183921",
       "created_at": "2026-10-13T16:39:28Z",
@@ -385,6 +746,28 @@
       "silhouette": 0.06450323454538616,
       "path": "hierarchical/concat_bands2/runs/20261017_193332",
       "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands2",
+      "run_id": "20261121_010313",
+      "created_at": "2026-11-21T00:03:19Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.06645700005326727,
+      "path": "hierarchical/concat_bands2/runs/20261121_010313",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands2",
+      "run_id": "20261126_144509",
+      "created_at": "2026-11-26T13:45:19Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.08930596471088785,
+      "path": "hierarchical/concat_bands2/runs/20261126_144509",
+      "cache": "concat_source_v19"
     },
     {
       "method": "hierarchical",
@@ -508,6 +891,127 @@
       "silhouette": 0.08916030536168784,
       "path": "hierarchical/concat_bands5/runs/20261017_193326",
       "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5",
+      "run_id": "20261121_010304",
+      "created_at": "2026-11-21T00:03:12Z",
+      "n_samples": 1723,
+      "n_clusters": 29,
+      "silhouette": 0.07593610138868487,
+      "path": "hierarchical/concat_bands5/runs/20261121_010304",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5",
+      "run_id": "20261126_144502",
+      "created_at": "2026-11-26T13:45:09Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.0879301722123926,
+      "path": "hierarchical/concat_bands5/runs/20261126_144502",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261120_232807",
+      "created_at": "2026-11-20T22:28:11Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.08971505985896806,
+      "path": "hierarchical/concat_bands5n/runs/20261120_232807",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261121_010428",
+      "created_at": "2026-11-21T00:04:35Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08950176887002698,
+      "path": "hierarchical/concat_bands5n/runs/20261121_010428",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261126_144620",
+      "created_at": "2026-11-26T13:46:27Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.1085119863950185,
+      "path": "hierarchical/concat_bands5n/runs/20261126_144620",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261120_232811",
+      "created_at": "2026-11-20T22:28:15Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.08971505985124266,
+      "path": "hierarchical/concat_bands5nu/runs/20261120_232811",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261121_010435",
+      "created_at": "2026-11-21T00:04:42Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08950176885640515,
+      "path": "hierarchical/concat_bands5nu/runs/20261121_010435",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261126_144628",
+      "created_at": "2026-11-26T13:46:35Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.10851198642370859,
+      "path": "hierarchical/concat_bands5nu/runs/20261126_144628",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261120_232803",
+      "created_at": "2026-11-20T22:28:07Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.05975099630312878,
+      "path": "hierarchical/concat_bands5s/runs/20261120_232803",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261121_010419",
+      "created_at": "2026-11-21T00:04:27Z",
+      "n_samples": 1723,
+      "n_clusters": 29,
+      "silhouette": 0.07828032543190136,
+      "path": "hierarchical/concat_bands5s/runs/20261121_010419",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261126_144612",
+      "created_at": "2026-11-26T13:46:20Z",
+      "n_samples": 1357,
+      "n_clusters": 29,
+      "silhouette": 0.08927402023904897,
+      "path": "hierarchical/concat_bands5s/runs/20261126_144612",
+      "cache": "concat_source_v19"
     },
     {
       "method": "hierarchical",
@@ -642,6 +1146,61 @@
       "silhouette": 0.0899451051714421,
       "path": "hierarchical/concat_hfa/runs/20261017_193338",
       "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_hfa",
+      "run_id": "20261121_010320",
+      "created_at": "2026-11-21T00:03:26Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08382012615546201,
+      "path": "hierarchical/concat_hfa/runs/20261121_010320",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_hfa",
+      "run_id": "20261126_144519",
+      "created_at": "2026-11-26T13:45:25Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.09297855100253834,
+      "path": "hierarchical/concat_hfa/runs/20261126_144519",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_hfas",
+      "run_id": "20261120_232815",
+      "created_at": "2026-11-20T22:28:18Z",
+      "n_samples": 1587,
+      "n_clusters": 8,
+      "silhouette": 0.08994510516521043,
+      "path": "hierarchical/concat_hfas/runs/20261120_232815",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_hfas",
+      "run_id": "20261121_010443",
+      "created_at": "2026-11-21T00:04:49Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08382012612850986,
+      "path": "hierarchical/concat_hfas/runs/20261121_010443",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "hierarchical",
+      "feature_set": "concat_hfas",
+      "run_id": "20261126_144635",
+      "created_at": "2026-11-26T13:46:42Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.09297855088549659,
+      "path": "hierarchical/concat_hfas/runs/20261126_144635",
+      "cache": "concat_source_v19"
     },
     {
       "method": "hierarchical",
@@ -1005,6 +1564,259 @@
     },
     {
       "method": "kmeans",
+      "feature_set": "concat_bands15",
+      "run_id": "20261121_005246",
+      "created_at": "2026-11-20T23:53:20Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.07637235534836968,
+      "path": "kmeans/concat_bands15/runs/20261121_005246",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15",
+      "run_id": "20261126_144452",
+      "created_at": "2026-11-26T13:45:23Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.08679131796602625,
+      "path": "kmeans/concat_bands15/runs/20261126_144452",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15dct",
+      "run_id": "20261123_115937",
+      "created_at": "2026-11-23T10:59:43Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.07723142430384099,
+      "path": "kmeans/concat_bands15dct/runs/20261123_115937",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15dct",
+      "run_id": "20261126_145000",
+      "created_at": "2026-11-26T13:50:15Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.10326601249871954,
+      "path": "kmeans/concat_bands15dct/runs/20261126_145000",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15grad",
+      "run_id": "20261123_115944",
+      "created_at": "2026-11-23T11:00:08Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08818121901234588,
+      "path": "kmeans/concat_bands15grad/runs/20261123_115944",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15grad",
+      "run_id": "20261126_145016",
+      "created_at": "2026-11-26T13:51:30Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.10998448260094502,
+      "path": "kmeans/concat_bands15grad/runs/20261126_145016",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15mom",
+      "run_id": "20261123_120008",
+      "created_at": "2026-11-23T11:00:15Z",
+      "n_samples": 1723,
+      "n_clusters": 11,
+      "silhouette": 0.06798027974372318,
+      "path": "kmeans/concat_bands15mom/runs/20261123_120008",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15mom",
+      "run_id": "20261126_145130",
+      "created_at": "2026-11-26T13:51:44Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.07827612109545629,
+      "path": "kmeans/concat_bands15mom/runs/20261126_145130",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261120_231145",
+      "created_at": "2026-11-20T22:11:56Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.08467788984179843,
+      "path": "kmeans/concat_bands15n/runs/20261120_231145",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261121_010404",
+      "created_at": "2026-11-21T00:04:39Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08657180509165216,
+      "path": "kmeans/concat_bands15n/runs/20261121_010404",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261126_144744",
+      "created_at": "2026-11-26T13:48:18Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.10489693603692526,
+      "path": "kmeans/concat_bands15n/runs/20261126_144744",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261120_231156",
+      "created_at": "2026-11-20T22:12:06Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.08467788982197368,
+      "path": "kmeans/concat_bands15nu/runs/20261120_231156",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261121_010439",
+      "created_at": "2026-11-21T00:05:13Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08657180509589385,
+      "path": "kmeans/concat_bands15nu/runs/20261121_010439",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261126_144818",
+      "created_at": "2026-11-26T13:48:48Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.10489693604316316,
+      "path": "kmeans/concat_bands15nu/runs/20261126_144818",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261102_220833",
+      "created_at": "2026-11-02T21:08:45Z",
+      "n_samples": 1587,
+      "n_clusters": 9,
+      "silhouette": 0.056749985251710516,
+      "path": "kmeans/concat_bands15s/runs/20261102_220833",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261121_010252",
+      "created_at": "2026-11-21T00:03:30Z",
+      "n_samples": 1723,
+      "n_clusters": 30,
+      "silhouette": 0.07478729906258992,
+      "path": "kmeans/concat_bands15s/runs/20261121_010252",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261126_144643",
+      "created_at": "2026-11-26T13:47:15Z",
+      "n_samples": 1357,
+      "n_clusters": 29,
+      "silhouette": 0.07635581919010068,
+      "path": "kmeans/concat_bands15s/runs/20261126_144643",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261102_225346",
+      "created_at": "2026-11-02T21:53:56Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.06595221800786506,
+      "path": "kmeans/concat_bands15t/runs/20261102_225346",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261121_010330",
+      "created_at": "2026-11-21T00:04:04Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.06724360841385255,
+      "path": "kmeans/concat_bands15t/runs/20261121_010330",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261126_144716",
+      "created_at": "2026-11-26T13:47:44Z",
+      "n_samples": 1357,
+      "n_clusters": 6,
+      "silhouette": 0.08739816716812217,
+      "path": "kmeans/concat_bands15t/runs/20261126_144716",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261102_220821",
+      "created_at": "2026-11-02T21:08:33Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.07762663950782403,
+      "path": "kmeans/concat_bands15z/runs/20261102_220821",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261121_010216",
+      "created_at": "2026-11-21T00:02:52Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.08090431473777529,
+      "path": "kmeans/concat_bands15z/runs/20261121_010216",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261126_144613",
+      "created_at": "2026-11-26T13:46:43Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.09953545151889517,
+      "path": "kmeans/concat_bands15z/runs/20261126_144613",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
       "feature_set": "concat_bands2",
       "run_id": "20261013_183918",
       "created_at": "2026-10-13T16:39:35Z",
@@ -1024,6 +1836,28 @@
       "silhouette": 0.08702418799568407,
       "path": "kmeans/concat_bands2/runs/20261017_192551",
       "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands2",
+      "run_id": "20261121_005341",
+      "created_at": "2026-11-20T23:53:57Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.09934654278972242,
+      "path": "kmeans/concat_bands2/runs/20261121_005341",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands2",
+      "run_id": "20261126_144542",
+      "created_at": "2026-11-26T13:45:58Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.11845922371488408,
+      "path": "kmeans/concat_bands2/runs/20261126_144542",
+      "cache": "concat_source_v19"
     },
     {
       "method": "kmeans",
@@ -1147,6 +1981,127 @@
       "silhouette": 0.10720393159316315,
       "path": "kmeans/concat_bands5/runs/20261017_192531",
       "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5",
+      "run_id": "20261121_005320",
+      "created_at": "2026-11-20T23:53:40Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.10811669509072587,
+      "path": "kmeans/concat_bands5/runs/20261121_005320",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5",
+      "run_id": "20261126_144523",
+      "created_at": "2026-11-26T13:45:42Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.12981899068605873,
+      "path": "kmeans/concat_bands5/runs/20261126_144523",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261120_231214",
+      "created_at": "2026-11-20T22:12:21Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.1101708584080045,
+      "path": "kmeans/concat_bands5n/runs/20261120_231214",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261121_010535",
+      "created_at": "2026-11-21T00:05:55Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.11157903477112752,
+      "path": "kmeans/concat_bands5n/runs/20261121_010535",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261126_144908",
+      "created_at": "2026-11-26T13:49:25Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.1374180677253973,
+      "path": "kmeans/concat_bands5n/runs/20261126_144908",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261120_231221",
+      "created_at": "2026-11-20T22:12:29Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.11017085840526382,
+      "path": "kmeans/concat_bands5nu/runs/20261120_231221",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261121_010555",
+      "created_at": "2026-11-21T00:06:16Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.11157903477448398,
+      "path": "kmeans/concat_bands5nu/runs/20261121_010555",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261126_144926",
+      "created_at": "2026-11-26T13:49:46Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.13741806775958654,
+      "path": "kmeans/concat_bands5nu/runs/20261126_144926",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261120_231206",
+      "created_at": "2026-11-20T22:12:14Z",
+      "n_samples": 1587,
+      "n_clusters": 12,
+      "silhouette": 0.07750115627631121,
+      "path": "kmeans/concat_bands5s/runs/20261120_231206",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261121_010513",
+      "created_at": "2026-11-21T00:05:35Z",
+      "n_samples": 1723,
+      "n_clusters": 29,
+      "silhouette": 0.0890903099461741,
+      "path": "kmeans/concat_bands5s/runs/20261121_010513",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261126_144848",
+      "created_at": "2026-11-26T13:49:07Z",
+      "n_samples": 1357,
+      "n_clusters": 30,
+      "silhouette": 0.09915588513805403,
+      "path": "kmeans/concat_bands5s/runs/20261126_144848",
+      "cache": "concat_source_v19"
     },
     {
       "method": "kmeans",
@@ -1281,6 +2236,61 @@
       "silhouette": 0.11640793595642872,
       "path": "kmeans/concat_hfa/runs/20261017_192608",
       "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_hfa",
+      "run_id": "20261121_005358",
+      "created_at": "2026-11-20T23:54:13Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.12682923939964874,
+      "path": "kmeans/concat_hfa/runs/20261121_005358",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_hfa",
+      "run_id": "20261126_144558",
+      "created_at": "2026-11-26T13:46:13Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.12055205582169283,
+      "path": "kmeans/concat_hfa/runs/20261126_144558",
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_hfas",
+      "run_id": "20261120_231229",
+      "created_at": "2026-11-20T22:12:35Z",
+      "n_samples": 1587,
+      "n_clusters": 5,
+      "silhouette": 0.1164079358776672,
+      "path": "kmeans/concat_hfas/runs/20261120_231229",
+      "cache": "concat_source_v17"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_hfas",
+      "run_id": "20261121_010616",
+      "created_at": "2026-11-21T00:06:31Z",
+      "n_samples": 1723,
+      "n_clusters": 5,
+      "silhouette": 0.1268292393647593,
+      "path": "kmeans/concat_hfas/runs/20261121_010616",
+      "cache": "concat_source_v18"
+    },
+    {
+      "method": "kmeans",
+      "feature_set": "concat_hfas",
+      "run_id": "20261126_144947",
+      "created_at": "2026-11-26T13:50:00Z",
+      "n_samples": 1357,
+      "n_clusters": 5,
+      "silhouette": 0.12055205574101734,
+      "path": "kmeans/concat_hfas/runs/20261126_144947",
+      "cache": "concat_source_v19"
     },
     {
       "method": "kmeans",
@@ -1657,110 +2667,194 @@
     {
       "method": "cnmf",
       "feature_set": "concat_bands15",
-      "run_id": "20261017_194301",
-      "created_at": "2026-10-17T17:43:01Z",
-      "n_samples": 1587,
+      "run_id": "20261126_152829",
+      "created_at": "2026-11-26T14:28:30Z",
+      "n_samples": 1357,
       "n_clusters": 7,
       "silhouette": null,
-      "path": "cnmf/concat_bands15/runs/20261017_194301",
+      "path": "cnmf/concat_bands15/runs/20261126_152829",
       "has_ranking": false,
-      "cache": "concat_source_v17"
+      "cache": "concat_source_v19"
     },
     {
       "method": "cnmf",
       "feature_set": "concat_bands5",
-      "run_id": "20261017_195011",
-      "created_at": "2026-10-17T17:50:11Z",
-      "n_samples": 1587,
+      "run_id": "20261126_153441",
+      "created_at": "2026-11-26T14:34:41Z",
+      "n_samples": 1357,
       "n_clusters": 7,
       "silhouette": null,
-      "path": "cnmf/concat_bands5/runs/20261017_195011",
+      "path": "cnmf/concat_bands5/runs/20261126_153441",
       "has_ranking": false,
-      "cache": "concat_source_v17"
+      "cache": "concat_source_v19"
     },
     {
       "method": "cnmf",
       "feature_set": "concat_bands2",
-      "run_id": "20261017_195555",
-      "created_at": "2026-10-17T17:55:55Z",
-      "n_samples": 1587,
+      "run_id": "20261126_153946",
+      "created_at": "2026-11-26T14:39:46Z",
+      "n_samples": 1357,
       "n_clusters": 7,
       "silhouette": null,
-      "path": "cnmf/concat_bands2/runs/20261017_195555",
+      "path": "cnmf/concat_bands2/runs/20261126_153946",
       "has_ranking": false,
-      "cache": "concat_source_v17"
+      "cache": "concat_source_v19"
     },
     {
       "method": "cnmf",
       "feature_set": "concat_hfa",
-      "run_id": "20261017_200121",
-      "created_at": "2026-10-17T18:01:22Z",
-      "n_samples": 1587,
+      "run_id": "20261126_154432",
+      "created_at": "2026-11-26T14:44:33Z",
+      "n_samples": 1357,
       "n_clusters": 7,
       "silhouette": null,
-      "path": "cnmf/concat_hfa/runs/20261017_200121",
+      "path": "cnmf/concat_hfa/runs/20261126_154432",
       "has_ranking": false,
-      "cache": "concat_source_v17"
+      "cache": "concat_source_v19"
     },
     {
-      "method": "atlas",
-      "feature_set": "lana_all",
-      "run_id": "20261019_thr0p05",
-      "path": "atlas/lana_all/runs/20261019_thr0p05",
-      "n_clusters": 2,
-      "n_samples": 2946,
+      "method": "cnmf",
+      "feature_set": "concat_bands15z",
+      "run_id": "20261126_155133",
+      "created_at": "2026-11-26T14:51:34Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
       "silhouette": null,
-      "created_at": "2026-10-19T15:33:08Z"
+      "path": "cnmf/concat_bands15z/runs/20261126_155133",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
     },
     {
-      "method": "atlas",
-      "feature_set": "lana_all",
-      "run_id": "20261019_thr0p1",
-      "path": "atlas/lana_all/runs/20261019_thr0p1",
-      "n_clusters": 2,
-      "n_samples": 2946,
+      "method": "cnmf",
+      "feature_set": "concat_bands15s",
+      "run_id": "20261126_155928",
+      "created_at": "2026-11-26T14:59:29Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
       "silhouette": null,
-      "created_at": "2026-10-19T15:33:08Z"
+      "path": "cnmf/concat_bands15s/runs/20261126_155928",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
     },
     {
-      "method": "atlas",
-      "feature_set": "lana_all",
-      "run_id": "20261019_pbins",
-      "path": "atlas/lana_all/runs/20261019_pbins",
-      "n_clusters": 5,
-      "n_samples": 2946,
+      "method": "cnmf",
+      "feature_set": "concat_bands15t",
+      "run_id": "20261126_160700",
+      "created_at": "2026-11-26T15:07:01Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
       "silhouette": null,
-      "created_at": "2026-10-19T15:33:08Z"
+      "path": "cnmf/concat_bands15t/runs/20261126_160700",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
     },
     {
-      "method": "atlas",
-      "feature_set": "lana_concat",
-      "run_id": "20261019_thr0p05",
-      "path": "atlas/lana_concat/runs/20261019_thr0p05",
-      "n_clusters": 2,
-      "n_samples": 2946,
+      "method": "cnmf",
+      "feature_set": "concat_bands15n",
+      "run_id": "20261126_161437",
+      "created_at": "2026-11-26T15:14:37Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
       "silhouette": null,
-      "created_at": "2026-10-19T15:33:08Z"
+      "path": "cnmf/concat_bands15n/runs/20261126_161437",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
     },
     {
-      "method": "atlas",
-      "feature_set": "lana_concat",
-      "run_id": "20261019_thr0p1",
-      "path": "atlas/lana_concat/runs/20261019_thr0p1",
-      "n_clusters": 2,
-      "n_samples": 2946,
+      "method": "cnmf",
+      "feature_set": "concat_bands15nu",
+      "run_id": "20261126_162215",
+      "created_at": "2026-11-26T15:22:15Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
       "silhouette": null,
-      "created_at": "2026-10-19T15:33:08Z"
+      "path": "cnmf/concat_bands15nu/runs/20261126_162215",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
     },
     {
-      "method": "atlas",
-      "feature_set": "lana_concat",
-      "run_id": "20261019_pbins",
-      "path": "atlas/lana_concat/runs/20261019_pbins",
-      "n_clusters": 5,
-      "n_samples": 2946,
+      "method": "cnmf",
+      "feature_set": "concat_bands5s",
+      "run_id": "20261126_162818",
+      "created_at": "2026-11-26T15:28:20Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
       "silhouette": null,
-      "created_at": "2026-10-19T15:33:09Z"
+      "path": "cnmf/concat_bands5s/runs/20261126_162818",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "cnmf",
+      "feature_set": "concat_bands5n",
+      "run_id": "20261126_163346",
+      "created_at": "2026-11-26T15:33:47Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
+      "silhouette": null,
+      "path": "cnmf/concat_bands5n/runs/20261126_163346",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "cnmf",
+      "feature_set": "concat_bands5nu",
+      "run_id": "20261126_163916",
+      "created_at": "2026-11-26T15:39:17Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
+      "silhouette": null,
+      "path": "cnmf/concat_bands5nu/runs/20261126_163916",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "cnmf",
+      "feature_set": "concat_hfas",
+      "run_id": "20261126_164406",
+      "created_at": "2026-11-26T15:44:06Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
+      "silhouette": null,
+      "path": "cnmf/concat_hfas/runs/20261126_164406",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "cnmf",
+      "feature_set": "concat_bands15dct",
+      "run_id": "20261126_164848",
+      "created_at": "2026-11-26T15:48:48Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
+      "silhouette": null,
+      "path": "cnmf/concat_bands15dct/runs/20261126_164848",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "cnmf",
+      "feature_set": "concat_bands15grad",
+      "run_id": "20261126_170025",
+      "created_at": "2026-11-26T16:00:26Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
+      "silhouette": null,
+      "path": "cnmf/concat_bands15grad/runs/20261126_170025",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
+    },
+    {
+      "method": "cnmf",
+      "feature_set": "concat_bands15mom",
+      "run_id": "20261126_170703",
+      "created_at": "2026-11-26T16:07:04Z",
+      "n_samples": 1357,
+      "n_clusters": 7,
+      "silhouette": null,
+      "path": "cnmf/concat_bands15mom/runs/20261126_170703",
+      "has_ranking": false,
+      "cache": "concat_source_v19"
     }
   ],
   "latest": {
@@ -1773,11 +2867,23 @@
       "concat_hg": "20261012_182452",
       "concat_rawds": "20261012_182520",
       "concat_hg_all": "20260906_132257",
-      "concat_bands5": "20261017_192531",
+      "concat_bands5": "20261126_144523",
       "concat_bands5z": "20261012_182614",
-      "concat_bands15": "20261017_192459",
-      "concat_bands2": "20261017_192551",
-      "concat_hfa": "20261017_192608"
+      "concat_bands15": "20261126_144452",
+      "concat_bands2": "20261126_144542",
+      "concat_hfa": "20261126_144558",
+      "concat_bands15z": "20261126_144613",
+      "concat_bands15s": "20261126_144643",
+      "concat_bands15t": "20261126_144716",
+      "concat_bands15n": "20261126_144744",
+      "concat_bands15nu": "20261126_144818",
+      "concat_bands5s": "20261126_144848",
+      "concat_bands5n": "20261126_144908",
+      "concat_bands5nu": "20261126_144926",
+      "concat_hfas": "20261126_144947",
+      "concat_bands15dct": "20261126_145000",
+      "concat_bands15grad": "20261126_145016",
+      "concat_bands15mom": "20261126_145130"
     },
     "hierarchical": {
       "raw": "20260605_185134",
@@ -1788,27 +2894,51 @@
       "concat_hg": "20261012_182510",
       "concat_rawds": "20261012_182518",
       "concat_hg_all": "20260906_132428",
-      "concat_bands5": "20261017_193326",
+      "concat_bands5": "20261126_144502",
       "concat_bands5z": "20261012_182536",
-      "concat_bands15": "20261017_193312",
-      "concat_bands2": "20261017_193332",
-      "concat_hfa": "20261017_193338"
+      "concat_bands15": "20261126_144452",
+      "concat_bands2": "20261126_144509",
+      "concat_hfa": "20261126_144519",
+      "concat_bands15z": "20261126_144525",
+      "concat_bands15s": "20261126_144535",
+      "concat_bands15t": "20261126_144544",
+      "concat_bands15n": "20261126_144552",
+      "concat_bands15nu": "20261126_144602",
+      "concat_bands5s": "20261126_144612",
+      "concat_bands5n": "20261126_144620",
+      "concat_bands5nu": "20261126_144628",
+      "concat_hfas": "20261126_144635",
+      "concat_bands15dct": "20261126_144643",
+      "concat_bands15grad": "20261126_144651",
+      "concat_bands15mom": "20261126_144708"
     },
     "atlas|lana_inout": "20260728_lana_p05_thr010",
     "cnmf": {
       "concat_hg": "20261012_184011",
       "concat_rawds": "20261012_184855",
       "concat_hg_all": "20260906_113147",
-      "concat_bands5": "20261017_195011",
+      "concat_bands5": "20261126_153441",
       "concat_bands5z": "20261012_190229",
-      "concat_bands15": "20261017_194301",
-      "concat_bands2": "20261017_195555",
-      "concat_hfa": "20261017_200121"
+      "concat_bands15": "20261126_152829",
+      "concat_bands2": "20261126_153946",
+      "concat_hfa": "20261126_154432",
+      "concat_bands15z": "20261126_155133",
+      "concat_bands15s": "20261126_155928",
+      "concat_bands15t": "20261126_160700",
+      "concat_bands15n": "20261126_161437",
+      "concat_bands15nu": "20261126_162215",
+      "concat_bands5s": "20261126_162818",
+      "concat_bands5n": "20261126_163346",
+      "concat_bands5nu": "20261126_163916",
+      "concat_hfas": "20261126_164406",
+      "concat_bands15dct": "20261126_164848",
+      "concat_bands15grad": "20261126_170025",
+      "concat_bands15mom": "20261126_170703"
     },
     "archetypes": {
       "concat_hg": "20260826_180756",
       "concat_rawds": "20260826_183725"
     }
   },
-  "updated_at": "2026-10-17T18:01:22Z"
+  "updated_at": "2026-11-26T16:07:04Z"
 }
