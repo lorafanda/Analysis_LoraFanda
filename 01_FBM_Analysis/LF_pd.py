@@ -64,8 +64,10 @@ def _paths_for_patient(patient_item: Any, block_name: str) -> Tuple[str, str, st
 
 
 def _find_onset_files(base_path: str) -> List[str]:
-    """Find onset/annotation files (.txt preferred else .tsv) in base_path."""
-    txts = glob.glob(os.path.join(base_path, "*.txt"))
+    """Find onset/annotation files (.txt preferred else .tsv) in base_path. A readme left in
+    raw/ is not a log (EL056's "READme_camille notes.txt", 2026-11-19)."""
+    txts = [f for f in glob.glob(os.path.join(base_path, "*.txt"))
+            if "readme" not in os.path.basename(f).lower().replace(" ", "").replace("_", "")]
     if txts:
         return txts
     return glob.glob(os.path.join(base_path, "*.tsv"))

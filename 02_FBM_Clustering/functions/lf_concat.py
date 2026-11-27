@@ -38,6 +38,17 @@ Three feature sets, mirroring the per-condition tracks:
                             median rms of that band (2026-11-02)
     concat_bands15t 15 x 90 concat_bands15 as a ternary map on the z-scored bands: +1 / -1
                             where |z| >= 1 and two neighbours agree, else 0 (2026-11-02)
+    concat_bands15n 15 x 90 concat_bands15 with each band divided by its split-half NOISE
+                            sd across the cohort (noise normalisation, weight = 1 + SNR per
+                            band; <cache>/band_noise.json from band_reliability.py) (2026-11-20)
+    concat_bands15nu 15 x 90 concat_bands15n then unit length per electrode (2026-11-20)
+    concat_bands5s   5 x 90 concat_bands5 per-band shape (the bands15s recipe) (2026-11-20)
+    concat_bands5n   5 x 90 concat_bands5 noise-normalised (2026-11-20)
+    concat_bands5nu  5 x 90 concat_bands5n then unit length per electrode (2026-11-20)
+    concat_hfas      1 x 90 concat_hfa as shape (2026-11-20)
+    concat_bands15dct  6 x 3 x 10 concat_bands15n -> 2D DCT per condition image, the low block, each coefficient / its noise sd (2026-11-21)
+    concat_bands15grad 3 x 15 x 90 concat_bands15n smoothed -> [map, d/dt, d/df], each channel-band / its noise sd (2026-11-21)
+    concat_bands15mom  3 x 2 x 2 x 6 per condition, phase and sign the moments of the thresholded activity: mass, centre, spread, tilt (2026-11-21)
     concat_raw    103 x 900 full-resolution ERSP, stitched (baseline; very high-dim; 129 before 2026-09-18)
 
 Feed the flattened matrix to lf_cluster_run.fit_and_save(feature_set='concat_*').
@@ -532,6 +543,294 @@ def concat_bands15t_features(X_concat: np.ndarray, *, n_blocks: int = 3,
     return T.reshape(n, -1).astype(np.float32)
 
 
+def concat_bands15n_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                             fmax_hz: float = DEFAULT_FMAX,
+                             time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                             noise_path=None) -> np.ndarray:
+    """concat_bands15 with each band centred and divided by its split-half NOISE sd across the
+    cohort (2026-11-20): noise normalisation, the reliability-weighted set.
+
+    Where concat_bands15z divides a band by its TOTAL sd (signal + noise, so every band gets
+    the same weight) this divides by the sd of the measurement noise alone, estimated from the
+    two half-cubes of every cohort electrode (ERSP_halves: odd / even trials):
+        var_noise(full mean) = var(half1 - half2) / 4   over all electrodes, conditions, bins,
+    one number per band, written by band_reliability.py to <cache>/band_noise.json together
+    with the split-half r and the signal / noise ratio it implies. A feature is then in
+    units of its band's noise sd, so a band's share of a squared Euclidean distance is
+    1 + SNR_b: a band without reproducible task structure contributes one unit of noise,
+    a band whose values repeat across halves contributes in proportion to how much. The
+    weight is measured, not chosen - the bands that carry the clustering are whichever
+    ones the halves agree on (Walther et al. 2016, multivariate noise normalisation).
+    Read a centroid of this set through the dB means of its members, never on a dB bar.
+    """
+    import json
+    if noise_path is None:
+        noise_path = Path(DEFAULT_CONCAT_CACHE) / "band_noise.json"
+    meta = json.load(open(noise_path))
+    sd = np.asarray(meta["noise_sd_db"], dtype=np.float64)
+    X = concat_bands15_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                time_bins_out=time_bins_out).astype(np.float64)
+    n_cols = n_blocks * time_bins_out
+    nb = X.shape[1] // n_cols
+    if sd.size != nb:
+        raise ValueError(f"{noise_path}: {sd.size} bands, the features have {nb}")
+    for b in range(nb):
+        sl = slice(b * n_cols, (b + 1) * n_cols)
+        blk = X[:, sl]
+        X[:, sl] = (blk - blk.mean()) / max(float(sd[b]), 1e-12)
+    return X.astype(np.float32)
+
+
+# ---- the scaling grid (2026-11-20) -----------------------------------------------------------
+# Three per-band transforms of a band set, each a cohort-level or per-electrode rule, so that
+# 15 bands / 5 bands / HFA can be compared at the same scaling:
+#   z      (band - mean) / sd over the cohort            equal weight per band
+#   s      band / sqrt(rms^2 + m_b^2) per electrode      per-band shape, floor m_b (bands15s recipe)
+#   n      (band - mean) / noise sd of the band          weight 1 + SNR per band (band_noise.json)
+#   nu     n, then each electrode's vector to unit length  shape of the noise-weighted map
+# On the halves of v17 (K = 7 k-means, ARI between the two halves of every electrode): raw 0.35,
+# z 0.45, s 0.55, n 0.46, nu 0.53; gated to electrodes with split-half r >= 0.4: 0.55 / 0.62 /
+# 0.65 / 0.62 / 0.68. For the one-band HFA set z and n are a scalar on raw and give the same
+# partition, so only hfa and hfas exist.
+
+def _bands_shape(X, n_cols):
+    X = X.astype(np.float64).copy()
+    for b in range(X.shape[1] // n_cols):
+        sl = slice(b * n_cols, (b + 1) * n_cols)
+        rms = np.sqrt((X[:, sl] ** 2).mean(1, keepdims=True))
+        m_b = max(float(np.median(rms)), 1e-12)
+        X[:, sl] = X[:, sl] / np.sqrt(rms ** 2 + m_b ** 2)
+    return X.astype(np.float32)
+
+
+def _bands_noise(X, n_cols, noise_path, key):
+    import json
+    if noise_path is None:
+        noise_path = Path(DEFAULT_CONCAT_CACHE) / "band_noise.json"
+    meta = json.load(open(noise_path))
+    if key not in meta:
+        raise KeyError(f"{noise_path} has no {key!r}: run band_reliability.py on this cache (it writes the "
+                       f"15-band, 5-band and HFA noise sd since 2026-11-20)")
+    sd = np.asarray(meta[key], dtype=np.float64)
+    X = X.astype(np.float64).copy()
+    nb = X.shape[1] // n_cols
+    if sd.size != nb:
+        raise ValueError(f"{noise_path}[{key}]: {sd.size} bands, the features have {nb}")
+    for b in range(nb):
+        sl = slice(b * n_cols, (b + 1) * n_cols)
+        blk = X[:, sl]
+        X[:, sl] = (blk - blk.mean()) / max(float(sd[b]), 1e-12)
+    return X.astype(np.float32)
+
+
+def _unit_rows(X):
+    X = X.astype(np.float64)
+    return (X / np.maximum(np.sqrt((X ** 2).sum(1, keepdims=True)), 1e-12)).astype(np.float32)
+
+
+def concat_bands15nu_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                              fmax_hz: float = DEFAULT_FMAX,
+                              time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                              noise_path=None) -> np.ndarray:
+    """concat_bands15n, then every electrode's 1350-vector scaled to unit length (2026-11-20):
+    the SHAPE of the noise-weighted map. Amplitude across the whole map is gone (a strong and a
+    weak electrode with the same pattern coincide); the relative size of the bands, in noise
+    units, is kept. Best scheme on the v17 halves (ARI 0.53, gated 0.68)."""
+    return _unit_rows(concat_bands15n_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                               time_bins_out=time_bins_out, noise_path=noise_path))
+
+
+def concat_bands5s_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                            fmax_hz: float = DEFAULT_FMAX,
+                            time_bins_out: int = DEFAULT_DS_TIME_BINS) -> np.ndarray:
+    """concat_bands5 as per-band shape within each electrode: the concat_bands15s recipe on the
+    five bands (2026-11-20)."""
+    return _bands_shape(concat_bands5_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                               time_bins_out=time_bins_out), n_blocks * time_bins_out)
+
+
+def concat_bands5n_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                            fmax_hz: float = DEFAULT_FMAX,
+                            time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                            noise_path=None) -> np.ndarray:
+    """concat_bands5 with each band centred and divided by its split-half noise sd across the
+    cohort (2026-11-20): the concat_bands15n recipe on the five bands. The noise sd is the
+    5-band one (band_noise.json 'bands5_noise_sd_db'), measured on the 5-band features, not
+    derived from the 15-band values."""
+    return _bands_noise(concat_bands5_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                               time_bins_out=time_bins_out),
+                        n_blocks * time_bins_out, noise_path, "bands5_noise_sd_db")
+
+
+def concat_bands5nu_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                             fmax_hz: float = DEFAULT_FMAX,
+                             time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                             noise_path=None) -> np.ndarray:
+    """concat_bands5n, then unit length per electrode (2026-11-20)."""
+    return _unit_rows(concat_bands5n_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                              time_bins_out=time_bins_out, noise_path=noise_path))
+
+
+def concat_hfas_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                         fmax_hz: float = DEFAULT_FMAX,
+                         time_bins_out: int = DEFAULT_DS_TIME_BINS) -> np.ndarray:
+    """concat_hfa as shape: the one band divided by sqrt(rms^2 + m^2) per electrode, m the cohort
+    median rms (2026-11-20). z-scoring or noise-dividing a single band is a scalar on concat_hfa
+    and changes no partition, so this is the only second HFA set."""
+    return _bands_shape(concat_hfa_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                            time_bins_out=time_bins_out), n_blocks * time_bins_out)
+
+
+# ---- the 2D shape sets (2026-11-21, Lora: the shape of activity across bands AND time, without blob
+# features). Both start from concat_bands15n and treat each condition's 15 x 30 block as an image.
+# Their per-feature noise sd comes from band_noise.json (keys dct_noise_sd / grad_noise_sd, written by
+# band_reliability.py from the same halves), so the weight of every coefficient or channel is
+# measured (1 + SNR), as the bands of concat_bands15n are.
+DCT_BLOCK = (6, 10)       # band-frequencies x time-frequencies kept per condition. Measured on v18's
+                          # halves: split-half r 0.65-0.82 inside the block, ~0.03 outside it; the block
+                          # holds 96 % of the r-weighted signal energy in 13 % of the coefficients.
+GRAD_SIGMA = (0.7, 1.5)   # Gaussian smoothing in (bands, bins) before the derivatives. Without it the
+                          # derivative channels' split-half r is 0.12 (d/dt) / 0.26 (d/df) on v18; with
+                          # it 0.42 / 0.43, the smoothed map itself 0.62 (the raw map 0.47).
+
+
+def _bands15n_cube(X_concat, *, n_blocks, fmax_hz, time_bins_out, noise_path):
+    """concat_bands15n as (n, 15 bands, n_blocks conditions, time_bins_out): the image per condition."""
+    F = concat_bands15n_features(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz,
+                                 time_bins_out=time_bins_out, noise_path=noise_path).astype(np.float64)
+    return F.reshape(len(F), -1, n_blocks, time_bins_out)
+
+
+def _noise_entry(noise_path, key, shape, check=None):
+    """A noise table of band_noise.json as an array of `shape`; `check` = settings it was measured for."""
+    import json
+    if noise_path is None:
+        noise_path = Path(DEFAULT_CONCAT_CACHE) / "band_noise.json"
+    meta = json.load(open(noise_path))
+    if key not in meta:
+        raise KeyError(f"{noise_path} has no {key!r}: run band_reliability.py on this cache (it writes the "
+                       f"2D sets' noise tables since 2026-11-21)")
+    for k, want in (check or {}).items():
+        if [float(v) for v in meta.get(k, [])] != [float(v) for v in want]:
+            raise ValueError(f"{noise_path}[{k}] = {meta.get(k)} was measured for another setting than "
+                             f"{list(want)}: rerun band_reliability.py")
+    sd = np.asarray(meta[key], dtype=np.float64).reshape(shape)
+    return np.maximum(sd, 1e-12)
+
+
+def concat_bands15dct_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                               fmax_hz: float = DEFAULT_FMAX,
+                               time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                               noise_path=None) -> np.ndarray:
+    """concat_bands15n with each condition's 15 x 30 image replaced by the DCT_BLOCK low-order
+    coefficients of its orthonormal 2D cosine transform, each coefficient divided by its own
+    split-half noise sd (2026-11-21).
+
+    The low cosines are where a blob lives - its position, its extent along time and along
+    frequency, its tilt - and the discarded coefficients are the pixel noise (v18: r 0.03).
+    The transform is orthonormal, so the Euclidean distance between two electrodes is the
+    distance between their low-passed images: a k-means here is a k-means on the smoothed map,
+    in a basis that nearly decorrelates smooth noise, so dividing by the per-coefficient noise sd
+    is the diagonal noise normalisation that the correlated-features critique asks for.
+    Layout: band-frequency, condition, time-frequency (concat_feature_names)."""
+    from scipy.fft import dctn
+    kf, kt = DCT_BLOCK
+    C = _bands15n_cube(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz, time_bins_out=time_bins_out,
+                       noise_path=noise_path)
+    D = dctn(C, axes=(1, 3), norm="ortho")[:, :kf, :, :kt]
+    sd = _noise_entry(noise_path, "dct_noise_sd", (kf, kt), check={"dct_block": DCT_BLOCK})
+    D = D / sd[None, :, None, :]
+    return D.reshape(len(D), -1).astype(np.float32)
+
+
+def concat_bands15grad_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                                fmax_hz: float = DEFAULT_FMAX,
+                                time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                                noise_path=None) -> np.ndarray:
+    """concat_bands15n smoothed with a Gaussian of GRAD_SIGMA per condition image, then three
+    channels - the smoothed map, its derivative along time, its derivative along frequency - each
+    channel's bands divided by their split-half noise sd (2026-11-21).
+
+    The derivatives carry where a response rises and falls and whether it leans across bands,
+    which the map's pixels only hold implicitly; smoothing first is what makes them repeat
+    across halves. The per-channel noise sd keeps a channel that does not repeat from outvoting
+    one that does. Layout: channel (map, dt, df), band, condition, time - three times the
+    concat_bands15 columns (concat_feature_names)."""
+    from scipy.ndimage import gaussian_filter
+    C = _bands15n_cube(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz, time_bins_out=time_bins_out,
+                       noise_path=noise_path)
+    S = gaussian_filter(C, sigma=(0.0, GRAD_SIGMA[0], 0.0, GRAD_SIGMA[1]), mode="nearest")
+    chans = [S, np.gradient(S, axis=3), np.gradient(S, axis=1)]
+    sd = _noise_entry(noise_path, "grad_noise_sd", (3, C.shape[1]), check={"grad_sigma": GRAD_SIGMA})
+    out = [ch / sd[i][None, :, None, None] for i, ch in enumerate(chans)]
+    return np.concatenate([ch.reshape(len(ch), -1) for ch in out], axis=1).astype(np.float32)
+
+
+# ---- the moments set (2026-11-21): "how big, how tall, how sloped", wherever it is -----------------
+MOM_TAU = 1.0          # activity counts above this many noise sd (on the smoothed noise-normalised map)
+MOM_PRIOR = 1.0        # one pixel's worth of activity spread evenly over the cell: an empty cell gives the
+                       # cell's centre, its uniform spread (0.29) and zero tilt instead of noise
+MOM_PHASE_SPLIT = 15   # of the 30 bins: 0-14 = stimulus phase, 15-29 = response phase (cfg.proportions 0/.5/.5)
+MOM_STATS = ("mass", "t", "f", "sd_t", "sd_f", "tilt")
+
+
+def moments_image(S):
+    """S (N, n_bands, n_time) smoothed noise-normalised images -> (N, 2 phases, 2 signs, 6 stats).
+
+    Per phase and sign the weights are max(+/-x - MOM_TAU, 0) plus the uniform prior; the stats are
+    log1p(mass), the activity-weighted centre in time and frequency (0-1 within the phase / the
+    band axis), the weighted sd along time and along frequency (0.29 = uniform), and the weighted
+    correlation of time and frequency (the tilt, -1..1). No connected components anywhere."""
+    N, nb, nt = S.shape
+    f = ((np.arange(nb) + 0.5) / nb)[None, :, None]
+    out = np.zeros((N, 2, 2, len(MOM_STATS)), dtype=np.float64)
+    for ph in range(2):
+        sl = slice(ph * MOM_PHASE_SPLIT, (ph + 1) * MOM_PHASE_SPLIT) if ph == 0 else slice(MOM_PHASE_SPLIT, nt)
+        ntp = sl.stop - sl.start
+        t = ((np.arange(ntp) + 0.5) / ntp)[None, None, :]
+        for si, sign in enumerate((1.0, -1.0)):
+            w = np.maximum(sign * S[:, :, sl] - MOM_TAU, 0.0) + MOM_PRIOR / (nb * ntp)
+            m = w.sum(axis=(1, 2))
+            tb = (w * t).sum(axis=(1, 2)) / m
+            fb = (w * f).sum(axis=(1, 2)) / m
+            dt = t - tb[:, None, None]
+            df = f - fb[:, None, None]
+            vt = (w * dt * dt).sum(axis=(1, 2)) / m
+            vf = (w * df * df).sum(axis=(1, 2)) / m
+            cv = (w * dt * df).sum(axis=(1, 2)) / m
+            out[:, ph, si, 0] = np.log1p(m - MOM_PRIOR)
+            out[:, ph, si, 1] = tb
+            out[:, ph, si, 2] = fb
+            out[:, ph, si, 3] = np.sqrt(vt)
+            out[:, ph, si, 4] = np.sqrt(vf)
+            out[:, ph, si, 5] = cv / np.sqrt(np.maximum(vt * vf, 1e-12))
+    return out
+
+
+def concat_bands15mom_features(X_concat: np.ndarray, *, n_blocks: int = 3,
+                               fmax_hz: float = DEFAULT_FMAX,
+                               time_bins_out: int = DEFAULT_DS_TIME_BINS,
+                               noise_path=None) -> np.ndarray:
+    """concat_bands15n smoothed (GRAD_SIGMA), then per condition, per phase (stimulus / response
+    half) and per sign (increases / decreases) the six moments of moments_image, each divided by
+    its split-half noise sd (2026-11-21): 3 x 2 x 2 x 6 = 72 features.
+
+    This is the set that answers "how big, how tall, how sloped" as numbers that do not depend on
+    where the activity sits inside the phase: a wide late rise and a wide early rise share their
+    size and tilt and differ in their centre. What it gives up is the pixel layout - two maps with
+    the same moments but different fine structure are the same electrode here - which is why it
+    is judged beside the pixel, DCT and gradient sets and not instead of them."""
+    from scipy.ndimage import gaussian_filter
+    C = _bands15n_cube(X_concat, n_blocks=n_blocks, fmax_hz=fmax_hz, time_bins_out=time_bins_out,
+                       noise_path=noise_path)
+    S = gaussian_filter(C, sigma=(0.0, GRAD_SIGMA[0], 0.0, GRAD_SIGMA[1]), mode="nearest")
+    M = np.stack([moments_image(S[:, :, c, :]) for c in range(S.shape[2])], axis=1)      # (n, cond, ph, sign, stat)
+    sd = _noise_entry(noise_path, "mom_noise_sd", (2, 2, len(MOM_STATS)),
+                      check={"mom_params": (MOM_TAU, MOM_PRIOR, MOM_PHASE_SPLIT), "grad_sigma": GRAD_SIGMA})
+    M = M / sd[None, None, :, :, :]
+    return M.reshape(len(M), -1).astype(np.float32)
+
+
 def concat_raw_features(X_concat: np.ndarray) -> np.ndarray:
     """(n, n_freq * 3*n_time): full-resolution flatten. Very high-dimensional —
     the per-condition `raw` track already scores worst on silhouette; kept as the
@@ -558,17 +857,31 @@ def concat_feature_names(kind: str, *, n_blocks: int = 3,
         kind, n_time_ds = "concat_hfa", int(_m.group(1))
     if kind in ("concat_rawds", "concat_bands5", "concat_bands5z", "concat_bands15",
                 "concat_bands2", "concat_hfa", "concat_bands15z", "concat_bands15s",
-                "concat_bands15t"):
+                "concat_bands15t", "concat_bands15n", "concat_bands15nu",
+                "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas"):
         # bands5z is bands5 rescaled, bands15 is rawds renamed and bands15z / bands15s are
         # bands15 rescaled, so in every case the columns are identical to what they stand
         # in for and every reshape, grid and centroid renderer downstream keeps working
         edges = {"concat_bands5": FREQ_BANDS_5_TO_400HZ,
                  "concat_bands5z": FREQ_BANDS_5_TO_400HZ,
+                 "concat_bands5s": FREQ_BANDS_5_TO_400HZ,
+                 "concat_bands5n": FREQ_BANDS_5_TO_400HZ,
+                 "concat_bands5nu": FREQ_BANDS_5_TO_400HZ,
                  "concat_bands2": FREQ_BANDS_2,
-                 "concat_hfa": FREQ_BAND_HFA}.get(kind, FREQ_BANDS_15_TO_400HZ)
+                 "concat_hfa": FREQ_BAND_HFA,
+                 "concat_hfas": FREQ_BAND_HFA}.get(kind, FREQ_BANDS_15_TO_400HZ)
         bands = [f"{int(lo)}-{int(hi)}" for lo, hi in edges]
         return [f"{c}|{b}Hz|t{t:02d}" for b in bands for c in conds
                 for t in range(n_time_ds)]
+    if kind == "concat_bands15dct":
+        kf, kt = DCT_BLOCK
+        return [f"{c}|dctF{i:02d}|dctT{j:02d}" for i in range(kf) for c in conds for j in range(kt)]
+    if kind == "concat_bands15grad":
+        bands = [f"{int(lo)}-{int(hi)}" for lo, hi in FREQ_BANDS_15_TO_400HZ]
+        return [f"{c}|{b}Hz|{ch}|t{t:02d}" for ch in ("map", "dt", "df") for b in bands for c in conds
+                for t in range(n_time_ds)]
+    if kind == "concat_bands15mom":
+        return [f"{c}|{ph}|{sg}|{st}" for c in conds for ph in ("stim", "resp") for sg in ("pos", "neg") for st in MOM_STATS]
     if kind == "concat_raw":
         return [f"{c}|f{f:03d}|t{t:03d}" for f in range(103) for c in conds
                 for t in range(n_time_block)]

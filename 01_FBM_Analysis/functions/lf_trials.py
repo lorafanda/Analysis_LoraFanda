@@ -24,6 +24,7 @@ def collect_trials(
     all_out=None,                 # optional dict, filled with EVERY trial and why it went
     bad_spans=None,               # [(start_s, end_s, label), ...] on the recording clock; None = no rule
     bad_spans_pre_s=0.0,          # how far before onset the trial is considered to start (the ERSP baseline)
+    no_outlier_conditions=None,   # conditions ("picture" / "audio" / "reading") where the outlier rule is NOT applied
 ):
     """
     Collect trial onset/offset/end indices from *.tsv files in `prep_dir`, normalize condition
@@ -53,6 +54,11 @@ def collect_trials(
         Stretches of the recording no trial may touch (seizures, discharge bursts). A
         trial is dropped when [onset - bad_spans_pre_s, trial_end] overlaps one; it is
         the first reason tested, so the tag says why regardless of the other filters.
+    no_outlier_conditions : iterable of str, optional
+        Normalised condition names for which step 2 (the duration-outlier rule: IQR, z or
+        percentile) is skipped. The stimulus floor, the response limits, the accuracy filter
+        and the bad spans still apply there. The report row of such a condition says
+        outlier_method "none" and has no fences. (2026-11-16, cfg.iqr_skip.)
     """
 
     # Language suffixes were enumerated one at a time, and the list fell behind the
@@ -184,6 +190,7 @@ def collect_trials(
     method_norm = str(outlier_method).strip().lower()
     if method_norm in ("pct", "quant", "quantile"):
         method_norm = "percentile"
+    _no_outlier = {str(c).strip().lower() for c in (no_outlier_conditions or ())}
 
     for cond, seq in by_cond.items():
         on   = np.array([r["sample"] for r in seq], dtype=np.int64)
@@ -245,7 +252,10 @@ def collect_trials(
         legacy_p_low = float(p_low)
         legacy_p_high = float(p_high)
 
-        if keep.any():
+        if cond in _no_outlier:
+            print(f"  [trials] {patient_id or 'patient'} | {cond}: duration-outlier rule not applied "
+                  f"(no_outlier_conditions)")
+        if keep.any() and cond not in _no_outlier:
             pdur = post_s[keep]
 
             if method_norm == "iqr":
@@ -328,7 +338,8 @@ def collect_trials(
             if float(min_post_s) > 0:
                 _plt.axvline(float(min_post_s), color="orange", ls="--", label=f"min_post={min_post_s:.1f}s")
             _plt.title(f"{patient_id} | {cond} | stim≥{min_stim_s:.2f}s | "
-                       f"{min_post_s:.1f}s≤post≤{max_post_s:.1f}s | {method_norm}")
+                       f"{min_post_s:.1f}s≤post≤{max_post_s:.1f}s | "
+                       f"{'no outlier rule' if cond in _no_outlier else method_norm}")
             _plt.xlabel("Post duration (s)"); _plt.ylabel("Count"); _plt.legend(); _plt.tight_layout()
             out_png = os.path.join(qc_dir, f"{patient_id}_{cond}_{method_norm}_postDur_QC.png")
             _plt.savefig(out_png, dpi=160); _plt.close()
@@ -338,7 +349,7 @@ def collect_trials(
             n_in=len(on), n_kept=int(keep.sum()),
             stim_min=float(stim_s.min()), stim_med=float(np.median(stim_s)), stim_max=float(stim_s.max()),
             post_min=float(post_s.min()), post_med=float(np.median(post_s)), post_max=float(post_s.max()),
-            outlier_method=str(outlier_method),
+            outlier_method=("none" if cond in _no_outlier else str(outlier_method)),
             min_post_s=float(min_post_s),
             max_post_s=float(max_post_s),
             z_low=z_low_used, z_high=z_high_used,

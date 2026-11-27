@@ -188,6 +188,10 @@ def main() -> int:
         print(f"gate         : bins beyond max({LD.DEFAULT_THR_POS} dB, {LD.DEFAULT_NOISE_K:g} x noise); "
               f"noise median {meta.noise_db.median():.2f} dB, threshold raised for {int(raised.sum())} "
               f"of {len(meta)} electrode-conditions, {int(meta.noise_db.isna().sum())} without halves")
+    if "blob_score_pos" in meta.columns:
+        print(f"gate rule    : blob (the LM visualizer's gate window), delta {LD.DEFAULT_BLOB_DELTA:g} dB, "
+              f"min score {LD.DEFAULT_BLOB_MIN_SCORE} = |mean| dB x area % (+, -); "
+              f"{int(meta.high_activity.sum())} of {len(meta)} cubes pass")
 
     out.mkdir(parents=True, exist_ok=True)
     per = (df.groupby("patient_id").size().rename("gated")

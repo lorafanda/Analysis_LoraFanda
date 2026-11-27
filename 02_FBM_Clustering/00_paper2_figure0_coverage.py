@@ -5,16 +5,16 @@
     python 00_paper2_figure0_coverage.py                      both figures
     python 00_paper2_figure0_coverage.py --k 8 --feature-set concat_hg
 
-THE PAPER'S FIG 0 (FIG0_cohort.png)
-    A   the task, shown through four electrodes: for each, where it is on its own
-        hemisphere, and its three conditions concatenated on the warped time axis
-        every later figure uses - stimulus, then the response cue at mid-block.
-        One auditory, one visual, one motor, one preparatory. HAND-PICKED
-        ILLUSTRATIONS, named in EXEMPLARS below with the reading Lora gave them;
-        the caption records each one's coordinates, gate margins and whether it is in
-        the analysed cohort.
-    B   every electrode the gate saw, on the brain - left, from above, right - the
-        ones it kept in green, the ones it rejected in grey.
+THE PAPER'S FIG 0 (FIG0_cohort.png), the paper's Figure 1 (redrawn 2026-10-30)
+    ONE panel. Over each condition's block, its trial: the stimulus screen over the
+    stimulus half and the "?" response cue over the response half. Under it one row
+    per exemplar - where it sits on its own hemisphere, and its three conditions
+    concatenated on the warped time axis every later figure uses, framed in its
+    type's colour - with nothing written beside the rows. The exemplars are named in
+    EXEMPLARS below; the caption records each one's coordinates, gate margins and
+    whether it is in the analysed cohort. The bottom cube carries the % of trial axis.
+    Under the rows (2026-11-01), the electrodes the gate kept, on the brain, each in its
+    patient's colour; the ones it rejected are only in the supplement's panel B.
 
 THE SUPPLEMENT (FIG0_cohort_supplement.png)
     A   electrodes per patient: the total the gate SAW (hatched) and the number that
@@ -25,6 +25,8 @@ THE SUPPLEMENT (FIG0_cohort_supplement.png)
     E   an electrode that JUST passed the gate, and F one that JUST failed - on the
         same shaft where such a pair exists - with the counted bins outlined and the
         count that decided it
+    The paper version (--paper) is A and B only: C and D went on 2026-10-27 (every kept
+    electrode has a LanA value), E and F on 2026-11-01 (Lora).
 
 WHAT 'TOTAL' MEANS. The electrodes the gate actually saw: the ungated table for the
 cohort's patients, minus what lf_concat removes BEFORE the gate - non-neural channels,
@@ -104,19 +106,35 @@ FMAX = 400.0        # Hz, the top of the cube the gate counts over
 FATES = ("kept", "failed the gate", "grid contact", "microelectrode",
          "non-neural channel", "missing a condition", "patient not in the cohort")
 
-# THE FOUR ELECTRODES OF PANEL A. Chosen by hand as illustrations of the task, not by
-# any statistic; the reading in the fourth column is Lora's. A kind whose patient is
-# None is skipped with a note, so the figure still builds while a choice is pending.
-#   kind, patient, electrode, region, what it shows, colour
+# THE ELECTRODES OF THE PAPER'S FIGURE 1 (Lora, 2026-10-30), top to bottom. One per type she
+# kept - the type's most representative electrode in the main solution (15 bands, convex NMF,
+# K = 7): the highest correlation with the type's mean among electrodes with a loading of at
+# least 0.5 on it, PAT_3455 left out for its broadband burst - and two chosen by hand:
+# PAT_5533 IPD3 for the audio-stimulus type (her choice; the clustering gives it no loading on
+# that type: beta decrease 0.37, low-frequency rise 0.36, production 0.27) and a visual
+# electrode, EL043 IOG7, which stands for no type and is framed grey. The response-period fall,
+# low-frequency rise and sentence-stimulus types have no row (her decision). The frame colour is
+# the type's colour in FIG 1 at K = 7; nothing is written beside the rows, the legend names them.
+# The readings are descriptions of each cube (Claude, 2026-10-30), except the visual one (hers).
+# A row whose patient is None is skipped with a note, so the figure still builds.
+#   kind, patient, electrode, region, what it shows, frame colour
+K_TYPES = 7
+NOTYPE = "#7d848c"           # the frame of an electrode that stands for no type
 EXEMPLARS = [
-    ("auditory", "PAT_3455", "OTD7", "superior temporal gyrus",
-     "selective to the auditory stimulus, and again when the patient speaks", BLUE),
-    ("visual", "EL043", "IOG7", "inferior occipital gyrus",
-     "responds to the picture and the written sentence, not to the sound", PURPLE),
-    ("motor", "PAT_6953", "TPD10", "sensorimotor cortex, around the central sulcus",
-     "the verbal response: a burst after the cue in every condition, nothing to the stimulus", RED),
-    ("preparatory", "PAT_6854", "IAG6", "anterior insula",
-     "activity building toward the response cue in every condition", ORANGE),
+    ("c5 production", "EL033", "PHG_R12", "right middle temporal",
+     "high gamma after the response cue in every condition, nothing to the stimulus",
+     P2.cluster_col(5, K_TYPES)),
+    ("c0 beta decrease", "PAT_1327", "CPG13", "left postcentral",
+     "beta down through the trial, high gamma up after the response cue",
+     P2.cluster_col(0, K_TYPES)),
+    ("c2 broadband decrease", "PAT_3965", "had6", "right inferior temporal",
+     "broadband power down during the stimulus and the response, most in sentences",
+     P2.cluster_col(2, K_TYPES)),
+    ("c1 audio-stimulus low-frequency", "PAT_5533", "IPD3", "right insula",
+     "high gamma to the spoken stimulus, and after the cue in picture and sentences",
+     P2.cluster_col(1, K_TYPES)),
+    ("visual (no type)", "EL043", "IOG7", "inferior occipital gyrus",
+     "responds to the picture and the written sentence, not to the sound", NOTYPE),
 ]
 
 
@@ -317,8 +335,9 @@ def cube_of(t, patient, electrode, conds):
     return np.concatenate(arrs, axis=1), arrs, rows, nf, nt
 
 
-def draw_cube(ax, A, conds, nf):
-    """The concatenated ERSP with the block boundaries and the GO cue dashed."""
+def draw_cube(ax, A, conds, nf, yticks=None, ylabel=True):
+    """The concatenated ERSP with the block boundaries and the GO cue dashed. `yticks` and
+    `ylabel` let FIG 0 draw the bare rows of the paper's Figure 1 (2026-10-30)."""
     x = np.linspace(0, len(conds), A.shape[1])
     f = np.linspace(0, FMAX, nf)
     ax.pcolormesh(x, f, A, cmap=P2.ERSP_CMAP, vmin=-VLIM, vmax=VLIM, shading="auto",
@@ -329,60 +348,79 @@ def draw_cube(ax, A, conds, nf):
             ax.axvline(b, color=INK, lw=P2.pw(1.2))
     ax.set_xlim(0, len(conds)); ax.set_ylim(0, FMAX)
     ax.set_xticks([])
-    ax.set_ylabel("Hz", fontsize=P2.fs(7.6))
+    if yticks is not None:
+        ax.set_yticks(list(yticks))
+    if ylabel:
+        ax.set_ylabel("Hz", fontsize=P2.fs(7.6))
     ax.tick_params(labelsize=P2.fs(7), colors=MUTED, length=2)
     return x
 
 
 # ---- panels: the paper -----------------------------------------------------------
-# FIG 0 reads the third condition as "sentences"; the names are written over the first
-# exemplar only, so the three strips below it read as the same strip without saying so
-# three more times
-COND0 = {"audio": "audio", "picture": "picture", "reading": "sentences"}
-STRIP_H, STRIP_H_LABELLED = 0.30, 0.56      # strip height vs the cube: plain, worded
+# THE PAPER'S FIGURE 1 (Lora, 2026-10-30): ONE panel. Over each condition's block, that
+# condition's trial - the stimulus screen over the stimulus half, the "?" response cue over
+# the response half - and under it one row per exemplar: where it sits on its own hemisphere
+# and its three conditions concatenated, the cube framed in its type's colour. Nothing is
+# written beside the rows: the legend names them. The bottom cube has the % of trial axis;
+# under the rows, the kept electrodes on the brain, coloured as in FIG S0 B (2026-11-01).
+SENTENCE_EXAMPLE = "After every meal\nit's good to\nbrush your ..."   # the paradigm figure's example
 
 
-def strip_0(ax, conds, labelled, ratio):
-    """FIG 0's trial strip: P2.trial_strip's boxes and icons, with the words handled
-    differently. Only the FIRST exemplar carries them - the condition name over each
-    block and "stimulus" / "response" over that block's two boxes.
+def _SCREEN():
+    """Type on the site's version (a 12.3-in canvas at screen size) is drawn 1.45 x larger;
+    on paper fs() already scales it to the printed size."""
+    return 1.0 if P2.paper() else 1.45
 
-    `ratio` is this axis's height relative to the cube under it. The boxes are placed
-    in cube units and divided by it, so a worded strip (a taller axis) draws its boxes
-    at exactly the size the plain strips draw theirs, and the four strips line up.
-    """
-    from matplotlib.patches import Rectangle
-    ncond = len(conds)
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-    ax.set_xticks([]); ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    # P2.trial_strip's box band (0.10 to 0.88 of a STRIP_H-tall axis), in cube units
-    y0, yh = 0.10 * STRIP_H / ratio, 0.78 * STRIP_H / ratio
-    half = 1.0 / (2 * ncond)
+
+def _icon(ax, xc, w, y0, h):
+    """A square icon area centred on xc, in the data units of a header drawn in blocks."""
+    ia = ax.inset_axes([xc - w / 2, y0, w, h], transform=ax.transData)
+    ia.set_xlim(0, 1); ia.set_ylim(0, 1)
+    ia.set_aspect("equal", adjustable="box")
+    ia.axis("off")
+    return ia
+
+
+def header_0(ax, conds):
+    """Each condition's trial over its own block (x in blocks, the same x as the cubes):
+    the stimulus screen over the stimulus half - the speaker with the fixation cross that
+    stays on screen while the definition is spoken, the picture, the written sentence - and
+    the "?" response cue over the response half; the condition's name above the screens,
+    "stimulus" / "response" under them."""
+    from matplotlib.patches import FancyBboxPatch
+    n = len(conds)
+    ax.set_xlim(0, n); ax.set_ylim(0, 1)
+    ax.axis("off")
     for b, cond in enumerate(conds):
-        x0 = b / ncond
-        for k_, (bx0, bx1) in enumerate(((x0, x0 + half), (x0 + half, x0 + 2 * half))):
-            ax.add_patch(Rectangle((bx0 + 0.004, y0), (bx1 - bx0) - 0.008, yh,
-                                   fc="white", ec=GREY, lw=P2.pw(0.9), zorder=1))
-            a = P2._icon_axes(ax, bx0, bx1, y0=y0 + 0.03 / 0.78 * yh, h=0.70 / 0.78 * yh)
-            if k_ == 0:
-                P2.STIM_ICON[cond](a)
+        ax.text(b + 0.5, 0.98, P2.COND_LABEL[cond], ha="center", va="top",
+                fontsize=P2.fs(8.6 * _SCREEN()), color=INK)
+        for k_, (x0, x1) in enumerate(((b + 0.05, b + 0.45), (b + 0.55, b + 0.95))):
+            ax.add_patch(FancyBboxPatch((x0, 0.24), x1 - x0, 0.48,
+                                        boxstyle="round,pad=0,rounding_size=0.025",
+                                        fc="white", ec=GREY, lw=P2.pw(0.8)))
+            xc = (x0 + x1) / 2
+            if k_ == 1:
+                ax.text(xc, 0.48, "?", ha="center", va="center", fontsize=P2.fs(11 * _SCREEN()),
+                        color=INK, fontweight="bold")
+            elif cond == "audio":
+                P2.icon_audio(_icon(ax, xc - 0.04, 0.15, 0.31, 0.34))
+                ax.text(xc + 0.09, 0.48, "+", ha="center", va="center",
+                        fontsize=P2.fs(8.5 * _SCREEN()), color=INK)
+            elif cond == "picture":
+                P2.icon_picture(_icon(ax, xc, 0.34, 0.25, 0.47))
             else:
-                P2._glyph_path(a, "?", INK, frac=0.66)
-        if labelled:
-            top = y0 + yh
-            for k_, word in enumerate(("stimulus", "response")):
-                ax.text(x0 + half * (k_ + 0.5), top + 0.02 / ratio, word, ha="center",
-                        va="bottom", fontsize=P2.fs(6.6), color=MUTED, transform=ax.transAxes)
-            ax.text(x0 + half, top + 0.11 / ratio, COND0[cond], ha="center", va="bottom",
-                    fontsize=P2.fs(8.4), color=INK, transform=ax.transAxes)
+                ax.text(xc, 0.48, SENTENCE_EXAMPLE, ha="center", va="center",
+                        fontsize=P2.fs(5.0 * _SCREEN()), color=INK, linespacing=1.1)
+        for k_, word in enumerate(("stimulus", "response")):
+            ax.text(b + 0.25 + 0.5 * k_, 0.10, word, ha="center", va="center",
+                    fontsize=P2.fs(6.4 * _SCREEN()), color=MUTED)
 
 
-def panel_exemplar(axH, axB, axS, axC, t, ex, gp, keys, first):
-    """One electrode: a header line, where it sits on its own hemisphere, and its
-    three conditions concatenated under the trial strip. `first` says whether this
-    is the exemplar whose strip carries the words."""
+def panel_exemplar(axB, axC, t, ex, gp, keys, first, last=False):
+    """One electrode: alone on the lateral view of its own hemisphere in its colour, and its
+    three conditions concatenated, the cube framed in the same colour. Nothing is written
+    beside it; `first` puts the one "Hz" over the top row, `last` the % of trial axis under
+    the bottom one (FIG 2's ticks: 0 and 50 per condition, 100 at the end)."""
     kind, patient, electrode, region, reading, col = ex
     conds = gp["conds"]
     A, arrs, rows, nf, nt = cube_of(t, patient, electrode, conds)
@@ -391,36 +429,22 @@ def panel_exemplar(axH, axB, axS, axC, t, ex, gp, keys, first):
     if not np.isfinite(xyz[0, 0]):
         raise SystemExit(f"{patient} {electrode}: no fsaverage coordinate, cannot place it")
     side = str(hemi[0])
-    # the brain: this electrode alone, large, on the lateral view of its hemisphere
     _fresh_scenes()
     img, _ = render_set(side, xyz, hemi, rgba_of(col)[None, :],
                         np.array([P2.BG_RADIUS * 3.2]))
     _show(axB, img)
-    axB.text(0.02, 0.02, "LH" if side == "L" else "RH",
-             transform=axB.transAxes, ha="left", va="bottom", fontsize=P2.fs(6.8), color=MUTED)
-    # the header; its text stays in the upper 60% so the strip has air above it
-    axH.axis("off")
-    if P2.paper():
-        # one line: the kind and the contact; the reading is in the legend (2026-10-27)
-        axH.text(0, 0.50, kind.upper(), transform=axH.transAxes, ha="left", va="center",
-                 fontsize=P2.fs(9.2), color=col, fontweight="bold")
-        axH.text(0.17, 0.50, f"{patient} · {electrode} · {region}", transform=axH.transAxes,
-                 ha="left", va="center", fontsize=P2.fs(8.2), color=INK)
-    else:
-        axH.text(0, 0.86, kind.upper(), transform=axH.transAxes, ha="left", va="center",
-                 fontsize=P2.fs(10.2), color=col, fontweight="bold")
-        axH.text(0.17, 0.86, f"{patient} · {electrode} · {region}", transform=axH.transAxes,
-                 ha="left", va="center", fontsize=P2.fs(9.6), color=INK)
-        axH.text(0.17, 0.56, reading, transform=axH.transAxes, ha="left", va="center",
-                 fontsize=P2.fs(8.2), color=MUTED, style="italic")
-    # the strip and the cube; on paper the strip is drawn once, over the first row
-    if P2.paper() and not first:
-        axS.axis("off")
-    else:
-        strip_0(axS, conds, first, STRIP_H_LABELLED if first else STRIP_H)
-    draw_cube(axC, A, conds, nf)
+    draw_cube(axC, A, conds, nf, yticks=[0, FMAX], ylabel=False)
+    if first:
+        axC.text(-0.01, 1.03, "Hz", transform=axC.transAxes, ha="right", va="bottom",
+                 fontsize=P2.fs(6.6 * _SCREEN()), color=MUTED)
+    if last:
+        nb = len(conds)
+        axC.set_xticks([b + f for b in range(nb) for f in (0.0, 0.5)] + [nb])
+        axC.set_xticklabels(["0", "50"] * nb + ["100"], fontsize=P2.fs(6.4 * _SCREEN()))
+        axC.set_xlabel("% of trial", fontsize=P2.fs(6.6 * _SCREEN()), color=MUTED,
+                       labelpad=P2.pw(1.5))
     for s_ in axC.spines.values():
-        s_.set_color(col); s_.set_linewidth(1.4)
+        s_.set_color(col); s_.set_linewidth(P2.pw(1.4))
     return dict(kind=kind, patient=patient, electrode=electrode, region=region,
                 reading=reading, hemi=side, x=float(xyz[0, 0]), y=float(xyz[0, 1]),
                 z=float(xyz[0, 2]), in_cohort=key in keys,
@@ -435,111 +459,75 @@ def figure_0_paper(t, u, d, gp):
     for e in EXEMPLARS:
         if e[1] is None:
             print(f"    NOTE no electrode chosen yet for the {e[0]} exemplar - skipped")
-
-    # B: what the gate saw, kept in green, rejected in grey
-    uxyz, uhemi = coords(u.key.to_list())
-    kept = u.kept.to_numpy()
-    rgba_u = np.where(kept[:, None], rgba_of(GREEN), rgba_of(P2.BG, 150)).astype(np.uint8)
-    rad_u = np.where(kept, P2.BG_RADIUS * 1.25, P2.BG_RADIUS * 0.95)
-
-    # ONE COLUMN, top to bottom. Every exemplar row is header + strip + cube; the first
-    # row's strip is taller because it carries the words, and the row heights follow so
-    # the four cubes come out the same height. The outer ratio for A includes the gaps
-    # between rows, which GridSpec takes out of A's share.
     n_ex = max(len(exs), 1)
     pap = P2.paper()
-    hH = 0.30 if pap else 0.46                       # the header row
-    def strip_h(i):
-        return STRIP_H_LABELLED if i == 0 else (0.05 if pap else STRIP_H)
-    rows_h = [hH + strip_h(i) + 1.0 for i in range(n_ex)]
-    gapA = 0.16 if pap else 0.22
-    A_units = sum(rows_h) + gapA * (n_ex - 1) * (sum(rows_h) / n_ex)
-    fig = plt.figure(figsize=(P2.canvas(12.3), (4.6 + 2.45 * n_ex) if pap else (5.4 + 2.95 * n_ex)),
-                     dpi=190)
-    gs = GridSpec(2, 1, figure=fig, height_ratios=[A_units, 3.0], hspace=0.08,
-                  left=0.055, right=0.945, top=0.955 if pap else 0.905, bottom=0.04)
+    W = P2.canvas(12.3)
+    # inches, top to bottom (Lora, 2026-11-01): the title strip, the header and exemplar
+    # rows - each row 1.15 in, the cubes ending at 0.86 of the width, so they are narrower
+    # and taller than the 10-30 draft's (they were "too stretched out") - the bottom cube's
+    # % of trial axis, the key line and the brain row with the top view's count under it
+    top_in = 0.15 if pap else 0.75
+    row_in, axis_in, key_in, brain_in, foot_in = 1.15, 0.62, 0.34, 2.25, 0.28
+    rows_in = row_in * (1.25 + n_ex) / (1 + n_ex) * ((1 + n_ex) + 0.22 * n_ex)
+    H = top_in + rows_in + axis_in + key_in + brain_in + foot_in
+    fig = plt.figure(figsize=(W, H), dpi=190)
+    gs = GridSpec(1 + n_ex, 2, figure=fig, height_ratios=[1.25] + [1.0] * n_ex,
+                  width_ratios=[0.205, 1.0], hspace=0.22, wspace=0.03,
+                  left=0.035, right=0.86, top=1.0 - top_in / H,
+                  bottom=1.0 - (top_in + rows_in) / H)
+    gb = GridSpec(1, 3, figure=fig, wspace=0.03, left=0.035, right=0.965,
+                  top=(brain_in + foot_in) / H, bottom=foot_in / H)
     if not pap:
-        fig.suptitle(f"FIG 0   ·   the task and the cohort   ·   the gate saw {len(u)} "
-                     f"electrodes in {d['n_patients']} patients and kept {int(kept.sum())}",
-                     x=0.055, y=0.975, ha="left", fontsize=P2.fs(15.5), color=INK)
-    # fig.text(0.055, 0.950,
-    #          "Three naming conditions - auditory, picture, written sentence - each with a "
-    #          "stimulus and then a response cue (dashed), on the warped time axis every "
-    #          "later figure uses.\nFour electrodes show what the recordings look like; the "
-    #          "brains below show every electrode the responsiveness gate saw.",
-    #          fontsize=P2.fs(9.8), color=MUTED, va="top")
-
-    gA = GridSpecFromSubplotSpec(n_ex, 1, gs[0], hspace=gapA, height_ratios=rows_h)
-    rows_out, firsts = [], []
+        fig.suptitle(f"FIG 0   ·   the task, through one electrode per type   ·   the gate kept "
+                     f"{int(u.kept.sum())} of {len(u)} electrodes in {d['n_patients']} patients",
+                     x=0.035, y=1.0 - 0.25 / H, ha="left", fontsize=P2.fs(15.5), color=INK)
+    header_0(fig.add_subplot(gs[0, 1]), gp["conds"])
+    rows_out, cubes = [], []
     for i, ex in enumerate(exs):
-        cell = GridSpecFromSubplotSpec(3, 2, gA[i, 0],
-                                       height_ratios=[hH, strip_h(i), 1.0],
-                                       width_ratios=[0.6, 2.9] if pap else [1.0, 2.5],
-                                       hspace=0.06, wspace=0.16)
-        axH = fig.add_subplot(cell[0, :])
-        axB = fig.add_subplot(cell[1:, 0])
-        axS, axC = fig.add_subplot(cell[1, 1]), fig.add_subplot(cell[2, 1])
-        rows_out.append(panel_exemplar(axH, axB, axS, axC, t, ex, gp, keys, i == 0))
-        firsts.append((axH, axC))
-        print(f"    {ex[0]:<12} {ex[1]} {ex[2]}  {'in cohort' if rows_out[-1]['in_cohort'] else 'NOT in cohort'}")
+        axB, axC = fig.add_subplot(gs[1 + i, 0]), fig.add_subplot(gs[1 + i, 1])
+        rows_out.append(panel_exemplar(axB, axC, t, ex, gp, keys, i == 0, i == len(exs) - 1))
+        cubes.append(axC)
+        print(f"    {ex[0]:<34} {ex[1]} {ex[2]}  "
+              f"{'in cohort' if rows_out[-1]['in_cohort'] else 'NOT in cohort'}")
 
-    cB = GridSpecFromSubplotSpec(1, 3, gs[1], wspace=0.03)
-    axB3 = [fig.add_subplot(cB[0, i]) for i in range(3)]
-    nB = panel_brains(axB3, uxyz, uhemi, rgba_u, rad_u)
-
-    # one colour bar for the cubes, in the margin the grid leaves free
+    # one colour bar for the cubes, in the right margin, over the lower rows
     from matplotlib.cm import ScalarMappable
     from matplotlib.colors import Normalize
-    if firsts:
-        tops = [axc.get_position() for _, axc in firsts]
-        y0, y1 = min(p.y0 for p in tops), max(p.y1 for p in tops)
-        cax = fig.add_axes([0.958, y0, 0.010, y1 - y0])
+    if cubes:
+        p0, p1 = cubes[0].get_position(), cubes[-1].get_position()
+        cax = fig.add_axes([p1.x1 + 0.012, p1.y0, 0.009, (p0.y1 - p1.y0) * 0.45])
         cb = fig.colorbar(ScalarMappable(norm=Normalize(-VLIM, VLIM), cmap=P2.ERSP_CMAP),
-                          cax=cax)
-        cb.set_label("dB re baseline", fontsize=P2.fs(7.6), color=MUTED)
-        cb.ax.tick_params(labelsize=P2.fs(6.8), colors=MUTED, length=2)
+                          cax=cax, ticks=[-VLIM, 0, VLIM])
+        cb.set_label("dB", fontsize=P2.fs(7.0), color=MUTED, labelpad=P2.pw(1))
+        cb.ax.tick_params(labelsize=P2.fs(6.4), colors=MUTED, length=2)
         cb.outline.set_visible(False)
 
-    fig.canvas.draw()
-    r = fig.canvas.get_renderer()
-    inv = fig.transFigure.inverted()
-    labels = [(axB3, "B   every electrode the gate saw" if pap else "B  ·  every electrode the gate saw",
-               "" if pap else "active, through the gate: green   ·   inactive, rejected: grey")]
-    if firsts:
-        labels.insert(0, (firsts[0][0], ("A   the task, through four electrodes" if pap else
-                                         "A  ·  the task, through four electrodes"), ""))
-    if pap:
-        # a two-dot key inside the right view instead of the text line (2026-10-27)
-        axk = axB3[2]
-        axk.scatter([0.70], [0.12], s=P2.pa(14), color=GREEN, transform=axk.transAxes, clip_on=False)
-        axk.text(0.73, 0.12, "kept", transform=axk.transAxes, va="center", fontsize=P2.fs(7.0), color=INK)
-        axk.scatter([0.70], [0.05], s=P2.pa(11), color=P2.BG, transform=axk.transAxes, clip_on=False)
-        axk.text(0.73, 0.05, "rejected", transform=axk.transAxes, va="center", fontsize=P2.fs(7.0), color=INK)
-    for ax, label, right in labels:
-        # the label of a row of views goes above the tallest of them: the top view
-        # stands taller than the letterboxed lateral ones (2026-10-27)
-        axs_ = list(ax) if isinstance(ax, (list, tuple)) else [ax]
-        top = max(inv.transform((0, a_.get_tightbbox(r).y1))[1] for a_ in axs_)
-        fig.text(0.055, top + 0.004, label, fontsize=P2.fs(10.4), color=INK, va="bottom")
-        if right:
-            fig.text(0.945, top + 0.004, right, fontsize=P2.fs(8.8), color=MUTED, va="bottom",
-                     ha="right")
+    # the kept electrodes on the brain (Lora, 2026-11-01), each in its patient's colour as
+    # FIG S0 B draws them; the rejected ones are left to S0 B ("remove entirely the
+    # ungated (gray) electrodes from the figure 1")
+    pcol = P2.patient_colours(d)
+    k_ = u[u.kept]
+    uxyz, uhemi = coords(k_.key.to_list())
+    rgba_u = np.array([rgba_of(pcol[p]) for p in k_.patient_id], np.uint8)
+    rad_u = np.full(len(k_), P2.BG_RADIUS * 1.25)
+    axG = [fig.add_subplot(gb[0, i]) for i in range(3)]
+    nG = panel_brains(axG, uxyz, uhemi, rgba_u, rad_u)
+    fig.text(0.5, (brain_in + foot_in + key_in * 0.45) / H,
+             f"the {len(k_)} electrodes that passed the gate, each patient its colour",
+             ha="center", va="center", fontsize=P2.fs(7.4 * _SCREEN()), color=INK)
+    n_noxyz = int((~np.isfinite(uxyz[:, 0])).sum())
 
     od = P2.paper_dir(OUT)
     od.mkdir(parents=True, exist_ok=True)
     # FIG 0 is the COHORT, not a run: it is drawn from the concat cache and is the
     # same at every K and for every algorithm. So it carries the cache version.
     p = od / f"FIG0_cohort_{cohort_tag()}.png"
-    # no run to name: FIG 0 IS the cohort, drawn from the cache and the same at
-    # every K and for every algorithm
     P2.stamp(fig, extra=f"{len(d['X'])} electrodes, {d['n_patients']} patients")
     P2.save_png(fig, p, dpi=P2.out_dpi(190), bbox_inches="tight", facecolor="white")
     plt.close(fig)
     ex_df = pd.DataFrame(rows_out)
     P2.save_text(ex_df.to_csv(index=False), p.with_name(p.stem + "_exemplars.csv"))
-    n_noxyz = dict(kept=int((~np.isfinite(uxyz[:, 0]) & kept).sum()),
-                   rejected=int((~np.isfinite(uxyz[:, 0]) & ~kept).sum()))
-    caption_paper(p.with_name(p.stem + "_caption.txt"), d, gp, u, ex_df, nB, n_noxyz)
+    caption_paper(p.with_name(p.stem + "_caption.txt"), d, gp, u, ex_df, nG, n_noxyz)
     print(f"  {time.time()-t0:.0f}s  -> {p.name}")
     return p
 
@@ -664,11 +652,12 @@ def figure_0_supplement(t, g, u, d, gp):
 
     pap = P2.paper()
     if pap:
-        # four rows: the C and D of the screen version repeat A and B now that every
-        # kept electrode has a LanA value (2026-10-27)
-        fig = plt.figure(figsize=(P2.canvas(17.6), 13.2), dpi=190)
-        gs = GridSpec(4, 1, figure=fig, height_ratios=[1.0, 1.55, 1.15, 1.15],
-                      hspace=0.62, left=0.055, right=0.945, top=0.960, bottom=0.035)
+        # two rows, A and B (Lora, 2026-11-01): the screen version's C and D repeat A and
+        # B now that every kept electrode has a LanA value (2026-10-27), and its E and F,
+        # the two electrodes at the gate's line, stay on the screen version only
+        fig = plt.figure(figsize=(P2.canvas(17.6), 6.7), dpi=190)
+        gs = GridSpec(2, 1, figure=fig, height_ratios=[1.0, 1.55],
+                      hspace=0.59, left=0.055, right=0.945, top=0.921, bottom=0.069)
     else:
         fig = plt.figure(figsize=(17.6, 21.0), dpi=190)
         gs = GridSpec(6, 1, figure=fig, height_ratios=[1.0, 1.55, 0.95, 1.55, 1.15, 1.15],
@@ -692,11 +681,7 @@ def figure_0_supplement(t, g, u, d, gp):
     keyB = "" if pap else "kept: the patient's colour   ·   rejected by the gate: grey"
     if pap:
         axC = axD = None
-        # what D would have drawn, for the caption's count line
-        nD = dict(L=int((np.asarray(d['hemi']) == 'L').sum()), R=int((np.asarray(d['hemi']) == 'R').sum()),
-                  T=int(np.isfinite(np.asarray(d['xyz'])[:, 0]).sum()))
-        keyD = ""
-        cells_ = (("E", a, True, gs[2]), ("F", b, False, gs[3]))
+        nD, keyD, cells_ = None, "", ()
     else:
         axC = fig.add_subplot(gs[2])
         panel_bars(axC, order, kep, lan, pcol, "kept electrodes: all (hatched), with LanA")
@@ -714,14 +699,15 @@ def figure_0_supplement(t, g, u, d, gp):
         axS, axE = fig.add_subplot(c_[0]), fig.add_subplot(c_[1])
         ex[tag] = (axS, axE, panel_example(axS, axE, t, row, gp, ok))
 
-    from matplotlib.cm import ScalarMappable
-    from matplotlib.colors import Normalize
-    pE, pF = ex["E"][1].get_position(), ex["F"][1].get_position()
-    cax = fig.add_axes([0.958, pF.y0, 0.010, pE.y1 - pF.y0])
-    cb = fig.colorbar(ScalarMappable(norm=Normalize(-VLIM, VLIM), cmap=P2.ERSP_CMAP), cax=cax)
-    cb.set_label("dB re baseline", fontsize=P2.fs(7.6), color=MUTED)
-    cb.ax.tick_params(labelsize=P2.fs(6.8), colors=MUTED, length=2)
-    cb.outline.set_visible(False)
+    if ex:                                  # the examples' dB scale; none on paper
+        from matplotlib.cm import ScalarMappable
+        from matplotlib.colors import Normalize
+        pE, pF = ex["E"][1].get_position(), ex["F"][1].get_position()
+        cax = fig.add_axes([0.958, pF.y0, 0.010, pE.y1 - pF.y0])
+        cb = fig.colorbar(ScalarMappable(norm=Normalize(-VLIM, VLIM), cmap=P2.ERSP_CMAP), cax=cax)
+        cb.set_label("dB re baseline", fontsize=P2.fs(7.6), color=MUTED)
+        cb.ax.tick_params(labelsize=P2.fs(6.8), colors=MUTED, length=2)
+        cb.outline.set_visible(False)
 
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
@@ -729,9 +715,7 @@ def figure_0_supplement(t, g, u, d, gp):
     if pap:
         rows_lab = (
             (axA, "A   per patient: seen by the gate (hatched), kept (solid)", "", INK, False),
-            (axB[0], "B   the same electrodes on the brain", keyB, MUTED, False),
-            (ex["E"][0], "C   just through the gate", ex["E"][2]["verdict"], GREEN, True),
-            (ex["F"][0], "D   just not", ex["F"][2]["verdict"], RED, True))
+            (axB[0], "B   the same electrodes on the brain", keyB, MUTED, False))
     else:
         rows_lab = (
             (axA, "A  ·  electrodes the gate saw, and kept, per patient", "", INK, False),
@@ -755,15 +739,17 @@ def figure_0_supplement(t, g, u, d, gp):
     P2.save_png(fig, p, dpi=P2.out_dpi(190), bbox_inches="tight", facecolor="white")
     plt.close(fig)
     P2.save_text(tab.to_csv(index=False), p.with_name(p.stem + "_patients.csv"))
-    exrows = [dict(side=side, patient=e["patient"], electrode=e["electrode"], **q)
-              for side, e in (("kept", ex["E"][2]), ("discarded", ex["F"][2]))
-              for q in e["detail"]]
-    P2.save_text(pd.DataFrame(exrows).to_csv(index=False),
-                 p.with_name(p.stem + "_examples.csv"))
+    if ex:
+        exrows = [dict(side=side, patient=e["patient"], electrode=e["electrode"], **q)
+                  for side, e in (("kept", ex["E"][2]), ("discarded", ex["F"][2]))
+                  for q in e["detail"]]
+        P2.save_text(pd.DataFrame(exrows).to_csv(index=False),
+                     p.with_name(p.stem + "_examples.csv"))
     n_noxyz = dict(kept=int((~np.isfinite(uxyz[:, 0]) & u_kept).sum()),
                    rejected=int((~np.isfinite(uxyz[:, 0]) & ~u_kept).sum()))
     caption_supplement(p.with_name(p.stem + "_caption.txt"), d, gp, tab, counts, u, nB,
-                       nD, n_noxyz, ex["E"][2], ex["F"][2], how)
+                       nD, n_noxyz, ex["E"][2] if ex else None,
+                       ex["F"][2] if ex else None, how)
     print(f"  {time.time()-t0:.0f}s  -> {p.name}")
     return p
 
@@ -792,50 +778,63 @@ def _gate_lines(A, gp, u, n_in):
     A("")
 
 
-def caption_paper(path, d, gp, u, ex_df, nB, n_noxyz):
+def caption_paper(path, d, gp, u, ex_df, nG, n_noxyz):
     L = []
     A = L.append
-    A("FIG 0   ·   the task and the cohort")
+    A("FIG 0   ·   the task, through one electrode per type   (the paper's Figure 1)")
     A("=" * 100)
     A("")
     A("THE TASK")
     A("-" * 100)
-    A("Three naming conditions: an auditory stimulus, a picture, a written sentence. Each")
-    A("trial is stimulus, then a response cue. The time axis is WARPED, not clock time:")
-    A("stimulus and response each occupy half a block (proportions 0, 0.5, 0.5), the")
-    A("response cue falls at mid-block (dashed), and the fixation screen contributes no")
-    A("bins - the baseline every dB value is expressed against comes from it. This is the")
-    A("axis every centroid and every cube in the paper is drawn on.")
+    A("Three naming conditions: a spoken definition (audio), a picture, a written sentence to")
+    A("complete (sentences). Each trial is fixation, stimulus, then a response cue (\"?\") and the")
+    A("spoken answer. The time axis is WARPED, not clock time: stimulus and response each occupy")
+    A("half a block (proportions 0, 0.5, 0.5), the response cue falls at mid-block (dashed), and")
+    A("the fixation screen contributes no bins - the baseline every dB value is expressed against")
+    A("comes from it. This is the axis every centroid and every cube in the paper is drawn on;")
+    A("under the bottom cube it is labelled as FIG 2 labels it, % of trial per condition: 0 and")
+    A("50 in each block, 100 at the end.")
     A("")
-    A("PANEL A - four electrodes, chosen by hand as illustrations")
+    A("THE HEADER - each condition's trial over its own block")
     A("-" * 100)
-    A("Not selected by any statistic and not a claim about the cohort: they show what the")
-    A("recordings look like and what the three conditions do to a contact of each kind.")
-    A("Each is drawn alone on the lateral view of its own hemisphere (LH / RH), and its")
-    A("three conditions concatenated on the axis above, 0-400 Hz, on the project's +-7 dB")
-    A("scale. Top to bottom in one column. The condition names - audio, picture,")
-    A("sentences - and the stimulus / response words over each pair of screens are")
-    A("written once, over the first electrode; the strips below it are the same strip.")
+    A("Over each condition's block, its stimulus screen over the stimulus half and the \"?\"")
+    A("response cue over the response half: the speaker with the fixation cross that stays on")
+    A("screen while the definition is spoken, the picture, the written sentence. The fixation")
+    A("screen before the stimulus has no bins on this axis and is not drawn. The picture is the")
+    A(f"paradigm figure's own drawing ({P2.STIM_PICTURE_PNG.name} in paper_figures/assets/); the")
+    A("sentence is the paradigm figure's example.")
+    A("")
+    A("THE ROWS - one electrode per type, and one visual electrode")
+    A("-" * 100)
+    A("Each type's row is its most representative electrode in the main solution (15 bands,")
+    A("convex NMF, K = 7): the highest correlation with the type's mean among electrodes with a")
+    A("loading of at least 0.5 on it, PAT_3455 left out for its broadband burst. Two are chosen")
+    A("by hand: PAT_5533 IPD3 for the audio-stimulus type, which the clustering itself gives no")
+    A("loading on that type (beta decrease 0.37, low-frequency increase 0.36, response broadband increase 0.27), and")
+    A("a visual electrode, EL043 IOG7, which stands for no type and is framed grey. The")
+    A("response-period decrease, low-frequency increase and sentence-stimulus types have no row.")
+    A("Each row: the electrode alone on the lateral view of its own hemisphere, in its colour,")
+    A("and its three conditions concatenated, 0-400 Hz, on the project's +-7 dB scale, framed")
+    A("in the same colour. Nothing is written beside the rows; top to bottom they are:")
     A("")
     for r_ in ex_df.itertuples():
-        A(f"  {r_.kind.upper():<12} {r_.patient} {r_.electrode}  {r_.region}  "
+        A(f"  {r_.kind:<34} {r_.patient} {r_.electrode}  {r_.region}  "
           f"({r_.hemi}, x {r_.x:.0f}  y {r_.y:.0f}  z {r_.z:.0f})")
-        A(f"  {'':<12} {r_.reading}")
-        A(f"  {'':<12} gate margin  "
+        A(f"  {'':<34} {r_.reading}")
+        A(f"  {'':<34} gate margin  "
           + "  ".join(f"{c} {getattr(r_, 'margin_' + c):.2f}" for c in gp["conds"])
           + f"   (>= 1 passes)   peak {r_.peak_dB:+.1f} dB   "
           + ("in the analysed cohort" if r_.in_cohort else
              "NOT IN THE ANALYSED COHORT - removed before the gate"))
         A("")
-    A("PANEL B - every electrode the gate saw")
+    A("THE BRAINS UNDER THE ROWS - the electrodes the gate kept (2026-11-01)")
     A("-" * 100)
-    A("Left, from above (anterior up, left on the left), right. Electrodes that passed")
-    A("the gate - the cohort every later figure is computed on - in green at full size;")
-    A("the ones it rejected smaller, grey and lighter.")
-    A(f"  seen {len(u)}   kept {int(u.kept.sum())}   rejected {int((~u.kept).sum())}")
-    A(f"  drawn   left {nB['L']}   from above {nB['T']}   right {nB['R']}")
-    A(f"  without fsaverage coordinates, so not drawn: {n_noxyz['kept']} kept, "
-      f"{n_noxyz['rejected']} rejected")
+    A("Left, from above (anterior up, left on the left), right: every electrode that passed")
+    A("the gate, in its patient's colour (FIG S0's colours). The electrodes it rejected are not")
+    A("drawn here; FIG S0 B draws them, grey, beside these.")
+    A(f"  gate passed {int(u.kept.sum())} of the {len(u)} it saw")
+    A(f"  drawn   left {nG['L']}   from above {nG['T']}   right {nG['R']}")
+    A(f"  without fsaverage coordinates, so not drawn: {n_noxyz}")
     A("")
     _gate_lines(A, gp, u, int(u.kept.sum()))
     A("PROVENANCE")
@@ -848,14 +847,16 @@ def caption_paper(path, d, gp, u, ex_df, nB, n_noxyz):
     A("")
     A("WHAT THIS FIGURE DOES NOT SHOW")
     A("-" * 100)
-    A("  - Who the cohort is made of, patient by patient, how much of it the atlas covers,")
-    A("    and what the gate decides at the line: FIG S0, the supplement.")
-    A("  - Any claim that these four are typical. They are the clearest examples, picked")
-    A("    to explain the task.")
+    A("  - Who the cohort is made of, patient by patient, and the electrodes the gate")
+    A("    rejected: FIG S0 A and B.")
+    A("  - Every type: three of the seven have no row.")
+    A("  - Features below 30 Hz clearly: on a linear 0-400 Hz axis they are a thin strip at")
+    A("    the bottom of each cube.")
     P2.save_text("\n".join(L) + "\n", path)
 
 
 def caption_supplement(path, d, gp, tab, counts, u, nB, nD, n_noxyz, exE, exF, how):
+    pap = P2.paper()                    # A and B only (2026-11-01): nD, exE, exF unused
     L = []
     A = L.append
     A("FIG S0   ·   the cohort, per patient")
@@ -892,49 +893,54 @@ def caption_supplement(path, d, gp, tab, counts, u, nB, nD, n_noxyz, exE, exF, h
     A(f"  without fsaverage coordinates, so not drawn: {n_noxyz['kept']} kept, "
       f"{n_noxyz['rejected']} rejected")
     A("")
-    A("PANEL C - of the kept electrodes, those with a LanA value")
-    A("-" * 100)
-    A(f"  {int(tab.n_lana.sum())} of {int(tab.n_gated.sum())} "
-      f"({100*tab.n_lana.sum()/tab.n_gated.sum():.1f}%). Hatched = kept, solid = with a "
-      f"value, label with/kept.")
-    none = tab[tab.n_lana == 0]
-    if len(none):
-        A(f"  no value at all   {', '.join(none.patient)} - the atlas run predates "
-          f"{'them' if len(none) > 1 else 'it'}; FIG 3 excludes every one of "
-          f"{'their' if len(none) > 1 else 'its'} electrodes.")
-    thin = tab[(tab.n_lana > 0) & (tab.lana_coverage < 0.7)]
-    if len(thin):
-        A("  below 70%         " + ", ".join(f"{p} ({100*c:.0f}%)" for p, c in
-                                             zip(thin.patient, thin.lana_coverage)))
-    A("")
-    A("PANEL D - the same on the brain")
-    A("-" * 100)
-    A("Kept electrodes only: orange with a LanA value, grey without.")
-    A(f"  drawn   left {nD['L']}   from above {nD['T']}   right {nD['R']}")
-    A("")
+    if not pap:
+        A("PANEL C - of the kept electrodes, those with a LanA value")
+        A("-" * 100)
+        A(f"  {int(tab.n_lana.sum())} of {int(tab.n_gated.sum())} "
+          f"({100*tab.n_lana.sum()/tab.n_gated.sum():.1f}%). Hatched = kept, solid = with a "
+          f"value, label with/kept.")
+        none = tab[tab.n_lana == 0]
+        if len(none):
+            A(f"  no value at all   {', '.join(none.patient)} - the atlas run predates "
+              f"{'them' if len(none) > 1 else 'it'}; FIG 3 excludes every one of "
+              f"{'their' if len(none) > 1 else 'its'} electrodes.")
+        thin = tab[(tab.n_lana > 0) & (tab.lana_coverage < 0.7)]
+        if len(thin):
+            A("  below 70%         " + ", ".join(f"{p} ({100*c:.0f}%)" for p, c in
+                                                 zip(thin.patient, thin.lana_coverage)))
+        A("")
+        A("PANEL D - the same on the brain")
+        A("-" * 100)
+        A("Kept electrodes only: orange with a LanA value, grey without.")
+        A(f"  drawn   left {nD['L']}   from above {nD['T']}   right {nD['R']}")
+        A("")
+    else:
+        A("PER PATIENT - the numbers behind A, with each patient's LanA coverage (FIG 3)")
+        A("-" * 100)
     A("  patient        seen   kept   with LanA   pass rate   LanA coverage")
     for r_ in tab.itertuples():
         A(f"  {r_.patient:<12} {r_.n_total:>5}  {r_.n_gated:>5}   {r_.n_lana:>9}   "
           f"{100*r_.gate_rate:>8.1f}%   {100*r_.lana_coverage:>10.1f}%")
     A("")
-    A("PANELS E and F - at the line")
-    A("-" * 100)
-    A("Three conditions side by side on the warped axis every later figure uses (GO cue")
-    A("at the middle of each block, no fixation bins). Outlines are the bins the criterion")
-    A("counts: solid above the positive threshold, dotted below the negative one. Under")
-    A("each block, the count against the count it needed; the block that passes is bold.")
-    A("")
-    A(f"  E  {exE['verdict']}")
-    A(f"  F  {exF['verdict']}")
-    A(f"  chosen as: {how}. Of the {int((~u.kept).sum())} electrodes the gate rejected, F")
-    A("  is the one that came closest.")
-    for tag, e in (("E", exE), ("F", exF)):
-        A(f"  {tag}  {e['who']}")
-        for q in e["detail"]:
-            A(f"     {q['condition']:<9} above: {q['bins_pos']:>5} of {q['need_pos']}   "
-              f"below: {q['bins_neg']:>5} of {q['need_neg']}   "
-              f"{'PASSES' if q['passes'] else 'no'}")
-    A("")
+    if not pap:
+        A("PANELS E and F - at the line")
+        A("-" * 100)
+        A("Three conditions side by side on the warped axis every later figure uses (GO cue")
+        A("at the middle of each block, no fixation bins). Outlines are the bins the criterion")
+        A("counts: solid above the positive threshold, dotted below the negative one. Under")
+        A("each block, the count against the count it needed; the block that passes is bold.")
+        A("")
+        A(f"  E  {exE['verdict']}")
+        A(f"  F  {exF['verdict']}")
+        A(f"  chosen as: {how}. Of the {int((~u.kept).sum())} electrodes the gate rejected, F")
+        A("  is the one that came closest.")
+        for tag, e in (("E", exE), ("F", exF)):
+            A(f"  {tag}  {e['who']}")
+            for q in e["detail"]:
+                A(f"     {q['condition']:<9} above: {q['bins_pos']:>5} of {q['need_pos']}   "
+                  f"below: {q['bins_neg']:>5} of {q['need_neg']}   "
+                  f"{'PASSES' if q['passes'] else 'no'}")
+        A("")
     A("PROVENANCE")
     A("-" * 100)
     A(f"  cohort          the cnmf run's labels.csv - the electrode set is the same at every K")
@@ -948,11 +954,16 @@ def caption_supplement(path, d, gp, tab, counts, u, nB, nD, n_noxyz, exE, exF, h
     A("")
     A("WHAT THIS FIGURE DOES NOT SHOW")
     A("-" * 100)
-    A("  - Whether the gate is the RIGHT gate. E and F show that at the line the kept and")
-    A("    the discarded look alike and one bin in tens of thousands decides it; whether a")
-    A("    reliability criterion should replace it is a separate analysis.")
-    A("  - Electrodes with no fsaverage coordinates are counted in A and C and absent from")
-    A("    B and D.")
+    if pap:
+        A("  - Whether the gate is the RIGHT gate, or what it decides at its line: the screen")
+        A("    version's E and F draw the two electrodes either side of it.")
+        A("  - Electrodes with no fsaverage coordinates are counted in A and absent from B.")
+    else:
+        A("  - Whether the gate is the RIGHT gate. E and F show that at the line the kept and")
+        A("    the discarded look alike and one bin in tens of thousands decides it; whether a")
+        A("    reliability criterion should replace it is a separate analysis.")
+        A("  - Electrodes with no fsaverage coordinates are counted in A and C and absent from")
+        A("    B and D.")
     P2.save_text("\n".join(L) + "\n", path)
 
 
