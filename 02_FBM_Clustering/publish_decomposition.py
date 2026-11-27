@@ -52,6 +52,16 @@ FSET_LABELS = {
     "concat_hfa100": "Concatenated HFA 70-150 Hz x 100 bins [a|p|r]",
     "concat_hfa30": "Concatenated HFA 70-150 Hz x 30 bins [a|p|r]",
     "concat_hfa10": "Concatenated HFA 70-150 Hz x 10 bins [a|p|r]",
+    # 2026-11-20 grid (lf_concat; 240/241/242 VARIANT_SETS, run_decomposition.FEATURE_SETS)
+    "concat_bands15n": "Concatenated 15 bands x 30 bins, each band noise-normalised [a|p|r]",
+    "concat_bands15nu": "Concatenated 15 bands x 30 bins, noise-normalised then unit length [a|p|r]",
+    "concat_bands5s": "Concatenated 5 bands, per-band shape [a|p|r]",
+    "concat_bands5n": "Concatenated 5 bands, each band noise-normalised [a|p|r]",
+    "concat_bands5nu": "Concatenated 5 bands, noise-normalised then unit length [a|p|r]",
+    "concat_hfas": "Concatenated HFA 70-150 Hz x 30 bins, shape [a|p|r]",
+    "concat_bands15dct": "Concatenated 15 bands, noise-normalised, 2D DCT 6 x 10 block per condition [a|p|r]",
+    "concat_bands15grad": "Concatenated 15 bands, noise-normalised, smoothed map + d/dt + d/df [a|p|r]",
+    "concat_bands15mom": "Concatenated 15 bands, moments of the thresholded activity per phase and sign [a|p|r]",
 }
 # SRC is no longer hard-coded. It is read from the decomposition's own meta.json,
 # because pinning it to one run is what let the loadings and the labels drift onto

@@ -52,6 +52,18 @@ ONE-PATIENT CLUSTERS ARE MARKED, not silently dropped. A cluster held by a singl
 patient cannot be moved by the within-patient permutation, so its sd is zero and its z
 undefined - the test working, not failing.
 
+EVERY p IS THE NORMAL TAIL OF ITS z (Lora, 2026-10-30). The correspondence script writes
+both the permutation p, (1 + draws >= J) / (1 + n), which cannot go below 1 / (n + 1),
+and z = (J - J0) / sd0 against the same null. The boxes, the counts in C and the caption
+use p = P(Z >= z) under a standard normal; the permutation p stays in the table as
+p_plain_perm / p_within_perm, and the diagonal share's as diag_p_perm. A within-patient
+null with sd 0 has no z, so that pair has no within-patient p (as before, it is not above
+that null). At K = 7 this moves no box; at K = 8 and 10 it moves three borderline ones.
+
+THE PAPER VERSION (--paper, Lora, 2026-10-30) keeps panels A and C only, and draws the two
+kinds of comparison in grey - dark for algorithms, light for feature sets - so the figure
+prints in one colour. B and D stay in the working figure.
+
 WRITES  outputs/paper_figures/FIG4_K08.png and FIG4_K08_caption.txt
 """
 from __future__ import annotations
@@ -68,6 +80,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
+from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "functions"))
@@ -137,10 +150,22 @@ def load(k, weighting, raw):
     matched = matched[matched.weighting == weighting].copy()
     matched["value"] = (matched.overlap if raw
                         else adjust(matched.overlap, matched.null_plain_mean))
+    # p FROM z (2026-10-30, see the docstring): the permutation p is kept as *_perm
+    for col in ("plain", "within"):
+        matched[f"p_{col}_perm"] = matched[f"p_{col}"]
+        matched[f"p_{col}"] = norm.sf(matched[f"z_{col}"].astype(float))
     summary = pd.read_csv(OUT / f"FIG4_summary_{tag}.csv")
     # axis A (algorithms) first, then axis B (feature sets), each in the order written
     is_a = summary.axis.astype(str).str.startswith("A")
     summary = pd.concat([summary[is_a], summary[~is_a]], ignore_index=True)
+    # the counts the caption quotes, recounted from the same p as the boxes
+    for i, s in summary.iterrows():
+        g = matched[matched.comparison == s.comparison]
+        summary.loc[i, f"n_sig_plain_{weighting}"] = int((g.p_plain < .05).sum())
+        summary.loc[i, f"n_sig_within_{weighting}"] = int((g.p_within < .05).sum())
+    if "diag_z" in summary.columns:
+        summary["diag_p_perm"] = summary.diag_p
+        summary["diag_p"] = norm.sf(summary.diag_z.astype(float))
     TITLE.clear()
     for _, s in summary.iterrows():
         TITLE[s.comparison] = pair_labels(s)
@@ -324,7 +349,7 @@ def caption(matched, summary, k, weighting, onepat, raw, n_perm=None):
     # it back (p = (c + 1) / (n + 1), so the smallest possible p is 1 / (n + 1))
     if n_perm is None:
         try:
-            p_min = float(matched.p_plain.min())
+            p_min = float(matched.get("p_plain_perm", matched.p_plain).min())
             n_perm = int(round(1.0 / p_min)) - 1 if p_min > 0 else None
         except Exception:
             n_perm = None
@@ -354,7 +379,9 @@ def caption(matched, summary, k, weighting, onepat, raw, n_perm=None):
          "row no longer means the same cluster across panels. The box says how that "
          "pair stands against the nulls: solid above both, dashed above the free null "
          f"only, grey not above chance ({draws}, cluster sizes kept, the matching "
-         "redone in every draw; the second null permutes only within patient). A dashed "
+         "redone in every draw; the second null permutes only within patient). Every p "
+         "is the upper normal tail of z = (J - J0)/sd0, the pair's z-score against that "
+         "null, rather than the permutation rank, which cannot go below 1/(n + 1). A dashed "
          "rule separates columns left unmatched.",
          "Each title also gives the DIAGONAL SHARE - the fraction of all electrodes "
          "lying on the matched diagonal of the contingency table of hard labels, which "
@@ -363,9 +390,12 @@ def caption(matched, summary, k, weighting, onepat, raw, n_perm=None):
          "That null re-pairs without re-clustering, so it measures how much of the "
          "diagonal the alignment earned; whether the two solutions agree more than "
          "arbitrary partitions would is what the per-pair nulls above test.",
-         "B  Adjusted overlap by match rank. C  Mean over all matched pairs, with the "
-         f"number clearing both nulls. D  Each convex-NMF-on-{F4.FS_LABEL.get(REF_FSET[0], REF_FSET[0])} cluster against the "
-         "comparisons it appears in; a dot marks a pair clearing both nulls.",
+         ("C  Mean adjusted overlap over all matched pairs of each comparison, with the "
+          "number of pairs clearing both nulls; dark grey = two algorithms, light grey = "
+          "two feature sets." if P2.paper() else
+          "B  Adjusted overlap by match rank. C  Mean over all matched pairs, with the "
+          f"number clearing both nulls. D  Each convex-NMF-on-{F4.FS_LABEL.get(REF_FSET[0], REF_FSET[0])} cluster against the "
+          "comparisons it appears in; a dot marks a pair clearing both nulls."),
          ""]
     for _, s in summary.iterrows():
         a, b = TITLE[s.comparison]
@@ -394,6 +424,7 @@ def caption(matched, summary, k, weighting, onepat, raw, n_perm=None):
 
 
 def main() -> int:
+    global ALGO_C, FEAT_C
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--weighting", choices=["hard", "weighted"], default="hard")
@@ -405,6 +436,9 @@ def main() -> int:
     a = ap.parse_args()
     if a.paper:
         os.environ["PAPER2_PAPER"] = "1"
+    if P2.paper():
+        # the paper version: algorithms dark grey, feature sets light grey (2026-10-30)
+        ALGO_C, FEAT_C = "#3a3a3a", "#9a9a9a"
 
     matched, summary, mats, tag = load(a.k, a.weighting, a.raw_jaccard)
     ylab = "raw Jaccard" if a.raw_jaccard else "adjusted overlap"
@@ -420,7 +454,7 @@ def main() -> int:
 
     fig = plt.figure(figsize=(P2.canvas(11.4), 10.4), facecolor="white")
     gs = GridSpec(3, 12, figure=fig, height_ratios=[1.0, 1.0, 1.02],
-                  hspace=0.46, wspace=1.05, left=.085, right=.940,
+                  hspace=0.46, wspace=1.05, left=.085, right=.915 if P2.paper() else .940,
                   top=.935 if P2.paper() else .885, bottom=.105)
 
     im = None
@@ -433,13 +467,20 @@ def main() -> int:
                           shares.get((s.method_1, s.feature_set_1)),
                           shares.get((s.method_2, s.feature_set_2)),
                           name, idx % 3 == 0, diag=dg)
-    panel_rank(fig.add_subplot(gs[2, 0:5]), matched, summary, ylab)
-    panel_summary(fig.add_subplot(gs[2, 5:8]), matched, summary)
-    imD = panel_left_out(fig.add_subplot(gs[2, 8:12]), matched, summary, a.k)
+    if P2.paper():
+        # the paper version keeps A and C only (2026-10-30): C takes the middle of the row
+        axC = fig.add_subplot(gs[2, 3:9])
+        panel_summary(axC, matched, summary)
+        imD = None
+    else:
+        panel_rank(fig.add_subplot(gs[2, 0:5]), matched, summary, ylab)
+        panel_summary(fig.add_subplot(gs[2, 5:8]), matched, summary)
+        imD = panel_left_out(fig.add_subplot(gs[2, 8:12]), matched, summary, a.k)
 
     if P2.paper():
-        # beside the matrices in the right margin, vertical, where it serves them (2026-10-27)
-        cax = fig.add_axes([0.948, 0.50, 0.0085, 0.30])
+        # beside the matrices in the right margin, vertical, where it serves them (2026-10-27);
+        # moved in on 2026-10-30, its label ran past the canvas edge and was cut
+        cax = fig.add_axes([0.928, 0.50, 0.0085, 0.30])
         cb = fig.colorbar(im, cax=cax, orientation="vertical", ticks=[-1, -.5, 0, .5, 1])
     else:
         # above the third matrix title, not on it (2026-10-26)
@@ -450,12 +491,13 @@ def main() -> int:
     cb.ax.tick_params(labelsize=P2.fs(6), colors=MUTED, length=2)
     cb.outline.set_edgecolor(GREY)
 
-    caxD = fig.add_axes([0.948 if P2.paper() else 0.955, 0.135, 0.0085, 0.155])
-    cbD = fig.colorbar(imD, cax=caxD, orientation="vertical")
-    cbD.set_label(ylab if P2.paper() else f"{ylab}  (what tests the pair)",
-                  fontsize=P2.fs(6.8), color=MUTED, labelpad=P2.pw(3))
-    cbD.ax.tick_params(labelsize=P2.fs(6), colors=MUTED, length=2)
-    cbD.outline.set_edgecolor(GREY)
+    if imD is not None:
+        caxD = fig.add_axes([0.948 if P2.paper() else 0.955, 0.135, 0.0085, 0.155])
+        cbD = fig.colorbar(imD, cax=caxD, orientation="vertical")
+        cbD.set_label(ylab if P2.paper() else f"{ylab}  (what tests the pair)",
+                      fontsize=P2.fs(6.8), color=MUTED, labelpad=P2.pw(3))
+        cbD.ax.tick_params(labelsize=P2.fs(6), colors=MUTED, length=2)
+        cbD.outline.set_edgecolor(GREY)
 
     fig.text(.085, .955, "A", fontsize=P2.fs(11), color=INK, weight="bold")
     if not P2.paper():
@@ -478,9 +520,12 @@ def main() -> int:
              color=ALGO_C, rotation=90, ha="center", va="center", linespacing=1.5)
     fig.text(.030, .490, "same algorithm,\ndifferent features", fontsize=P2.fs(8.2),
              color=FEAT_C, rotation=90, ha="center", va="center", linespacing=1.5)
-    fig.text(.085, .327, "B", fontsize=P2.fs(11), color=INK, weight="bold")
-    fig.text(.455, .327, "C", fontsize=P2.fs(11), color=INK, weight="bold")
-    fig.text(.680, .327, "D", fontsize=P2.fs(11), color=INK, weight="bold")
+    if P2.paper():
+        fig.text(axC.get_position().x0 - .04, .327, "C", fontsize=P2.fs(11), color=INK, weight="bold")
+    else:
+        fig.text(.085, .327, "B", fontsize=P2.fs(11), color=INK, weight="bold")
+        fig.text(.455, .327, "C", fontsize=P2.fs(11), color=INK, weight="bold")
+        fig.text(.680, .327, "D", fontsize=P2.fs(11), color=INK, weight="bold")
 
     # THE FILENAME CARRIES THE VARIANT. Without this the weighted render overwrites
     # the hard one at the same path and the figure on disk stops saying which it is.
@@ -498,7 +543,8 @@ def main() -> int:
     png = od / f"FIG4_{tag}{sfx}.png"
     fig.savefig(png, dpi=P2.out_dpi(300), facecolor="white")
     plt.close(fig)
-    txt = OUT / f"FIG4_{tag}{sfx}_caption.txt"
+    # beside its PNG: a paper run no longer overwrites the working caption (2026-10-30)
+    txt = od / f"FIG4_{tag}{sfx}_caption.txt"
     # the per-pair draw count, as the correspondence step of this run recorded it
     n_perm = None
     try:

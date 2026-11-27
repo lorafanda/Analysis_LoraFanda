@@ -72,6 +72,7 @@ a = ap.parse_args()
 L = a.loading
 R2MIN = a.r2
 OUT = ROOT / "outputs" / "clustering" / "ungated_projection" / LR.current_cache()
+COHORT_V = "v" + LR.current_cache().rsplit("_v", 1)[-1] if "_v" in LR.current_cache() else LR.current_cache()   # the texts below
 OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(0)
 
@@ -154,7 +155,7 @@ tab["loading_shifted"] = np.round(load_sh, 4); tab["r2_shifted"] = np.round(r2_s
 tab.to_csv(OUT / "projection.csv", index=False)
 ug = ~gated
 S = []
-S.append(f"# The ungated electrodes projected onto the seven archetypes, cohort v17 (run {run.name}, {a.ns} maps, loading {L})")
+S.append(f"# The ungated electrodes projected onto the seven archetypes, cohort {COHORT_V} (run {run.name}, {a.ns} maps, loading {L})")
 S.append("")
 S.append(f"Seen {len(keys)} electrodes in {len(set(pat))} patients: {int(gated.sum())} gated, {int(ug.sum())} not. The rebuilt features match the run's X_train to {dmax:.2g}.")
 S.append(f"Projection check on the gated electrodes: the argmax agrees with the run's for {100 * agree:.1f} % of them ({100 * agree_sure:.1f} % of those at loading >= {L}); r between the projected and the fitted loading {r_load:.2f}; "
@@ -322,7 +323,7 @@ ax.set_xticks(x); ax.set_xticklabels([f"c{j}" for j in ORDER], fontsize=8)
 ax.set_title("D  members per type", fontsize=9, loc="left"); ax.legend(frameon=False, fontsize=7)
 for ax in axes:
     ax.spines[["top", "right"]].set_visible(False); ax.tick_params(labelsize=7)
-fig.suptitle(f"The {int(ug.sum())} ungated electrodes projected onto the seven fixed archetypes (no refit) against the {int(gated.sum())} gated, cohort v17", x=0.01, ha="left", fontsize=10)
+fig.suptitle(f"The {int(ug.sum())} ungated electrodes projected onto the seven fixed archetypes (no refit) against the {int(gated.sum())} gated, cohort {COHORT_V}", x=0.01, ha="left", fontsize=10)
 fig.tight_layout(rect=(0, 0, 1, 0.94)); fig.savefig(OUT / "fig1_projection.png", facecolor="white"); plt.close(fig)
 
 # ---------------------------------------------------------------- 7. figure 2: per type, the two rows against the maps

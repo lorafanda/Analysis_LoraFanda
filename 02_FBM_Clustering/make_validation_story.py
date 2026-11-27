@@ -48,6 +48,8 @@ FSET, K = "concat_bands15", 7
 K_BY = MMDM.K_BY_FSET
 PF = ROOT / "outputs" / "clustering" / "paper_figures"
 PAPER = PF / "paper"
+_m = re.search(r"_v(\d+)$", LR.current_cache())
+COHORT_V = f"v{_m.group(1)}" if _m else LR.current_cache()     # FIG 0 is named for the cache (v17 .. v19): 00_paper2_figure0_coverage.cohort_tag
 ST = ROOT / "outputs" / "clustering" / "statistics" / f"{FSET}_K{K}"
 OUTD = ROOT / "outputs" / "clustering" / "paper2_validation"
 FIGD = OUTD / "figures"
@@ -84,13 +86,13 @@ def collect():
     N["cut"] = float(P2.LOAD_CUT)
 
     # cohort
-    f = PF / "FIG0_cohort_supplement_v17_patients.csv"
+    f = PF / f"FIG0_cohort_supplement_{COHORT_V}_patients.csv"
     cp = pd.read_csv(f)
     N["seen"], N["kept"] = int(cp.n_total.sum()), int(cp.n_gated.sum())
     N["gate_rate_min"], N["gate_rate_max"] = float(cp.gate_rate.min()), float(cp.gate_rate.max())
     N["gate_rate_min_patient"] = str(cp.loc[cp.gate_rate.idxmin(), "patient"])
     src("cohort", f)
-    cap = (PF / "FIG0_cohort_supplement_v17_caption.txt").read_text(encoding="utf-8")
+    cap = (PF / f"FIG0_cohort_supplement_{COHORT_V}_caption.txt").read_text(encoding="utf-8")
     m = re.search(r"at least ([\d.]+)% of bins are above ([+\-\d.]+) dB\s*\((\d+) bins\)", cap)
     N["gate_rule"] = (f"at least {m.group(1)} % of its bins above {m.group(2)} dB ({m.group(3)} bins)"
                       if m else "see the FIG 0 caption")
@@ -610,8 +612,8 @@ def build_figures(N):
     FIGD.mkdir(parents=True, exist_ok=True)
     tag = N["tag"]
     F = {}
-    F["fig0"] = copy_png(PAPER / "FIG0_cohort_v17.png", "fig0_task_and_cohort.png")
-    F["fig0b"] = copy_png(PAPER / "FIG0_cohort_supplement_v17.png", "fig0b_cohort_supplement.png")
+    F["fig0"] = copy_png(PAPER / f"FIG0_cohort_{COHORT_V}.png", "fig0_task_and_cohort.png")
+    F["fig0b"] = copy_png(PAPER / f"FIG0_cohort_supplement_{COHORT_V}.png", "fig0b_cohort_supplement.png")
     F["fig1"] = crop(PAPER / f"FIG1a_{FSET}_cnmf_K{K}{tag}.png", (0.0, 0.271, 1.0, 1.0), "fig1_types.png")
     F["fig2a"] = copy_png(PAPER / f"FIG2_agreement_{FSET}_K{K}{tag}.png", "fig2a_ari_nmi_modal.png")
     F["fig2b"] = copy_png(PAPER / f"FIG4_K{K:02d}{tag}.png", "fig2b_matched_clusters.png")

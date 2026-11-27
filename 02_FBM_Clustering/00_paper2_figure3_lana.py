@@ -92,10 +92,14 @@ N_BOOT = 1000
 # core of the network. Both are drawn, so the choice is visible rather than hidden.
 THRESHOLDS = (0.10, 0.20)
 # panel A's electrodes (Lora, 2026-10-26): a point below P2.LOAD_CUT on its cluster is
-# not drawn; above it, FIG 1's own ramps - colour greyer (P2.loading_rgb, full from
-# COLOR_FULL) and size smaller (P2.loading_t, full at LOAD_CAP) for a smaller loading.
+# not drawn; above it, smaller for a smaller loading (FIG 1's P2.loading_t, full at
+# LOAD_CAP) and, since 2026-11-01, darker: near-black at the cut, the full cluster colour
+# from LOAD_CAP (point_rgb). FIG 1's colour ramp is full colour from COLOR_FULL = 0.5 and
+# already half way there at the cut, so 0.3 and 0.7 looked alike.
 # Display only: the violin and every statistic use all argmax members.
 LOAD_CUT = P2.LOAD_CUT
+POINT_DARK = np.array([0.10, 0.10, 0.11])      # a point's colour AT the cut
+KEY_FULL = np.array([0.70, 0.70, 0.70])        # the key's stand-in for "the cluster's colour"
 
 
 def tkey(t):
@@ -361,10 +365,18 @@ def own_loading(d):
     return d["Gn"][np.arange(len(d["lab"])), d["lab"]]
 
 
+def point_rgb(w, base):
+    """Panel A's point colour: POINT_DARK at LOAD_CUT, the colour `base` from P2.LOAD_CAP
+    on, mixed linearly between (2026-11-01)."""
+    g = np.clip((np.asarray(w, float) - LOAD_CUT) / (P2.LOAD_CAP - LOAD_CUT), 0, 1)[:, None]
+    return POINT_DARK[None, :] + g * (np.asarray(base, float)[None, :3] - POINT_DARK[None, :])
+
+
 def panel_rank(ax, R, d, chars, ext):
     """A: one violin per cluster of P(LanA) over its electrodes, clusters ranked by the
-    mean, every electrode at or above LOAD_CUT a point coloured and sized by FIG 1's
-    loading ramps; below the cut the point is not drawn. The violin, the mean, its
+    mean, every electrode at or above LOAD_CUT a point sized by FIG 1's size ramp and
+    coloured by point_rgb, near-black at the cut and the cluster colour from LOAD_CAP;
+    below the cut the point is not drawn. The violin, the mean, its
     patient bootstrap, the two nulls and the stars are over all members, the same
     statistics the bars carried until 2026-10-26."""
     K = d["k"]
@@ -393,7 +405,7 @@ def panel_rank(ax, R, d, chars, ext):
         keep = w >= LOAD_CUT
         o = np.argsort(w[keep])                     # weak members first, strong on top
         xs_, v_, w_ = xs[keep][o], v[keep][o], w[keep][o]
-        ax.scatter(xs_, v_, s=P2.pa(4.0) + 8.5 * P2.loading_t(w_, K), c=P2.loading_rgb(w_, K, col),
+        ax.scatter(xs_, v_, s=P2.pa(4.0) + 8.5 * P2.loading_t(w_, K), c=point_rgb(w_, col),
                    lw=P2.pw(0), zorder=3)
         # the statistics, as before: the mean with its patient bootstrap, the two nulls
         ax.plot([i - 0.27, i + 0.27], [r.mean_P, r.mean_P], color=INK, lw=P2.pw(1.7), zorder=6)
@@ -417,12 +429,14 @@ def panel_rank(ax, R, d, chars, ext):
     ax.set_ylim(0, top + 0.17)                        # the stars sit above the tallest violin
     ax.tick_params(labelsize=P2.fs(7.4), colors=MUTED)
     ax.spines[["top", "right"]].set_visible(False)
-    # the key to the points, top right, where no violin reaches: FIG 1's ramp from the
-    # cut to the size cap, in the ink colour
+    # the key to the points, top right, where no violin reaches: the ramp from the cut to
+    # the cap, light grey standing in for the cluster's colour
     ww = np.linspace(LOAD_CUT, P2.LOAD_CAP, 6)
     ax.scatter(0.60 + 0.055 * np.arange(6), np.full(6, 0.955), s=P2.pa(4.0) + 8.5 * P2.loading_t(ww, K),
-               c=P2.loading_rgb(ww, K, np.asarray(matplotlib.colors.to_rgb(INK))), lw=P2.pw(0),
+               c=point_rgb(ww, KEY_FULL), lw=P2.pw(0),
                transform=ax.transAxes, clip_on=False)
+    ax.text(0.60, 0.862, "dark to full colour", transform=ax.transAxes, ha="left",
+            va="center", fontsize=P2.fs(6.4), color=MUTED)
     if P2.paper():
         ax.text(0.60, 0.905, f"loading {LOAD_CUT:.1f} to {P2.LOAD_CAP:.1f}", transform=ax.transAxes,
                 ha="left", va="center", fontsize=P2.fs(6.4), color=MUTED)
@@ -435,8 +449,9 @@ def panel_rank(ax, R, d, chars, ext):
     n_cut = int((own[has] < LOAD_CUT).sum())
     ax.text(0, -0.20, _wrap(
         f"One violin per cluster of P(LanA) over its electrodes, ranked by the mean. Each "
-        f"electrode at or above a loading of {LOAD_CUT:.1f} on its cluster is a point, greyer "
-        f"and smaller the weaker it belongs (FIG 1's ramps); below {LOAD_CUT:.1f} it is not "
+        f"electrode at or above a loading of {LOAD_CUT:.1f} on its cluster is a point, darker "
+        f"and smaller the weaker it belongs (near-black at {LOAD_CUT:.1f}, the cluster's colour "
+        f"from {P2.LOAD_CAP:.1f}); below {LOAD_CUT:.1f} it is not "
         f"drawn ({n_cut} of {int(has.sum())}, {100*n_cut/max(int(has.sum()), 1):.0f}%) but "
         f"still counted. Short dark line = the mean, "
         f"whiskers a 95% interval from bootstrapping PATIENTS; dotted = the cohort mean "
@@ -553,7 +568,9 @@ def panel_mix(ax, R, d, labh, Ph, chars):
             f = float((L == j).mean()) if len(L) else 0.0
             ax.barh(yi, f, left=left, color=P2.cluster_col(j, K), height=0.64, lw=P2.pw(0))
             if f >= 0.07:
-                ax.text(left + f / 2, yi, f"c{j}\n{100*f:.0f}%", ha="center",
+                # the electrode COUNT in the segment, its width is the share (Lora, 2026-10-30;
+                # was the percentage, which the axis already gives)
+                ax.text(left + f / 2, yi, f"c{j}\n{int((L == j).sum())}", ha="center",
                         va="center", fontsize=P2.fs(6.2), color="white")
             left += f
     if P2.paper():
@@ -578,7 +595,8 @@ def panel_mix(ax, R, d, labh, Ph, chars):
     ax.text(0, -0.26, _wrap(
         f"The same electrodes the other way round: which types the language network "
         f"is made of. Each bar is one group of electrodes and its segments are the "
-        f"clusters, in panel A's order, with their share of that group. Inside the "
+        f"clusters, in panel A's order: a segment's width is its share of that group, the "
+        f"number in it its electrode count. Inside the "
         f"network at P ≥ {THRESHOLDS[0]:.1f} the most over-represented types are "
         + " and ".join(f"c{j} ({100*a:.0f}% against {100*b:.0f}% outside)"
                        for j, (a, b) in sm["most"])
@@ -977,8 +995,8 @@ def caption_3(path, d, R, k, fset, n_perm, n_boot, ext, shared_with):
     A("One violin per cluster over its electrodes' P_lana, ranked by the mean (the short")
     A("dark line, with its patient-bootstrap interval). Every electrode at or above a")
     A(f"normalised loading of {LOAD_CUT:.2f} on its cluster (its share of the K loadings) is a")
-    A("point, coloured and sized by FIG 1's ramps: greyer and smaller the weaker it belongs,")
-    A(f"full colour from {P2.COLOR_FULL:.2f}, full size from {P2.LOAD_CAP:.2f}. Below {LOAD_CUT:.2f} it is not")
+    A(f"point, darker and smaller the weaker it belongs: near-black at {LOAD_CUT:.2f}, its cluster's")
+    A(f"full colour and FIG 1's full size from {P2.LOAD_CAP:.2f}. Below {LOAD_CUT:.2f} it is not")
     A(f"drawn: {int((own[d['has']] < LOAD_CUT).sum())} of {int(d['has'].sum())} electrodes "
       f"({100*float((own[d['has']] < LOAD_CUT).mean()):.0f}%). Display only: the violin and every")
     A("statistic use all argmax members.")
@@ -1029,7 +1047,8 @@ def caption_3(path, d, R, k, fset, n_perm, n_boot, ext, shared_with):
     A("-" * 100)
     A("The same electrodes the other way round: the type composition of the electrodes")
     A("inside the network at each threshold, of the whole cohort, and of the electrodes")
-    A("outside it, each bar summing to 100%. Descriptive - the per-cluster test is B.")
+    A("outside it, each bar summing to 100%. A segment's width is its share of the group and")
+    A("the number printed in it is its electrode count. Descriptive - the per-cluster test is B.")
     A("")
     Ph_, labh_ = d["P_lana"][d["has"]], d["lab"][d["has"]]
     order_ = [int(c_) for c_ in R.cluster]

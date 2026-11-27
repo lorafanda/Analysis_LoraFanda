@@ -73,7 +73,10 @@ KS_DEFAULT = {"concat_hg": 7, "concat_rawds": 7, "concat_hg_all": 7,
               # each one is actually clean at is what 249 now picks (the largest K with
               # no cluster over half one patient), and it differs between sets.
               **{f: 7 for f in ("concat_bands15", "concat_bands2", "concat_hfa",
-                                "concat_bands15z", "concat_bands15s", "concat_bands15t")},
+                                "concat_bands15z", "concat_bands15s", "concat_bands15t",
+                                "concat_bands15n", "concat_bands15nu", "concat_bands5s",
+                                "concat_bands5n", "concat_bands5nu", "concat_hfas",
+                                "concat_bands15dct", "concat_bands15grad", "concat_bands15mom")},
               **{f"concat_hfa{b}": 7 for b in (300, 200, 150, 100, 30, 10)}}
 
 # concat_hg_all has no run id until 237 has been run, so pinning it here would mean
@@ -82,6 +85,9 @@ FEATURE_SETS = ["concat_hg", "concat_hg_all", "concat_rawds", "concat_bands5",
                 "concat_bands5z",
                 "concat_bands15", "concat_bands5", "concat_bands2", "concat_hfa",
                 "concat_bands15z", "concat_bands15s", "concat_bands15t",   # band-equalised variants, 2026-11-02
+                "concat_bands15n",                                         # noise-normalised, 2026-11-20
+                "concat_bands15nu", "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",   # the scaling grid, 2026-11-20
+                "concat_bands15dct", "concat_bands15grad", "concat_bands15mom",                     # the 2D shape sets, 2026-11-21
                 "concat_hfa300", "concat_hfa200", "concat_hfa150", "concat_hfa100", "concat_hfa30", "concat_hfa10"]
 DEFAULT_SETS = ["concat_bands15", "concat_bands5", "concat_bands2", "concat_hfa"]
 
@@ -108,13 +114,29 @@ def parse_schema(src: Path):
     names = json.loads((src / "feature_schema.json").read_text())["feature_names"]
     conds, bands, times = [], [], set()
     for f in names:
-        c, b, t = f.split("|")
+        parts = f.split("|")          # c|band|t; the 2D sets have four parts (c|band|channel|t, c|phase|sign|stat)
+        c, b, t = parts[0], "|".join(parts[1:-1]), parts[-1]
         if c not in conds:
             conds.append(c)
         if b not in bands:
             bands.append(b)
         times.add(t)
     return conds, bands, len(times)
+
+
+def schema_order(src):
+    """(bands, conds, nt) -> column index, read from the names: the layout for a plot whatever the
+    storage order (band-major for the band sets, cond-major for the moments set). 2026-11-23."""
+    names = json.loads((src / "feature_schema.json").read_text())["feature_names"]
+    conds, bands, times, col = [], [], [], {}
+    for i, f in enumerate(names):
+        parts = f.split("|")
+        c, b, t = parts[0], "|".join(parts[1:-1]), parts[-1]
+        for lst, v in ((conds, c), (bands, b), (times, t)):
+            if v not in lst:
+                lst.append(v)
+        col[(b, c, t)] = i
+    return np.array([[[col[(b, c, t)] for t in times] for c in conds] for b in bands])
 
 
 def load(fset: str):
@@ -137,9 +159,13 @@ def load(fset: str):
     return src, X, lab, xyz, conds, bands, nt
 
 
-def plot_components(C, conds, bands, nt, K, out, fset):
+def plot_components(C, conds, bands, nt, K, out, fset, order=None):
     """One row per component. A single band is a time course; many bands are a
-    band x time image. Plotting a 15-band block on a time axis is meaningless."""
+    band x time image. Plotting a 15-band block on a time axis is meaningless.
+    `order` (schema_order) maps (band, cond, t) to the vector's columns; without it the
+    vector is taken as band-major, the order concat_feature_names writes."""
+    def block(j):                                   # (bands, conds, nt)
+        return C[j][order] if order is not None else C[j].reshape(len(bands), len(conds), nt)
     if len(bands) == 1:
         t = np.linspace(0, 100, nt)
         fig, axes = plt.subplots(K, len(conds), figsize=(12, 2.1 * K),
@@ -147,7 +173,7 @@ def plot_components(C, conds, bands, nt, K, out, fset):
         for j in range(K):
             for b, cond in enumerate(conds):
                 a = axes[j][b]
-                a.plot(t, C[j].reshape(len(conds), nt)[b], lw=1.6, color=f"C{j % 10}")
+                a.plot(t, block(j)[0, b], lw=1.6, color=f"C{j % 10}")
                 a.axvline(50, color="0.7", lw=.8, ls=":")   # GO cue
                 a.axhline(0, color="0.85", lw=.8)
                 if j == 0:
@@ -161,10 +187,10 @@ def plot_components(C, conds, bands, nt, K, out, fset):
         fig, axes = plt.subplots(K, len(conds), figsize=(4.0 * len(conds), 1.9 * K),
                                  sharex=True, sharey=True, squeeze=False)
         for j in range(K):
-            blk = C[j].reshape(len(conds), len(bands), nt)
+            blk = block(j)
             for b, cond in enumerate(conds):
                 a = axes[j][b]
-                a.imshow(blk[b], aspect="auto", origin="lower", cmap="bwr",
+                a.imshow(blk[:, b, :], aspect="auto", origin="lower", cmap="bwr",
                          vmin=-v, vmax=v, extent=[0, 100, 0, len(bands)],
                          interpolation="nearest")
                 a.axvline(50, color="0.35", lw=.8, ls=":")
@@ -216,7 +242,7 @@ def run(fset: str, k, quick: bool) -> dict:
     ve = float(1 - ((Xs - D.reconstruct(Xs, W, G)) ** 2).sum() / (Xs ** 2).sum())
     print(f"    K={K}  in-sample variance explained: {ve:.3f}")
 
-    plot_components(C, conds, bands, nt, K, out, fset)
+    plot_components(C, conds, bands, nt, K, out, fset, order=schema_order(src))
 
     # ---- 2. how graded is it
     Gn = G / np.maximum(G.sum(1, keepdims=True), 1e-12)

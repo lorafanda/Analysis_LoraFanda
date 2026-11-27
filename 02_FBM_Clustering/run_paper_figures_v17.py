@@ -36,9 +36,9 @@ from pathlib import Path
 # reached as a UNC path.
 CLUST = Path(__file__).resolve().parent
 
-K = {"concat_bands15": 7, "concat_bands5": 8, "concat_bands2": 10, "concat_hfa": 6}
+K = {"concat_bands15": 7, "concat_bands5": 9, "concat_bands2": 7, "concat_hfa": 11}   # cohort v19, peak_k.json of 2026-11-27 (v17/v18: 7 / 8 / 10 / 6)
 MAIN, K_MAIN = "concat_bands15", 7          # the set FIG 0 / 2 / 3 are drawn for
-FIG4_KS = [7, 8, 10]                        # K values to compare across runs
+FIG4_KS = [7, 9, 11]                        # K values to compare across runs: the four sets' K on v19 (v17: 7, 8, 10)
 FIG5_KS = [5, 6, 7, 8, 9, 10]
 
 

@@ -51,7 +51,10 @@ OUT = CLUST / "paper_web" / "centroids"
 # page cannot draw a centroid on it even when the run is in the coverage manifest.
 # the four the page shows; keep in step with FSETS in make_cluster_visualizer.py
 FSETS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa",
-         "concat_bands15z", "concat_bands15s"]          # the two band-equalised variants, 2026-11-03
+         "concat_bands15z", "concat_bands15s",          # the two band-equalised variants, 2026-11-03
+         "concat_bands15t", "concat_bands15n", "concat_bands15nu",     # the scaling grid, 2026-11-20
+         "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",
+         "concat_bands15dct"]          # 6 x 3 x 10, the one 2D set with a band x cond x time layout (2026-11-23)
 METHODS = ["cnmf", "kmeans", "hierarchical"]          # archetypal analysis dropped 2026-09-06
 COHORT_FALLBACK = "cohort1_n29"   # only used if a manifest carries several cohorts
 
@@ -75,11 +78,26 @@ W_SCALE = 1.0 / 65535    # uint16 -> loading
 # what a value IS, per feature set - the page labels its colour bar and y axis with it.
 # bands5z is a per-band z-score, so its values are standard deviations, not decibels.
 UNIT = {"concat_hg": "dB", "concat_rawds": "dB", "concat_bands5": "dB",
-        "concat_bands5z": "z", "concat_bands15z": "z", "concat_bands15s": "rel"}
+        "concat_bands5z": "z", "concat_bands15z": "z", "concat_bands15s": "rel",
+        "concat_bands15t": "ternary", "concat_bands15n": "noise SD", "concat_bands15nu": "rms",
+        "concat_bands5s": "rel", "concat_bands5n": "noise SD", "concat_bands5nu": "rms",
+        "concat_hfas": "rel", "concat_bands15dct": "noise sd"}
 UNIT_LONG = {"concat_hg": "dB vs baseline", "concat_rawds": "dB vs baseline",
              "concat_bands5": "dB vs baseline", "concat_bands5z": "SD (per-band z-score)",
              "concat_bands15z": "SD (per-band z-score across the cohort)",
-             "concat_bands15s": "band-relative amplitude (each band scaled within the electrode)"}
+             "concat_bands15s": "band-relative amplitude (each band scaled within the electrode)",
+             "concat_bands15t": "ternary map, -1 / 0 / +1 on the z-scored bands (a centroid is the share of members up minus the share down)",
+             "concat_bands15n": "noise SD (each band centred on the cohort and divided by its split-half noise sd)",
+             "concat_bands15nu": "unit-length map x sqrt(F): the noise-normalised map scaled to length 1 per electrode, times the root of the feature count, so a flat electrode reads 1",
+             "concat_bands5s": "band-relative amplitude (each band scaled within the electrode)",
+             "concat_bands5n": "noise SD (each band centred on the cohort and divided by its split-half noise sd)",
+             "concat_bands5nu": "unit-length map x sqrt(F), as concat_bands15nu",
+             "concat_hfas": "band-relative amplitude (HFA scaled within the electrode)",
+             "concat_bands15dct": "2D DCT coefficients of the noise-normalised image, band-frequency 0-5 x time-frequency 0-9 per condition, each / its noise sd"}
+# unit-length rows are ~1/sqrt(F) (median 0.016 at F = 1350): below the int16 step of X_SCALE and
+# invisible at the page's fixed +/-3 colour limit. Multiplied by sqrt(F) a flat electrode reads 1
+# and the map keeps its shape; UNIT_LONG says so (2026-11-20).
+SQRT_F_SETS = {"concat_bands15nu", "concat_bands5nu"}
 
 
 def verified_write(path: Path, data: bytes, tries: int = 6):
@@ -144,6 +162,8 @@ def main() -> int:
         conds, bands, nt = schema(dirs[0])
         n = len(X0)
         cube = X0.reshape(n, len(bands), len(conds), nt).transpose(0, 2, 1, 3)
+        if fset in SQRT_F_SETS:
+            cube = cube * np.sqrt(X0.shape[1])
         if np.abs(cube).max() * (1 / X_SCALE) > 32000:
             raise SystemExit(f"{fset}: values exceed the int16 range at scale {X_SCALE}")
         q = np.round(cube / X_SCALE).astype("<i2")

@@ -38,6 +38,10 @@ P2 = F3.P2
 F0 = C.load_module(C.SHARE / "00_paper2_figure0_coverage.py", "mm_f0")
 gp, d0, t0, g0, u0 = F0.prepare("concat_bands15", 7)          # the gate table is cohort-wide
 gate = u0.set_index("key").best
+# the cohort cache the runs are on: consensus_stability.py and FIG 6 write under its name. This was the
+# literal "concat_source_v17" until 2026-11-20; on a newer cache that stopped the script at the consensus
+# join and read the previous cohort's held-out tables.
+CACHE = P2.LR.current_cache()
 
 for tag in C.tags_from_args():
     fset, K = C.FSETS[tag]
@@ -50,7 +54,7 @@ for tag in C.tags_from_args():
     A = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
     M_["silhouette"] = silhouette_samples(A, lab)
 
-    cdir = C.OUTC / "consensus" / "concat_source_v17" / fset / "cnmf"
+    cdir = C.OUTC / "consensus" / CACHE / fset / "cnmf"
     fM, fL = cdir / f"M_k{K:02d}.npy", cdir / f"consensus_labels_k{K:02d}.csv"
     if not fL.exists():
         # the row order of every M_k*.npy is the cell's electrode order, the same at every K;
@@ -73,7 +77,7 @@ for tag in C.tags_from_args():
         print(f"  NOTE {tag}: no consensus sweep at K = {K} ({fM.name}) - consensus left blank")
     M_["consensus"] = cons
 
-    mdir = C.OUTC / "mmd" / "concat_source_v17" / fset / "cnmf"
+    mdir = C.OUTC / "mmd" / CACHE / fset / "cnmf"
     man = json.loads((mdir / "manifest.json").read_text()) if (mdir / "manifest.json").exists() else {}
     for h in ("lopo", "halves"):
         f_ = mdir / f"confusion_{h}_electrodes.csv"

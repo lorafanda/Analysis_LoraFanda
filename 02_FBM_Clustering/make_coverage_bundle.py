@@ -101,6 +101,20 @@ _FSET_LABEL = [
     # k-means only, so their Ward cells read "not published" on the page
     ("concat_bands15z", "15 bands, each z-scored (v17)"),
     ("concat_bands15s", "15 bands, per-band shape (v17)"),
+    # the scaling grid of 2026-11-20 (DATASETS_v17_v18.md 3.4), fitted by all three methods
+    ("concat_bands15t",  "15 bands, ternary map"),
+    ("concat_bands15n",  "15 bands, noise-normalised"),
+    ("concat_bands15nu", "15 bands, noise-normalised, unit length"),
+    ("concat_bands5s",   "5 bands, per-band shape"),
+    ("concat_bands5n",   "5 bands, noise-normalised"),
+    ("concat_bands5nu",  "5 bands, noise-normalised, unit length"),
+    ("concat_hfas",      "HFA only, shape"),
+    # the 2D shape sets (2026-11-21): dct = the low cosine block of the n image, grad = smoothed map +
+    # d/dt + d/df, mom = moments per phase and sign; grad and mom have no band x time matrix, so the
+    # page draws their centroids on another representation
+    ("concat_bands15dct",  "15 bands, 2D DCT block"),
+    ("concat_bands15grad", "15 bands, smoothed map + gradients"),
+    ("concat_bands15mom",  "15 bands, moments per phase and sign"),
 ]
 _METHOD_LABEL = [
     ("cnmf", "Convex NMF"), ("kmeans", "K-means"), ("hierarchical", "Ward"),

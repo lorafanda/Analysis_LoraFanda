@@ -166,22 +166,33 @@ def peak_k() -> dict:
 
 # ------------------------------------------------------------------ the cohort of one feature set
 def load_cell(fset: str) -> dict:
-    """X_train of the newest current-cache runs of the three methods, proven identical (the
-    statistics script's check), with patients, electrodes, shafts and the md5 of X."""
+    """X_train of the newest current-cache runs of the methods that have one, proven identical
+    (the statistics script's check), with patients, electrodes, shafts and the md5 of X. A method
+    without a run is skipped with a note (Lora, 2026-11-03: the 15-band z / shape / ternary sets
+    have k-means and convex NMF runs but no Ward run); the consensus fits its own clusterings from
+    X, so only the comparison with that method's published partition is lost."""
     LR = _mods()[0]
-    runs = {m: LR.newest_run(m, fset, require_files=("X_train.npy", "labels.csv")) for m in METHODS}
-    X = np.load(runs["kmeans"] / "X_train.npy").astype(np.float64)
-    meta = pd.read_csv(runs["kmeans"] / "labels.csv")
+    runs = {}
+    for m in METHODS:
+        try:
+            runs[m] = LR.newest_run(m, fset, require_files=("X_train.npy", "labels.csv"))
+        except FileNotFoundError as e:
+            print(f"  NOTE {fset}: no {m} run ({e}) - skipped in the electrode check")
+    if not runs:
+        raise SystemExit(f"{fset}: no run of any method")
+    ref = "kmeans" if "kmeans" in runs else next(iter(runs))
+    X = np.load(runs[ref] / "X_train.npy").astype(np.float64)
+    meta = pd.read_csv(runs[ref] / "labels.csv")
     keys = [f"{p}|{norm(e)}" for p, e in zip(meta["patient_id"], meta["electrode"])]
     md5s = {}
-    for m in METHODS:
+    for m in runs:
         Xm = np.load(runs[m] / "X_train.npy").astype(np.float64)
         mm = pd.read_csv(runs[m] / "labels.csv")
         km = [f"{p}|{norm(e)}" for p, e in zip(mm["patient_id"], mm["electrode"])]
         if Xm.shape != X.shape or not np.allclose(Xm, X, atol=1e-6):
-            raise SystemExit(f"{fset}/{m}: X_train differs from the k-means run - not the same electrodes")
+            raise SystemExit(f"{fset}/{m}: X_train differs from the {ref} run - not the same electrodes")
         if km != keys:
-            raise SystemExit(f"{fset}/{m}: electrode order differs from the k-means run")
+            raise SystemExit(f"{fset}/{m}: electrode order differs from the {ref} run")
         md5s[m] = md5_bytes(np.ascontiguousarray(Xm).tobytes())
     return dict(fset=fset, X=X, A=unit(X), pats=meta["patient_id"].astype(str).to_numpy(),
                 elec=meta["electrode"].astype(str).to_numpy(),
@@ -440,7 +451,8 @@ def run_cell(cell: dict, method: str, out: Path, a, stats_dir: Path | None, k_cu
         M = np.load(out / f"M_k{K:02d}.npy").astype(np.float32)
         lab, _ = consensus_labels(M, K)
         pd.DataFrame({"sample_idx": np.arange(n), "patient_id": pats, "electrode": cell["elec"], "cluster": lab}).to_csv(out / f"consensus_labels_k{K:02d}.csv", index=False)
-        pub = published_labels(method, cell["runs"][method], n, K) if "runs" in cell else None
+        pub = (published_labels(method, cell["runs"][method], n, K)
+               if "runs" in cell and method in cell["runs"] else None)
         ref = fit_any(A, K, 42, method)
         rec = dict(K=K, ari_vs_published=float(ari(pub, lab)) if pub is not None else None,
                    ari_vs_refit42=float(ari(ref, lab)))

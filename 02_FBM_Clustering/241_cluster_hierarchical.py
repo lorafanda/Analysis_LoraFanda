@@ -2,7 +2,7 @@
 241_cluster_hierarchical.py - 241_cluster_hierarchical.ipynb as a terminal script (2026-10-09).
 
     cd 02_FBM_Clustering
-    python 241_cluster_hierarchical.py                              # exactly the notebook: K 5..30, four feature sets, then the held-out curve
+    python 241_cluster_hierarchical.py                              # K 5..30, the 13 feature sets (four base + nine scaling variants), then the held-out curve
     python 241_cluster_hierarchical.py --no-heldout                 # the fits only (section 3, make_heldout_variance.py, is the long part)
     python 241_cluster_hierarchical.py --ks 5 6 7 8 9 10 11 12      # a shorter K range
     python 241_cluster_hierarchical.py --feature-set concat_hg      # one feature set
@@ -58,11 +58,20 @@ RANDOM_STATE= cfg.RANDOM_STATE
 # ---- terminal flags (the notebook has none; defaults reproduce it) ----------------------
 ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
 ap.add_argument('--ks', type=int, nargs='+', default=K_RANGE, help='K values to fit (default: the notebook\'s 5..30)')
-ap.add_argument('--feature-set', nargs='+', default=FEATURE_SETS, choices=FEATURE_SETS + list(TIMEBIN_SETS), help='feature sets to fit (default: all four)')
+# ---- the nine scaling variants (11-02 / 11-20) - IN THE DEFAULT since 2026-11-21 (Lora: every
+# clustering fits every feature set). Name sets to fit fewer; a partial run must keep
+# --no-heldout, because make_heldout_variance.py writes heldout_variance_<method>.csv whole and
+# 249 merges that file - a subset run would drop the other sets' curves.
+#     python 241_cluster_hierarchical.py --feature-set concat_bands15nu concat_bands15s --ks 5 6 7 8 9 10 11 12 --no-heldout
+VARIANT_SETS = ['concat_bands15z', 'concat_bands15s', 'concat_bands15t', 'concat_bands15n', 'concat_bands15nu',
+                'concat_bands5s', 'concat_bands5n', 'concat_bands5nu', 'concat_hfas',
+                'concat_bands15dct', 'concat_bands15grad', 'concat_bands15mom']   # the 2D shape sets (DCT block / smoothed gradients / moments), 2026-11-21
+ap.add_argument('--feature-set', nargs='+', default=FEATURE_SETS + VARIANT_SETS, choices=FEATURE_SETS + list(TIMEBIN_SETS) + VARIANT_SETS,
+                help='feature sets to fit (default: the 13-set grid - the four base sets and the nine scaling variants)')
 ap.add_argument('--no-heldout', action='store_true', help='skip section 3, the bi-cross-validated held-out curve (make_heldout_variance.py)')
 args = ap.parse_args()
 K_RANGE = sorted(set(args.ks))
-FEATURE_SETS = [f for f in list(FEATURE_SETS) + list(TIMEBIN_SETS)
+FEATURE_SETS = [f for f in list(FEATURE_SETS) + list(TIMEBIN_SETS) + VARIANT_SETS
                 if f in args.feature_set]
 
 
@@ -110,10 +119,35 @@ X = {# 2026-10-13: the four sets differ in FREQUENCY RESOLUTION ONLY - 15 / 5 / 
      'concat_hfa': CC.concat_hfa_features(X_concat, n_blocks=3, fmax_hz=398.4375)}
 # the sweep sets are built only when asked for: each one is a full pass over the
 # cohort's cubes, and the four standard sets are what a plain run is for
+_NOISE = dict(noise_path=CACHE_DIR / 'band_noise.json')
 for _fs in FEATURE_SETS:
     if _fs in TIMEBIN_SETS:
         X[_fs] = CC.concat_hfa_features(X_concat, n_blocks=3, fmax_hz=398.4375,
                                         time_bins_out=TIMEBIN_SETS[_fs])
+    elif _fs == 'concat_bands15z':
+        X[_fs] = CC.concat_bands15z_features(X_concat, n_blocks=3, fmax_hz=398.4375)
+    elif _fs == 'concat_bands15s':
+        X[_fs] = CC.concat_bands15s_features(X_concat, n_blocks=3, fmax_hz=398.4375)
+    elif _fs == 'concat_bands15t':
+        X[_fs] = CC.concat_bands15t_features(X_concat, n_blocks=3, fmax_hz=398.4375)
+    elif _fs == 'concat_bands15n':
+        X[_fs] = CC.concat_bands15n_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
+    elif _fs == 'concat_bands15nu':
+        X[_fs] = CC.concat_bands15nu_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
+    elif _fs == 'concat_bands5s':
+        X[_fs] = CC.concat_bands5s_features(X_concat, n_blocks=3, fmax_hz=398.4375)
+    elif _fs == 'concat_bands5n':
+        X[_fs] = CC.concat_bands5n_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
+    elif _fs == 'concat_bands5nu':
+        X[_fs] = CC.concat_bands5nu_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
+    elif _fs == 'concat_hfas':
+        X[_fs] = CC.concat_hfas_features(X_concat, n_blocks=3, fmax_hz=398.4375)
+    elif _fs == 'concat_bands15dct':
+        X[_fs] = CC.concat_bands15dct_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
+    elif _fs == 'concat_bands15grad':
+        X[_fs] = CC.concat_bands15grad_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
+    elif _fs == 'concat_bands15mom':
+        X[_fs] = CC.concat_bands15mom_features(X_concat, n_blocks=3, fmax_hz=398.4375, **_NOISE)
 
 
 print(f'\ncohort: {len(df_contacts)} electrodes · '

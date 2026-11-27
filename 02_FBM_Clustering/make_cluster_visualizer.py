@@ -92,7 +92,10 @@ REPORT_3D = "stills"
 # The pre-10-13 sets (concat_bands5z, concat_hg, concat_rawds) are deliberately out:
 # they duplicated these four under near-identical names and only confused the matrix.
 FSETS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa",
-         "concat_bands15z", "concat_bands15s"]          # + the two band-equalised variants, 2026-11-03
+         "concat_bands15z", "concat_bands15s",          # + the two band-equalised variants, 2026-11-03
+         "concat_bands15t", "concat_bands15n", "concat_bands15nu",     # + the scaling grid, 2026-11-20
+         "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",
+         "concat_bands15dct", "concat_bands15grad", "concat_bands15mom"]   # the 2D shape sets, 2026-11-23
 METHODS = ["cnmf", "kmeans", "hierarchical"]          # archetypal analysis dropped 2026-09-06
 COHORT_FALLBACK = "cohort1_n29"   # only used if a manifest carries several cohorts
 
@@ -165,8 +168,17 @@ def compute_order(manifest):
         for method, fset, r, stamp in runs:
             rid = r["id"]
             try:
+                d = None
                 if method == "cnmf":
-                    d = P2.load_run(fset, k)
+                    try:
+                        d = P2.load_run(fset, k)
+                    except SystemExit as e:
+                        # a set without a band x cond x time layout (grad, mom): P2.cube would
+                        # lie, so load_run refuses it; the run is matched onto the reference
+                        # below, the way the hard methods are (2026-11-23)
+                        if "reshape would lie" not in str(e):
+                            raise
+                if d is not None:
                     if d["run"].name != stamp:
                         raise RuntimeError(f"newest cnmf/{fset} run is {d['run'].name}, "
                                            f"manifest has {stamp}")
@@ -188,7 +200,7 @@ def compute_order(manifest):
                     n = int(sol["lab"].max()) + 1
                     order = sorted(range(n), key=lambda i: (ref_pos.get(int(m[i]), 10**6), i))
                 out[rid][str(k)] = order
-            except Exception as e:                       # one bad cut, not a dead page
+            except (Exception, SystemExit) as e:         # one bad cut, not a dead page
                 skipped.append(f"{rid} K={k}: {e}")
         print(f"  K={k:<3} reference order {ref_order}")
     return {"generated": dt.date.today().isoformat(),
@@ -503,7 +515,13 @@ const U2_METHODS = [["cnmf", "cNMF"], ["kmeans", "k-means"], ["hierarchical", "W
 const U2_MLABEL  = { cnmf:"cNMF", kmeans:"k-means", hierarchical:"Ward" };
 const U2_FSETS   = [["concat_bands2", "2 bands"], ["concat_bands5", "5 bands"],
                     ["concat_bands15", "15 bands"], ["concat_hfa", "HFA"],
-                    ["concat_bands15z", "15 bands z"], ["concat_bands15s", "15 bands shape"]];
+                    ["concat_bands15z", "15 bands z"], ["concat_bands15s", "15 bands shape"],
+                    ["concat_bands15t", "15 bands ternary"], ["concat_bands15n", "15 bands noise"],
+                    ["concat_bands15nu", "15 bands noise, unit"], ["concat_bands5s", "5 bands shape"],
+                    ["concat_bands5n", "5 bands noise"], ["concat_bands5nu", "5 bands noise, unit"],
+                    ["concat_hfas", "HFA shape"],
+                    ["concat_bands15dct", "15 bands DCT"], ["concat_bands15grad", "15 bands gradients"],
+                    ["concat_bands15mom", "15 bands moments"]];
 const u2esc = t => String(t == null ? "" : t)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const u2Split = id => { const p = String(id).split("__"); return { method:p[0], fset:p[1] }; };
@@ -1492,7 +1510,7 @@ function u2Samples() {
   // is actually looking at. There is no per-strip scale any more: the limits are fixed
   // and shared, so the escape hatch this used to need is gone with it.
   const scTxt =
-      `the shared \u00b1${g.nb <= 2 ? CEN_YLIM : CEN_VLIM} ${g.unit} scale \u2014 the same on every feature set, `
+      `the shared \u00b1${g.nb <= 2 ? CEN_YLIM : cenLimits(0, g.rep).vlim} ${g.unit} scale \u2014 the same on every feature set with this unit, `
       + `so this panel, the centroid above it and any other run are comparable by eye`;
   S.innerHTML =
     `<div class="sh">
@@ -2348,7 +2366,17 @@ const REP_LABEL = { concat_bands2: "2 bands (30-50, 70-150 Hz)",
                     concat_bands15: "15 bands (1-170 Hz in 15 bands)",
                     concat_hfa: "HFA only (70-150 Hz)",
                     concat_bands15z: "15 bands, each band z-scored across the cohort",
-                    concat_bands15s: "15 bands, per-band shape within each electrode" };
+                    concat_bands15s: "15 bands, per-band shape within each electrode",
+                    concat_bands15t: "15 bands, ternary map (-1 / 0 / +1 on the z-scored bands)",
+                    concat_bands15n: "15 bands, each band divided by its split-half noise SD",
+                    concat_bands15nu: "15 bands, noise-normalised then unit length per electrode",
+                    concat_bands5s: "5 bands, per-band shape within each electrode",
+                    concat_bands5n: "5 bands, each band divided by its split-half noise SD",
+                    concat_bands5nu: "5 bands, noise-normalised then unit length per electrode",
+                    concat_hfas: "HFA only, shape within each electrode",
+                    concat_bands15dct: "15 bands, 2D DCT low block of the noise-normalised image (6 x 10 per condition)",
+                    concat_bands15grad: "15 bands, smoothed noise-normalised image + d/dt + d/df",
+                    concat_bands15mom: "15 bands, moments of the activity per phase and sign (mass, centre, spread, tilt)" };
 let CEN = null;                 // {meta, W: Uint16Array|null} for RUN0
 let CEN_INDEX = null;           // index.json: geometry per feature set, the alignment proof
 let CEN_REP = null;             // the feature set the centroid is drawn ON
@@ -2392,7 +2420,9 @@ async function loadCentroids(runId) {
     const fsets = Object.keys(idx.feature_sets).filter(f => f === own || idx.rows_aligned);
     const sel = $("cpRep");
     sel.innerHTML = fsets.map(f => `<option value="${f}">${REP_LABEL[f] || f}</option>`).join("");
-    if (!fsets.includes(CEN_REP)) CEN_REP = own;
+    // a run whose own set has no matrix in the bundle (grad, mom) is drawn on the first available
+    // representation instead of hiding the panel (2026-11-23)
+    if (!fsets.includes(CEN_REP)) CEN_REP = fsets.includes(own) ? own : (fsets[0] || own);
     sel.value = CEN_REP;
     $("cpRepRow").style.display = fsets.length > 1 ? "" : "none";
     await cenX(CEN_REP);
@@ -2407,7 +2437,9 @@ async function loadCentroids(runId) {
 // grid widths and its axis spacers are derived from this length, so adding one here is
 // enough - it used to be three while the page showed four sets, and 2 bands was simply
 // missing from every exported report.
-const KROW_REPS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa", "concat_bands15z", "concat_bands15s"];
+const KROW_REPS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa", "concat_bands15z", "concat_bands15s",
+                   "concat_bands15t", "concat_bands15n", "concat_bands15nu", "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",
+                   "concat_bands15dct"];
 function cenGeom(rep) {
   const r = rep || CEN_REP, g = CEN_INDEX.feature_sets[r];
   if (!g) return null;
@@ -2461,8 +2493,12 @@ function cenMean(k, j, min, paper, rep) {
 // which were measured over the cohort rather than guessed. k and rep are kept so callers
 // do not change, and so a future per-set exception has somewhere to go. This used to call
 // cenMean() once per cluster on every lookup, purely to derive limits that are constants.
+// per-UNIT exception (2026-11-20): a ternary map's centroid is the share of members up minus
+// the share down, bounded by +/-1 - at +/-3 it is a pale panel, so its limit is 1.
+const CEN_VLIM_BY_UNIT = { ternary: 1 };
 function cenLimits(k, rep) {
-  return { vlim: CEN_VLIM, ylo: -CEN_YLIM, yhi: CEN_YLIM };
+  const g = cenGeom(rep), vlim = (g && CEN_VLIM_BY_UNIT[g.unit]) || CEN_VLIM;
+  return { vlim, ylo: -CEN_YLIM, yhi: CEN_YLIM };
 }
 // matplotlib RdBu, red to blue; the figures use RdBu_r, so t is flipped
 const RDBU = [[103,0,31],[178,24,43],[214,96,77],[244,165,130],[253,219,199],[247,247,247],[209,229,240],[146,197,222],[67,147,195],[33,102,172],[5,48,97]];

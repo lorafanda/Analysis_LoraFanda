@@ -47,7 +47,13 @@ import lf_runs as LR                                      # noqa: E402
 REF, REF_K = "concat_bands15", 7
 VARIANTS = {"concat_bands15z": "15 bands, each z-scored across the cohort",
             "concat_bands15s": "15 bands, per-band shape within each electrode",
-            "concat_bands15t": "15 bands, ternary map (+1 / 0 / -1) on the z-scored values"}
+            "concat_bands15t": "15 bands, ternary map (+1 / 0 / -1) on the z-scored values",
+            "concat_bands15n": "15 bands, each divided by its split-half noise sd (weight 1 + SNR)",
+            "concat_bands15nu": "15 bands, noise-weighted then unit length per electrode",
+            "concat_bands5s": "5 bands, per-band shape within each electrode",
+            "concat_bands5n": "5 bands, each divided by its split-half noise sd",
+            "concat_bands5nu": "5 bands, noise-weighted then unit length per electrode",
+            "concat_hfas": "70-150 Hz as shape (rms with the cohort-median floor)"}
 GROUPS = {"1-13 Hz": [0, 1, 2], "13-30 Hz": [3, 4], "30-70 Hz": [5, 6],
           "70-170 Hz": [7, 8, 9], "170-400 Hz": [10, 11, 12, 13, 14]}
 EXEMPLARS = [("EL033", "PHG_R12", "Figure 1 production row"),
