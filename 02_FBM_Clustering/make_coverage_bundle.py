@@ -41,6 +41,8 @@ question, and a stored ratio hides its own denominator.
     python make_coverage_bundle.py                    # every run, every radius
     python make_coverage_bundle.py --radii 8 12
     python make_coverage_bundle.py --run <run dir>    # just one
+    python make_coverage_bundle.py --out coverage_viz_v19 --patient-share-only
+        # only patient_share_by_k.json (the run matrix's grey K) for a bundle already built
 """
 from __future__ import annotations
 
@@ -173,6 +175,138 @@ PALETTE = {
         "#556b2f"
     ]
 }
+
+
+# ── the largest single-patient share per cut and loading gate (2026-11-30) ────────────
+# patient_share_by_k.json, ONE file per bundle: for every run, every K of its sweep and every
+# stop of the page's minimum-loading slider (0, 0.05 .. 0.90), the cluster whose members are
+# most one patient's - [share, cluster id, patient, gated size]. The page's run matrix reads
+# it for the grey K in each cell: the highest K at which no cluster is over half one patient
+# (the chips' red-star rule), following the slider. Counted over the run's ROWS, so a patient
+# without fsaverage coordinates (EL056, PAT_6717 on v18 / v19) counts here although the page
+# cannot draw him and the chips' star never sees him; the gate test is the page's own (a
+# contact whose top loading, 3 decimals, is below the stop is not counted).
+SHARE_GATES = tuple(range(0, 95, 5))     # the slider's stops, in percent (step 5, max 90)
+
+
+def _share_rows(lab: np.ndarray, top, gates, patient: np.ndarray) -> list:
+    """One [share, cluster, patient, n] per gate: the cluster whose gated members are most one
+    patient's. top = the top loading per row (3 decimals) or None (no gate); an empty cluster is
+    skipped; None where no cluster has a gated member."""
+    rows = []
+    for g in gates:
+        keep = np.ones(len(lab), bool) if top is None else (top >= g / 100 - 1e-9)
+        best = None
+        for j in np.unique(lab[keep]):
+            m = keep & (lab == j)
+            n = int(m.sum())
+            if not n:
+                continue
+            vc = pd.Series(patient[m]).value_counts()
+            share = float(vc.iloc[0]) / n
+            if best is None or share > best[0]:
+                best = [round(share, 3), int(j), str(vc.index[0]), n]
+        rows.append(best)
+    return rows
+
+
+def published_cut(lab: pd.DataFrame, ccol: str, k: int) -> tuple:
+    """(labels, top loading or None, K) of the published cut, from labels.csv: the cluster column and,
+    for convex NMF, the w0..wK-1 columns (a hard partition has none and gets no gate). Rows without
+    a label are dropped together with their patient (the caller passes the mask through)."""
+    wcols = sorted((c for c in lab.columns if c.startswith("w") and c[1:].isdigit()),
+                   key=lambda c: int(c[1:]))
+    top = lab[wcols].max(axis=1).to_numpy(float) if wcols else None
+    return (pd.to_numeric(lab[ccol], errors="coerce").to_numpy(float), top, int(k))
+
+
+def patient_share_by_k(patient: np.ndarray, sw: pd.DataFrame, gdir: Path | None, ks,
+                       pub: tuple | None = None) -> dict:
+    """{"gates": [percent, ..], "ks": [..], "by_k": {K: one [share, cluster, patient, n] per gate},
+        "published": {"k", "gates", "rows"}}.
+
+    patient: one id per row of the run; sw: cluster_labels_by_k.csv (k_N columns, the same row
+    order); gdir: loadings_by_k/ with G_kNN.npy (row-normalised), or None for a hard partition,
+    which gets one entry per K (every contact counts at every stop). pub = published_cut(): the
+    cut the page shows at the run's published K - for convex NMF the sweep's cut at that K is
+    another fit (sweep_decomposition at 1000 iterations vs run_decomposition at 300), so the
+    page reads the published rows there and the sweep's rows at every other K.
+    """
+    has_g = gdir is not None and any((gdir / f"G_k{int(k):02d}.npy").exists() for k in ks)
+    gates = list(SHARE_GATES) if has_g else [0]
+    by_k, ks_have = {}, []
+    for kk in ks:
+        col = f"k_{int(kk)}"
+        if col not in sw.columns:
+            continue
+        lab = sw[col].to_numpy()
+        top = None
+        if has_g:
+            gp = gdir / f"G_k{int(kk):02d}.npy"
+            if gp.exists():
+                G = np.load(gp)
+                if len(G) == len(lab):
+                    top = np.round(G.max(axis=1), 3)
+        by_k[str(int(kk))] = _share_rows(lab, top, gates, patient)
+        ks_have.append(int(kk))
+    out = {"gates": gates, "ks": ks_have, "by_k": by_k,
+           "n_rows": int(len(patient)), "n_patients": int(len(set(patient.tolist())))}
+    if pub is not None:
+        plab, ptop, pk = pub
+        ok = ~np.isnan(plab)
+        pgates = list(SHARE_GATES) if ptop is not None else [0]
+        out["published"] = {
+            "k": int(pk), "gates": pgates,
+            "rows": _share_rows(plab[ok].astype(int), None if ptop is None else np.round(ptop[ok], 3),
+                                pgates, patient[ok])}
+    return out
+
+
+def write_patient_share(out: Path, runs: dict) -> None:
+    doc = {"generated": pd.Timestamp.today().strftime("%Y-%m-%d"),
+           "rule": "per run, per K of the sweep and per stop of the minimum-loading slider (gates, "
+                   "percent of the top loading): the cluster whose members are most one patient's, "
+                   "[share, cluster id, patient, gated size]; over ALL rows of the run, contacts "
+                   "without coordinates included; one entry per K where the run has no loadings; "
+                   "'published' = the same for the published cut (labels.csv), which the page shows "
+                   "at the run's published K",
+           "runs": runs}
+    (out / "patient_share_by_k.json").write_text(json.dumps(doc), encoding="utf-8")
+    kb = (out / "patient_share_by_k.json").stat().st_size / 1024
+    print(f"  patient_share_by_k.json: {len(runs)} runs, {kb:.0f} kB")
+
+
+def patient_share_only(out: Path) -> int:
+    """patient_share_by_k.json for a bundle already built: its manifest's runs, nothing else touched."""
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    runs, skipped = {}, []
+    for r in man["runs"]:
+        d = CLUSTERING / r["path"]
+        try:
+            lab = pd.read_csv(d / "labels.csv")
+            sw = pd.read_csv(d / "cluster_labels_by_k.csv")
+        except Exception as e:                                   # noqa: BLE001
+            skipped.append(f"{r['id']}: {e}")
+            continue
+        if len(sw) != len(lab) or ("sample_idx" in sw and "sample_idx" in lab and not np.array_equal(
+                sw["sample_idx"].to_numpy(), lab["sample_idx"].to_numpy())):
+            skipped.append(f"{r['id']}: cluster_labels_by_k.csv rows do not match labels.csv")
+            continue
+        gdir = d / "loadings_by_k"
+        ks = (r.get("sweep") or {}).get("ks") or list(SWEEP_KS)
+        ccol = next(c for c in lab.columns if c.startswith("cluster_") and not c.endswith("_ranked"))
+        e = patient_share_by_k(lab["patient_id"].astype(str).to_numpy(), sw,
+                               gdir if gdir.is_dir() else None, ks,
+                               pub=published_cut(lab, ccol, r["k"]))
+        runs[r["id"]] = e
+        clean = [k for k in e["ks"] if e["by_k"][str(k)][0] and e["by_k"][str(k)][0][0] <= 0.5]
+        print(f"    {r['id']}: {len(e['gates'])} gate(s), K {e['ks'][0]}-{e['ks'][-1]}; "
+              f"no gate: no cluster over half one patient at K {clean or '-'}")
+    write_patient_share(out, runs)
+    for s in skipped:
+        print(f"  !! skipped {s}")
+    print(f"  -> {out / 'patient_share_by_k.json'}")
+    return 0
 
 
 def norm(s) -> str:
@@ -378,11 +512,20 @@ def git_tracked() -> set[str]:
 
 
 def main() -> int:
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--radii", type=float, nargs="+", default=list(RADII_MM))
     ap.add_argument("--run", default=None, help="one clustering run dir (default: newest per track)")
     ap.add_argument("--per-track", type=int, default=1, help="how many runs per track to bundle")
+    ap.add_argument("--out", default=None,
+                    help="bundle folder under fsaverage/ (default coverage_viz; the v18 / v19 recipes set OUT)")
+    ap.add_argument("--patient-share-only", action="store_true",
+                    help="write only patient_share_by_k.json for the bundle's manifest runs (the run matrix's grey K)")
     a = ap.parse_args()
+    if a.out:
+        OUT = FS / a.out
+    if a.patient_share_only:
+        return patient_share_only(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
 
     import nibabel as nib
@@ -626,6 +769,7 @@ def main() -> int:
     # contact with several rows is reliable only if every row is), and per cluster in the entry,
     # so a chip can show the reliable share of the dots it counts.
     contacts_json["reliability"] = {}
+    share_all = {}      # run id -> patient_share_by_k(), one file for the bundle (below)
     for L in loaded:
         f = L["run"] / "reliability.csv"
         # an `if`, not a `continue`: the per-K labels and the graded membership below are
@@ -728,6 +872,12 @@ def main() -> int:
                         vk = co_all["key"].map(dk)
                         loads[kk] = [None if v != v else round(float(v), 3) for v in vk]
 
+                # the largest single-patient share per cut and gate, for the run matrix
+                share_all[L["entry"]["id"]] = patient_share_by_k(
+                    L["lab"]["patient_id"].astype(str).to_numpy(), sw,
+                    gdir if gdir.is_dir() else None, SWEEP_KS,
+                    pub=published_cut(L["lab"], L["ccol"], len(L["clusters"])))
+
                 if payload:
                     rdir = OUT / "runs" / f"{L['key'].replace('/', '__')}__{L['run'].name}"
                     rdir.mkdir(parents=True, exist_ok=True)
@@ -762,6 +912,8 @@ def main() -> int:
         contacts_json["loadings"][L["entry"]["id"]] = [
             None if v != v else round(float(v), 3) for v in vals]
         L["entry"]["has_loadings"] = True
+
+    write_patient_share(OUT, share_all)
 
     manifest = {
         "radii_mm": [f"{r:g}" for r in a.radii],
