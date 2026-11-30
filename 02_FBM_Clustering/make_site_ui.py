@@ -122,8 +122,10 @@ ANSWERS = {
               "the argument for the continuous map.</p>"
               "<ul><li>Per-parcel maps (IFG, IFGorb, MFG, AntTemp, PostTemp, AngG): six more volumes through the same function.</li>"
               "<li>Restricting the atlas to typically-lateralised subjects would raise the correlation ceiling.</li>"
-              "<li>Not on v11, and no rebuild is planned — the maps are on the 2644 / 2724-contact set of August, so the tab is retired.</li></ul>"),
-        status="correlation maps 2026-08-02 · membership figures on the corrected coordinates · pre-v8"),
+              "<li>Not on v11, and no rebuild is planned — the maps are on the 2644 / 2724-contact set of August, so the tab is retired.</li>"
+              "<li>The membership figures (<code>make_lana_figures.py</code>) were regenerated 2026-11-30 on the 03_ERSP tree: concat 2759 / all 6586; "
+              "EL056 and PAT_6717 have no recon coordinates yet.</li></ul>"),
+        status="correlation maps 2026-08-02 · membership figures 2026-11-30 on the 03_ERSP tree (concat 2759 / all 6586) · pre-v8"),
     "meetings": dict(
         one="the through-line and four logged meetings, June–July 2026",
         html=("<p>Can we find sites that represent language rather than stimulus or response processing? Clustering said no "
