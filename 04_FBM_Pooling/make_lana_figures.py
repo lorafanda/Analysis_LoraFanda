@@ -48,7 +48,9 @@ from functions import lf_atlas_corr as A          # noqa: E402
 from functions import lf_brainview as B           # noqa: E402
 
 COORDS = ROOT / "02_FBM_Clustering" / "outputs" / "250_recon" / "fsaverage" / "coords"
-ERSP = ROOT / "01_FBM_Analysis" / "outputs" / "04_ersp_LM_RAWONLY"
+# 03_ERSP is the only cube tree since 2026-10-07 (04_ersp_LM_RAWONLY was archived that day);
+# same layout: <pid>/LM/ERSP_matrix/<cond>/<pid>_<cond>_WM_ERSP_<contact>_TN.npy
+ERSP = ROOT / "01_FBM_Analysis" / "outputs" / "03_ERSP"
 ATLAS = ROOT / "04_FBM_Pooling" / "federenko_atlas" / "langloc_n806_p_0.05_atlas.nii"
 OUT = ROOT / "04_FBM_Pooling" / "outputs" / "pooling" / "atlas_corr" / "fedorenko"
 
@@ -57,7 +59,8 @@ CONDITIONS = ("audio", "picture", "reading")
 # so there is no depth contact to keep, and PAT_6684 (G-05) is out of the dataset. The
 # mixed implant PAT_3415 is excluded CONTACT BY CONTACT instead - is_grid_electrode drops
 # its GA..GH grid below and its depth shafts stay in the cohort.
-EXCLUDE_PATIENTS = ("EL044", "PAT_6684")
+# EL031 joined lf_concat.DEFAULT_EXCLUDE_PATIENTS later (whole patient out of the cohort); kept in step here 2026-11-27.
+EXCLUDE_PATIENTS = ("EL044", "PAT_6684", "EL031")
 THRESHOLDS = (0.05, 0.10)
 
 IN_COLOR, OUT_COLOR = "#c0392b", "#b9c0c8"
