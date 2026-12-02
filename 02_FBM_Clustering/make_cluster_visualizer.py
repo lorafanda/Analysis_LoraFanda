@@ -2040,7 +2040,7 @@ function u2SyncColour() {
   $("u2colour").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === mode));
   // THE LEGEND under the note (2026-12-02): by patient, the run's patients with their hue; by DK
   // region, the Desikan-Killiany regions among the run's contacts (contacts.json dk, the rule of
-  // member_measures/region_figures.py) in FreeSurfer's colours, grey = no cortical label. Both
+  // member_measures/region_figures.py) in FreeSurfer's colours, grey = subcortical / unsegmented. Both
   // counted over the run's contacts, most first. The switch applies in every view.
   const leg = $("u2dklegend");
   leg.innerHTML = "";
@@ -2064,8 +2064,9 @@ function u2SyncColour() {
     const per = has ? count(i => CONTACTS.dk[i] >= 0 ? CONTACTS.dk_regions[CONTACTS.dk[i]] : null) : [];
     const nDk = per.reduce((t, e) => t + e[1], 0);
     $("u2colnote").textContent = has
-      ? `Desikan-Killiany region of the contact (the largest-weight cortical label of its electrodes table), `
-        + `FreeSurfer's colours \u00b7 ${nDk} of ${mine.length} contacts of the run have one, the rest grey`
+      ? `Desikan-Killiany region of the contact (the largest-weight cortical label of its electrodes table, or the `
+        + `parcel whose white matter it sits in), FreeSurfer's colours \u00b7 ${nDk} of ${mine.length} contacts of `
+        + `the run have one; grey = subcortical or unsegmented`
       : "no Desikan-Killiany regions in this bundle (make_coverage_bundle.py --dk-only)";
     leg.innerHTML = chips(per, r => CONTACTS.dk_colours[r] || [154, 160, 170]);
   } else {

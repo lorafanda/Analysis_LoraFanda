@@ -726,14 +726,17 @@ DK_ORDER = ["superiorfrontal", "rostralmiddlefrontal", "caudalmiddlefrontal", "p
 
 def dk_region_of(tokens) -> Optional[str]:
     """'Left-Putamen 0.56 ctx-lh-insula 0.26 wm-lh-insula 0.18' -> 'insula': the ctx-* token (a cortical label)
-    with the largest weight, hemisphere dropped; None without one (white matter only, subcortical, Unknown)."""
+    with the largest weight, hemisphere dropped. With no ctx-* token, the wm-* token with the largest weight: the
+    parcel whose white matter the contact sits in (Lora, 2026-12-02: the contacts that really were white matter
+    left the data as the reference; these have activity). None without either (subcortical, unsegmented white
+    matter, Unknown)."""
     import re
     words = str(tokens).split()
-    best, best_weight = None, -1.0
+    best = {"ctx": (None, -1.0), "wm": (None, -1.0)}
     for i, word in enumerate(words):
-        m = re.match(r"ctx-(lh|rh)-(.+)", word)
-        if m and m.group(2) != "unknown":
+        m = re.match(r"(ctx|wm)-(lh|rh)-(.+)", word)
+        if m and m.group(3) != "unknown":
             weight = float(words[i + 1]) if i + 1 < len(words) and re.match(r"^[0-9.]+$", words[i + 1]) else 0.0
-            if weight > best_weight:
-                best, best_weight = m.group(2), weight
-    return best
+            if weight > best[m.group(1)][1]:
+                best[m.group(1)] = (m.group(3), weight)
+    return best["ctx"][0] or best["wm"][0]

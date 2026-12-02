@@ -332,8 +332,9 @@ def add_dk_fields(cj: dict, co_all: "pd.DataFrame") -> None:
     """The Desikan-Killiany region per contact, for the page's "by DK region" colouring (2026-12-02).
 
     dk[i] = index into dk_regions (DK_ORDER) or -1, by the rule member_measures/region_figures.py draws with
-    (lf_anatomy.dk_region_of: the largest-weight ctx-* token of the contact's BIDS electrodes.tsv row, read
-    from the LM review bundle's contacts.json); dk_colours = FreeSurfer's colour table from the fsaverage annot.
+    (lf_anatomy.dk_region_of: the largest-weight cortical label of the contact's BIDS electrodes.tsv row, or the
+    parcel whose white matter it sits in where there is none, read from the LM review bundle's contacts.json);
+    dk_colours = FreeSurfer's colour table from the fsaverage annot.
     """
     if not REVIEW_CONTACTS.exists():
         print(f"  DK regions: SKIPPED, no {REVIEW_CONTACTS.name}")
