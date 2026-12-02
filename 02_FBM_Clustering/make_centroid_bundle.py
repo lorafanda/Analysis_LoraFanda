@@ -2,7 +2,8 @@
 """
 make_centroid_bundle.py - what cluster_visualizer.html needs to draw a LIVE centroid.
 
-    python make_centroid_bundle.py
+    python make_centroid_bundle.py              the main page's bundle (coverage_viz -> centroids/)
+    python make_centroid_bundle.py --tag v19    a cohort page's (coverage_viz_v19 -> centroids_v19/)
 
 The page's bottom-left panel shows the centroid of the selected cluster at the selected
 K, recomputed in the browser from the electrodes whose loading on that cluster is at or
@@ -26,11 +27,16 @@ WHAT IS SHIPPED, to outputs/clustering/paper_web/centroids/:
                            Ward), so the panel can also show the paper's definition -
                            the plain mean over argmax members - and count members.
 
+A feature set in LABEL_ONLY (gradient, moments: no band x time matrix) ships its runs' labels
+and loadings and no matrix: the page draws such a run's centroid and samples on another
+representation of the same electrodes (the order is proven identical below).
+
 Every file is read back after writing and compared byte for byte; the share has
 truncated writes before.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -55,6 +61,10 @@ FSETS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa",
          "concat_bands15t", "concat_bands15n", "concat_bands15nu",     # the scaling grid, 2026-11-20
          "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",
          "concat_bands15dct"]          # 6 x 3 x 10, the one 2D set with a band x cond x time layout (2026-11-23)
+# runs shipped with their labels and loadings only (no x_<set>.bin): the 2D sets without a band x time
+# matrix. Without this they were not in the bundle at all and the page had no centroid and no samples
+# strip for them (Lora, 2026-12-02: "why doesn't v make the samples of the MOM and gradient show up?")
+LABEL_ONLY = ["concat_bands15grad", "concat_bands15mom"]
 METHODS = ["cnmf", "kmeans", "hierarchical"]          # archetypal analysis dropped 2026-09-06
 COHORT_FALLBACK = "cohort1_n29"   # only used if a manifest carries several cohorts
 
@@ -122,9 +132,9 @@ def paper_runs(manifest):
         if len(parts) != 3 or r.get("cohort_id") != cohort:
             continue
         method, fset, stamp = parts
-        if method in METHODS and fset in FSETS:
+        if method in METHODS and (fset in FSETS or fset in LABEL_ONLY):
             by[(method, fset)] = (r["id"], stamp)
-    return [(m, f) + by[(m, f)] for m in METHODS for f in FSETS if (m, f) in by]
+    return [(m, f) + by[(m, f)] for m in METHODS for f in FSETS + LABEL_ONLY if (m, f) in by]
 
 
 def schema(run: Path):
@@ -142,6 +152,15 @@ def schema(run: Path):
 
 
 def main() -> int:
+    global MANIFEST, OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default=None,
+                    help="a cohort page's tag (v18, v19): reads coverage_viz_<tag>/manifest.json, writes "
+                         "centroids_<tag>/; default: the main page's coverage_viz and centroids/")
+    a = ap.parse_args()
+    if a.tag:
+        MANIFEST = ROOT / "outputs" / "250_recon" / "fsaverage" / f"coverage_viz_{a.tag}" / "manifest.json"
+        OUT = CLUST / "paper_web" / f"centroids_{a.tag}"
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     runs = paper_runs(manifest)
     ks = [int(k) for k in manifest.get("sweep_ks", range(5, 13))]
@@ -178,8 +197,8 @@ def main() -> int:
     index = []
     for method, fset, rid, stamp in runs:
         run = CLUST / method / fset / "runs" / stamp
-        meta = xhash[fset]
-        n = meta["n"]
+        meta = xhash.get(fset)                       # None for a LABEL_ONLY set: no matrix
+        n = meta["n"] if meta else len(pd.read_csv(run / "labels.csv"))
         graded = method == "cnmf"
         labels, offsets, blobs, have = {}, {}, [], []
         off = 0
@@ -215,9 +234,11 @@ def main() -> int:
         if graded:
             verified_write(OUT / f"{rid}.w.bin", b"".join(blobs))
         j = dict(id=rid, method=method, feature_set=fset, run=stamp, kind="graded" if graded
-                 else "hard", n=n, ncond=len(meta["conds"]), nband=len(meta["bands"]),
-                 nt=meta["nt"], conds=meta["conds"], bands=meta["bands"], ks=have,
-                 x_file=f"x_{fset}.bin", x_scale=X_SCALE, x_sha=meta["sha"],
+                 else "hard", n=n, ncond=len(meta["conds"]) if meta else None,
+                 nband=len(meta["bands"]) if meta else None, nt=meta["nt"] if meta else None,
+                 conds=meta["conds"] if meta else [], bands=meta["bands"] if meta else [], ks=have,
+                 x_file=f"x_{fset}.bin" if meta else None, x_scale=X_SCALE, x_sha=meta["sha"] if meta else None,
+                 label_only=meta is None,
                  w_file=f"{rid}.w.bin" if graded else None, w_scale=W_SCALE,
                  w_offsets=offsets, labels=labels,
                  normalisation=("convex NMF G, row-normalised to sum to 1" if graded
