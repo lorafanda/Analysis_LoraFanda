@@ -42,6 +42,7 @@ question, and a stored ratio hides its own denominator.
     python make_coverage_bundle.py --radii 8 12
     python make_coverage_bundle.py --run <run dir>    # just one
     python make_coverage_bundle.py --out coverage_viz_v19 --patient-share-only
+    python make_coverage_bundle.py --out coverage_viz_v19 --dk-only   # the DK region fields of contacts.json only
         # only patient_share_by_k.json (the run matrix's grey K) for a bundle already built
 """
 from __future__ import annotations
@@ -63,6 +64,7 @@ OUT = FS / "coverage_viz"
 CLUSTERING = ROOT / "outputs" / "clustering"
 sys.path.insert(0, str(ROOT))
 from functions import lf_runs   # noqa: E402  (the cohort tag: only current-cache runs are bundled)
+from functions.lf_anatomy import DK_ORDER, dk_region_of   # noqa: E402  (the region rule shared with region_figures.py)
 # The cuts the K control offers. Narrower than what a run's sweep holds (4..23) on
 # purpose: 5..12 spans every K anyone has argued for here, and each extra cut is a
 # labels vector per run to ship and a stability fit to compute.
@@ -326,6 +328,47 @@ def _strict(s) -> str:
     return re.sub(r"[^A-Za-z0-9]", "", str(s)).upper()
 
 
+def add_dk_fields(cj: dict, co_all: "pd.DataFrame") -> None:
+    """The Desikan-Killiany region per contact, for the page's "by DK region" colouring (2026-12-02).
+
+    dk[i] = index into dk_regions (DK_ORDER) or -1, by the rule member_measures/region_figures.py draws with
+    (lf_anatomy.dk_region_of: the largest-weight ctx-* token of the contact's BIDS electrodes.tsv row, read
+    from the LM review bundle's contacts.json); dk_colours = FreeSurfer's colour table from the fsaverage annot.
+    """
+    if not REVIEW_CONTACTS.exists():
+        print(f"  DK regions: SKIPPED, no {REVIEW_CONTACTS.name}")
+        return
+    rows = json.loads(REVIEW_CONTACTS.read_text(encoding="utf-8"))
+    rows = rows if isinstance(rows, list) else list(rows.values())[0]
+    raw = {f"{r['patient']}|{_strict(r['name'])}": (r.get("native") or {}).get("raw") for r in rows}
+    idx = {name: i for i, name in enumerate(DK_ORDER)}
+    keys = [f"{p}|{_strict(n)}" for p, n in zip(co_all["patient"], co_all["name"])]
+    cj["dk_regions"] = list(DK_ORDER)
+    cj["dk"] = [idx.get(dk_region_of(raw.get(k)), -1) for k in keys]
+    try:
+        import nibabel.freesurfer.io as fsio
+        from functions import lf_recon_shared_config as RC
+        _, ctab, names = fsio.read_annot(str(Path(RC.FSAVERAGE_DIR) / "label" / "lh.aparc.annot"))
+        names = [n.decode() for n in names]
+        cj["dk_colours"] = {n: [int(v) for v in ctab[i, :3]] for i, n in enumerate(names) if n in idx}
+    except Exception as e:                                       # noqa: BLE001
+        print(f"  DK colours: SKIPPED ({e})")
+    print(f"  DK regions: {sum(1 for v in cj['dk'] if v >= 0)}/{len(keys)} contacts")
+
+
+def dk_only(out: Path) -> int:
+    """Add the DK fields to a bundle's contacts.json already built; its contacts are the coordinate table's rows."""
+    cj = json.loads((out / "contacts.json").read_text(encoding="utf-8"))
+    co_all = pd.read_csv(COORDS).dropna(subset=["x", "y", "z"]).reset_index(drop=True)
+    if list(co_all["patient"].astype(str)) != list(cj["patient"]):
+        raise SystemExit(f"{out.name}/contacts.json ({len(cj['patient'])} contacts) is not the coordinate table "
+                         f"({len(co_all)}) - rebuild the bundle")
+    add_dk_fields(cj, co_all)
+    (out / "contacts.json").write_text(json.dumps(cj), encoding="utf-8")
+    print(f"  -> {out / 'contacts.json'}")
+    return 0
+
+
 def add_report_fields(cj: dict, co_all: "pd.DataFrame") -> None:
     """Native anatomy per contact, and centre / task language per patient.
 
@@ -359,6 +402,7 @@ def add_report_fields(cj: dict, co_all: "pd.DataFrame") -> None:
     else:
         print(f"  native regions: SKIPPED, no {REVIEW_CONTACTS.name} "
               f"(run scripts/make_lm_review_bundle.py first)")
+    add_dk_fields(cj, co_all)
 
     # ---- per-patient centre and task language
     if PATIENT_META.exists():
@@ -521,11 +565,15 @@ def main() -> int:
                     help="bundle folder under fsaverage/ (default coverage_viz; the v18 / v19 recipes set OUT)")
     ap.add_argument("--patient-share-only", action="store_true",
                     help="write only patient_share_by_k.json for the bundle's manifest runs (the run matrix's grey K)")
+    ap.add_argument("--dk-only", action="store_true",
+                    help="add the Desikan-Killiany fields (dk, dk_regions, dk_colours) to the bundle's contacts.json")
     a = ap.parse_args()
     if a.out:
         OUT = FS / a.out
     if a.patient_share_only:
         return patient_share_only(OUT)
+    if a.dk_only:
+        return dk_only(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
 
     import nibabel as nib

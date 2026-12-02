@@ -314,6 +314,11 @@ UI2_CSS = r"""
                   font-variant-numeric:tabular-nums; }
   #ui2 .u2c:hover .ck { color:var(--fg); }
   #ui2 .u2c.on .ck { color:rgba(0,0,24,.6); margin-left:4px; }
+  /* the legend of the "by DK region" colouring: the regions present, most contacts first */
+  #ui2 .u2dk { display:flex; flex-wrap:wrap; gap:2px 9px; max-height:150px; overflow-y:auto; font-size:10px;
+               color:var(--muted); margin-top:4px; }
+  #ui2 .u2dk i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
+  #ui2 .u2dk b { color:var(--fg); font-weight:600; }
   #ui2 .u2chips { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; }
   #ui2 .u2ch { display:flex; align-items:center; justify-content:center; gap:4px; height:24px;
                border-radius:6px; background:#15161b; cursor:pointer; padding:0 4px;
@@ -816,8 +821,10 @@ function u2Build() {
       <div class="segs" id="u2colour">
         <button type="button" data-c="cluster" class="on">by cluster</button>
         <button type="button" data-c="patient">by patient</button>
+        <button type="button" data-c="dk" title="Desikan-Killiany region of the contact, FreeSurfer's colours">by DK region</button>
       </div>
       <div class="cohort" id="u2colnote">—</div>
+      <div id="u2dklegend" class="u2dk"></div>
     </div>
     <div class="u2g" id="u2cenwrap">
       <div class="u2t">Centroid on <span class="u2sub" id="u2cennote"></span></div>
@@ -1147,7 +1154,7 @@ function u2Note() {
 
 function u2Sync() {
   document.body.dataset.u2mode = UI2.mode;      // the centroid's place is a CSS matter
-  u2Runs(); u2Chips(); u2Note(); u2Reps();
+  u2Runs(); u2Chips(); u2Note(); u2Reps(); u2SyncColour();   // the DK legend follows the run and K
   $("u2gridby").style.display = UI2.mode === "grid" ? "" : "none";
   $("u2mode").querySelectorAll("button").forEach(b =>
     b.classList.toggle("on", b.dataset.m === UI2.mode));
@@ -2008,9 +2015,38 @@ function hoPanel() {
 
 // ── init, after boot has a run on screen ─────────────────────────────────────
 function u2SyncColour() {
-  const byPat = state.elecColour === "patient";
-  $("u2colour").querySelectorAll("button").forEach(b =>
-    b.classList.toggle("on", (b.dataset.c === "patient") === byPat));
+  const mode = state.elecColour;
+  $("u2colour").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === mode));
+  // BY DK REGION (2026-12-02): the contact's Desikan-Killiany region (contacts.json dk, the rule of
+  // member_measures/region_figures.py), FreeSurfer's colours, grey = no cortical label; the legend lists
+  // the regions among the run's contacts, most first. Single view only, like "by patient".
+  const leg = $("u2dklegend");
+  leg.innerHTML = "";
+  if (mode === "dk") {
+    const has = !!(CONTACTS && CONTACTS.dk && CONTACTS.dk_colours);
+    const ids = (CONTACTS && RUN && CONTACTS.cohorts[RUN.cohort_id]) || [], lab = labelsForK(), cnt = new Map();
+    let nLab = 0, nDk = 0;
+    if (has) for (const i of ids) {
+      const L = lab && lab[i];
+      if (!Array.isArray(L) || !L.length) continue;
+      nLab++;
+      const k = CONTACTS.dk[i];
+      if (k < 0) continue;
+      nDk++;
+      const r = CONTACTS.dk_regions[k];
+      cnt.set(r, (cnt.get(r) || 0) + 1);
+    }
+    $("u2colnote").textContent = has
+      ? `Desikan-Killiany region of the contact (the largest-weight cortical label of its electrodes table), `
+        + `FreeSurfer's colours \u00b7 ${nDk} of ${nLab} contacts of the run have one, the rest grey`
+      : "no Desikan-Killiany regions in this bundle (make_coverage_bundle.py --dk-only)";
+    leg.innerHTML = [...cnt.entries()].sort((a, b) => b[1] - a[1]).map(([r, c]) => {
+      const rgb = CONTACTS.dk_colours[r] || [154, 160, 170];
+      return `<span><i style="background:rgb(${rgb[0]},${rgb[1]},${rgb[2]})"></i>${u2esc(r)} <b>${c}</b></span>`;
+    }).join("");
+    return;
+  }
+  const byPat = mode === "patient";
   // THE COHORT'S PATIENTS, NOT THE TABLE'S. patientIndex() spans every contact the
   // coordinate file holds - 68 of them - so quoting its size here claimed a cohort more
   // than twice the real one. The index stays global on purpose, because that is what

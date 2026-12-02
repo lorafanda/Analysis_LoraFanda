@@ -709,3 +709,31 @@ def save_spatial_compactness_artifacts(
         print(df_out[["cluster_id", "n_total", "n_with_coords", "distance_mm"]].to_string(index=False))
 
     return df_out, res
+
+
+# ---- the Desikan-Killiany region of a contact from its BIDS electrodes.tsv row (2026-12-02) ----------------
+# Shared by member_measures/region_figures.py (the figures and step 18) and make_coverage_bundle.py (the
+# cluster visualizer's "by DK region" colouring), so the two cannot disagree. DK_ORDER = the 34 regions by lobe.
+DK_ORDER = ["superiorfrontal", "rostralmiddlefrontal", "caudalmiddlefrontal", "parsopercularis", "parstriangularis",
+            "parsorbitalis", "lateralorbitofrontal", "medialorbitofrontal", "frontalpole", "precentral", "paracentral",
+            "insula",
+            "superiortemporal", "transversetemporal", "bankssts", "middletemporal", "inferiortemporal", "fusiform",
+            "parahippocampal", "entorhinal", "temporalpole",
+            "postcentral", "supramarginal", "inferiorparietal", "superiorparietal", "precuneus",
+            "lateraloccipital", "lingual", "cuneus", "pericalcarine",
+            "rostralanteriorcingulate", "caudalanteriorcingulate", "posteriorcingulate", "isthmuscingulate"]
+
+
+def dk_region_of(tokens) -> Optional[str]:
+    """'Left-Putamen 0.56 ctx-lh-insula 0.26 wm-lh-insula 0.18' -> 'insula': the ctx-* token (a cortical label)
+    with the largest weight, hemisphere dropped; None without one (white matter only, subcortical, Unknown)."""
+    import re
+    words = str(tokens).split()
+    best, best_weight = None, -1.0
+    for i, word in enumerate(words):
+        m = re.match(r"ctx-(lh|rh)-(.+)", word)
+        if m and m.group(2) != "unknown":
+            weight = float(words[i + 1]) if i + 1 < len(words) and re.match(r"^[0-9.]+$", words[i + 1]) else 0.0
+            if weight > best_weight:
+                best, best_weight = m.group(2), weight
+    return best
