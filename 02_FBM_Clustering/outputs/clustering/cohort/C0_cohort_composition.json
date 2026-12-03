@@ -1,5 +1,5 @@
 {
- "target": "concat_source_v19",
+ "target": "concat_source_v20",
  "versions": {
   "concat_source_v17": {
    "patients": 29,
@@ -32,6 +32,21 @@
   "concat_source_v19": {
    "patients": 31,
    "gated": 1357,
+   "cubes": 9246,
+   "centres": {
+    "Bern": 15,
+    "Geneva": 14,
+    "unknown": 2
+   },
+   "languages": {
+    "GER": 16,
+    "FRE": 13,
+    "unknown": 2
+   }
+  },
+  "concat_source_v20": {
+   "patients": 31,
+   "gated": 1352,
    "cubes": 9246,
    "centres": {
     "Bern": 15,
