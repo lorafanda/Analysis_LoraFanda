@@ -43,6 +43,7 @@ question, and a stored ratio hides its own denominator.
     python make_coverage_bundle.py --run <run dir>    # just one
     python make_coverage_bundle.py --out coverage_viz_v19 --patient-share-only
     python make_coverage_bundle.py --out coverage_viz_v19 --dk-only   # the DK region fields of contacts.json only
+    python make_coverage_bundle.py --out coverage_viz_v19 --typicality-only   # typicality_by_k.bin per run only
         # only patient_share_by_k.json (the run matrix's grey K) for a bundle already built
 """
 from __future__ import annotations
@@ -311,6 +312,77 @@ def patient_share_only(out: Path) -> int:
     return 0
 
 
+# ── typicality: how far a row is from its cluster's centroid (2026-12-03) ─────────────────────
+# The page sizes a contact by it ("size = how typical of its cluster"): the diagonal Mahalanobis distance -
+# each feature divided by the cluster's own SD, averaged over the features - ranked within the cluster, so it
+# is comparable across K and across feature sets. One row per sweep K plus the published cut (labels.csv's
+# column: for convex NMF the page shows the published fit at its K), per contact of contacts.json.
+def typicality(X: np.ndarray, lab: np.ndarray) -> np.ndarray:
+    """Per row: the rank (0 = closest, 1 = farthest) of its distance to its cluster's centroid; nan unlabelled."""
+    out = np.full(len(X), np.nan)
+    ok = np.isfinite(lab)
+    for j in np.unique(lab[ok]):
+        m = np.where(ok & (lab == j))[0]
+        if len(m) < 3:
+            out[m] = 0.5
+            continue
+        Z = X[m]
+        sd = np.maximum(Z.std(0, ddof=1), 1e-9)
+        d = np.sqrt((((Z - Z.mean(0)) / sd) ** 2).mean(1))
+        out[m] = np.argsort(np.argsort(d)) / (len(m) - 1)
+    return out
+
+
+def write_typicality(rdir: Path, sweep_entry: dict, run: Path, sw: "pd.DataFrame", lab: "pd.DataFrame",
+                     ccol: str, keys, co_keys, ks) -> None:
+    X = np.load(run / "X_train.npy")
+    if len(X) != len(keys):
+        print(f"      !! {run.name}: X_train has {len(X)} rows vs {len(keys)} labels - typicality skipped")
+        return
+    cuts = [(str(k), sw[f"k_{k}"].to_numpy(float)) for k in ks if f"k_{k}" in sw.columns]
+    cuts.append(("published", pd.to_numeric(lab[ccol], errors="coerce").to_numpy(float)))
+    rows, names = [], []
+    for name, labv in cuts:
+        t = typicality(X, labv)
+        per = {}
+        for key, v in zip(keys, t):
+            if v == v and key not in per:
+                per[key] = v
+        vals = pd.Series(co_keys).map(per)
+        rows.append(np.where(vals.notna(), np.round(vals.fillna(0) * 200), 255).astype(np.uint8))
+        names.append(name)
+    verified = np.stack(rows)
+    (rdir / "typicality_by_k.bin").write_bytes(verified.tobytes())
+    sweep_entry["typicality"] = "typicality_by_k.bin"
+    sweep_entry["typicality_rows"] = names
+    sweep_entry["typicality_scale"] = 200
+
+
+def typicality_only(out: Path) -> int:
+    """typicality_by_k.bin for a bundle already built: every manifest run with a sweep; the manifest is rewritten."""
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    co_all = pd.read_csv(COORDS).dropna(subset=["x", "y", "z"]).reset_index(drop=True)
+    co_keys = [f"{p}|{norm(n)}" for p, n in zip(co_all["patient"], co_all["name"])]
+    n = 0
+    for r in man["runs"]:
+        if not r.get("sweep"):
+            continue
+        run = CLUSTERING / r["path"]
+        lab = pd.read_csv(run / "labels.csv")
+        sw = pd.read_csv(run / "cluster_labels_by_k.csv")
+        if len(sw) != len(lab):
+            print(f"  !! {r['id']}: sweep rows do not match labels.csv - skipped")
+            continue
+        ccol = next(c for c in lab.columns if c.startswith("cluster_") and not c.endswith("_ranked"))
+        keys = [f"{p}|{norm(e)}" for p, e in zip(lab["patient_id"], lab["electrode"])]
+        write_typicality(out / r["dir"], r["sweep"], run, sw, lab, ccol, keys, co_keys, r["sweep"]["ks"])
+        n += 1
+        print(f"    {r['id']}: {len(r['sweep']['typicality_rows'])} cuts")
+    (out / "manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
+    print(f"  -> {n} runs, manifest rewritten: {out / 'manifest.json'}")
+    return 0
+
+
 def norm(s) -> str:
     return "" if s is None else str(s).replace("_", "").replace("-", "").upper()
 
@@ -568,6 +640,8 @@ def main() -> int:
                     help="write only patient_share_by_k.json for the bundle's manifest runs (the run matrix's grey K)")
     ap.add_argument("--dk-only", action="store_true",
                     help="add the Desikan-Killiany fields (dk, dk_regions, dk_colours) to the bundle's contacts.json")
+    ap.add_argument("--typicality-only", action="store_true",
+                    help="write typicality_by_k.bin for every run of the bundle's manifest (the page's contact size)")
     a = ap.parse_args()
     if a.out:
         OUT = FS / a.out
@@ -575,6 +649,8 @@ def main() -> int:
         return patient_share_only(OUT)
     if a.dk_only:
         return dk_only(OUT)
+    if a.typicality_only:
+        return typicality_only(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
 
     import nibabel as nib
@@ -941,6 +1017,8 @@ def main() -> int:
                         (rdir / "loadings_by_k.json").write_text(json.dumps(loads),
                                                                  encoding="utf-8")
                         L["entry"]["sweep"]["loadings"] = "loadings_by_k.json"
+                    write_typicality(rdir, L["entry"]["sweep"], L["run"], sw, L["lab"], L["ccol"], keys,
+                                     co_all["key"].tolist(), sorted(ks_have))
             else:
                 print(f"      !! {L['run'].name}: sweep has {len(sw)} rows vs "
                       f"{len(L['lab'])} labels - per-K labels skipped")

@@ -521,7 +521,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -826,7 +839,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -1125,7 +1151,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -1447,7 +1486,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -1711,7 +1763,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -1966,7 +2031,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -2285,7 +2363,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -2548,7 +2639,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -3026,7 +3130,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -3344,7 +3461,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -3617,7 +3747,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -3922,7 +4065,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -4231,7 +4387,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -4488,7 +4657,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -4693,7 +4875,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -5002,7 +5197,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -5312,7 +5520,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -5512,7 +5733,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -5788,7 +6022,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -6030,7 +6277,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -6260,7 +6520,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -6529,7 +6802,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -6767,7 +7053,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -6981,7 +7280,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -7250,7 +7562,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -7488,7 +7813,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -7702,7 +8040,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -7970,7 +8321,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -8292,7 +8656,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -8490,7 +8867,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -8757,7 +9147,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -8995,7 +9398,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -9210,7 +9626,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -9477,7 +9906,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -9715,7 +10157,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -9930,7 +10385,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -10219,7 +10687,20 @@
         ],
         "labels": "labels_by_k.json",
         "stats": "sweep_stats.json",
-        "loadings": "loadings_by_k.json"
+        "loadings": "loadings_by_k.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       },
       "has_loadings": true
     },
@@ -10471,7 +10952,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     },
     {
@@ -10743,7 +11237,20 @@
           12
         ],
         "labels": "labels_by_k.json",
-        "stats": "sweep_stats.json"
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200
       }
     }
   ],
