@@ -719,10 +719,12 @@ function u2Mesh(lab, load, want, colourOf, minLoad, cohortId, K) {
       const lv = load[i];
       if (lv === null || lv === undefined) continue;
       if (lv < minLoad) continue;
-      w = Math.max(0, Math.min(1, (lv - uni) / (0.85 - uni)));
+      // the lead over the rest (2026-12-03, the rule of updateElectrodes): 1 at chance, grey below 6, full size at 34
+      const Kd = Math.round(1 / uni), lead = lv >= 1 ? 1e9 : lv * (Kd - 1) / (1 - lv);
+      w = Math.max(0, Math.min(1, (lead - 1) / (34 - 1)));
       r = 1.05 + 2.18 * w;
-      if (lv < 0.5) {
-        const g = Math.max(0, Math.min(1, (lv - uni) / (0.5 - uni))), G = 148;
+      if (lead < 6) {
+        const g = Math.max(0, Math.min(1, (lead - 1) / (6 - 1))), G = 148;
         colr = [Math.round(G + (colr[0] - G) * g), Math.round(G + (colr[1] - G) * g),
                 Math.round(G + (colr[2] - G) * g)];
       }
@@ -2220,7 +2222,8 @@ function u2SyncColour() {
       : "no Desikan-Killiany regions in this bundle (make_coverage_bundle.py --dk-only)";
     leg.innerHTML = chips(per, r => CONTACTS.dk_colours[r] || [154, 160, 170]);
   } else {
-    $("u2colnote").textContent = "the cluster palette, matching the figures";
+    $("u2colnote").textContent = "the cluster palette, matching the figures \u00b7 a contact fades to grey where its "
+      + "top loading leads the other components by less than 6 times their average (the same rule at every K)";
   }
 }
 
