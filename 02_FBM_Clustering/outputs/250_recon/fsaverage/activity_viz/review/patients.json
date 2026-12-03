@@ -4,10 +4,10 @@
 "raw_id": "G-06",
 "system": "MicroEPI",
 "ran": true,
-"run_start": "2026-11-25 20:04",
+"run_start": "2026-11-30 15:10",
 "status": "ok",
-"reference": "WM reference, 34 contacts (selective: WM contacts stay as data)",
-"wm_n": 34,
+"reference": "WM reference, 21 contacts (selective: WM contacts stay as data)",
+"wm_n": 21,
 "wm_source": "BIDS TSV (MicroEPI)",
 "bad_n": 77,
 "bad_list": [
@@ -92,7 +92,7 @@
 "notch": "interp \u00b7 per shaft",
 "crop": "700-2080 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "40",
+"unexplained_peaks": "33",
 "trials": {
 "audio": {
 "in": "53",
@@ -312,10 +312,10 @@
 "raw_id": "G-02",
 "system": "MicroEPI",
 "ran": true,
-"run_start": "2026-11-25 21:45",
+"run_start": "2026-11-30 14:25",
 "status": "ok",
-"reference": "WM reference, 27 contacts (selective: WM contacts stay as data)",
-"wm_n": 27,
+"reference": "WM reference, 12 contacts (selective: WM contacts stay as data)",
+"wm_n": 12,
 "wm_source": "BIDS TSV (MicroEPI)",
 "bad_n": 2,
 "bad_list": [
@@ -1660,12 +1660,12 @@
 "raw_id": "PAT_3455",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-11-25 19:49",
+"run_start": "2026-11-30 15:43",
 "status": "ok",
-"reference": "WM reference, 9 contacts (skipped as data)",
-"wm_n": 9,
+"reference": "WM reference, 8 contacts (skipped as data)",
+"wm_n": 8,
 "wm_source": "BIDS TSV",
-"bad_n": 57,
+"bad_n": 58,
 "bad_list": [
 "HAD9",
 "HAD10",
@@ -1723,12 +1723,13 @@
 "TSP7",
 "TSP8",
 "OTD4",
-"OTD5"
+"OTD5",
+"IPD14"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "250-1836 s",
 "conditions": "audio/picture/reading",
-"unexplained_peaks": "13",
+"unexplained_peaks": "14",
 "trials": {
 "audio": {
 "in": "48",
@@ -1761,8 +1762,8 @@
 "n_data": 50,
 "n_status": {
 "data": 50,
-"wm_ref": 9,
-"bad": 57,
+"wm_ref": 8,
+"bad": 58,
 "unknown": 0,
 "not_recorded": 0,
 "not_run": 0,
@@ -2083,19 +2084,19 @@
 "in": "50",
 "kept": "45",
 "used": "45",
-"cubes": "145"
+"cubes": "135"
 },
 "picture": {
 "in": "51",
 "kept": "48",
 "used": "48",
-"cubes": "145"
+"cubes": "135"
 },
 "reading": {
 "in": "51",
 "kept": "43",
 "used": "43",
-"cubes": "145"
+"cubes": "135"
 }
 },
 "hg_reref": "WM",
@@ -2242,19 +2243,19 @@
 "in": "50",
 "kept": "33",
 "used": "33",
-"cubes": "84"
+"cubes": "83"
 },
 "picture": {
 "in": "50",
 "kept": "37",
 "used": "37",
-"cubes": "84"
+"cubes": "83"
 },
 "reading": {
 "in": "50",
 "kept": "26",
 "used": "26",
-"cubes": "84"
+"cubes": "83"
 }
 },
 "hg_reref": "WM",
@@ -2445,12 +2446,12 @@
 "raw_id": "PAT_1327",
 "system": "HUG",
 "ran": true,
-"run_start": "2026-11-25 20:37",
+"run_start": "2026-11-30 13:51",
 "status": "ok",
-"reference": "WM reference, 43 contacts (skipped as data)",
-"wm_n": 43,
+"reference": "WM reference, 32 contacts (skipped as data)",
+"wm_n": 32,
 "wm_source": "BIDS TSV",
-"bad_n": 28,
+"bad_n": 39,
 "bad_list": [
 "CAG5",
 "CPG1",
@@ -2479,7 +2480,18 @@
 "AG10",
 "AG1",
 "AG2",
-"AG3"
+"AG3",
+"IPD11",
+"IPD12",
+"IPD13",
+"IPD14",
+"IPD15",
+"CPG12",
+"CPG14",
+"CPG15",
+"CPD13",
+"CPD14",
+"IMG17"
 ],
 "notch": "interp \u00b7 per shaft",
 "crop": "none",
@@ -2517,8 +2529,8 @@
 "n_data": 143,
 "n_status": {
 "data": 143,
-"wm_ref": 43,
-"bad": 28,
+"wm_ref": 32,
+"bad": 39,
 "unknown": 10,
 "not_recorded": 0,
 "not_run": 0,
