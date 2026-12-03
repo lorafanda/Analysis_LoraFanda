@@ -534,7 +534,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -852,7 +853,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -1164,7 +1166,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -1499,7 +1502,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -1776,7 +1780,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -2044,7 +2049,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -2376,7 +2382,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -2652,7 +2659,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -3143,7 +3151,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -3474,7 +3483,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -3760,7 +3770,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -4078,7 +4089,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -4400,7 +4412,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -4670,7 +4683,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -4888,7 +4902,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -5210,7 +5225,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -5533,7 +5549,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -5746,7 +5763,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -6035,7 +6053,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -6290,7 +6309,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -6533,7 +6553,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -6815,7 +6836,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -7066,7 +7088,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -7293,7 +7316,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -7575,7 +7599,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -7826,7 +7851,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -8053,7 +8079,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -8334,7 +8361,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -8669,7 +8697,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -8880,7 +8909,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -9160,7 +9190,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -9411,7 +9442,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -9639,7 +9671,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -9919,7 +9952,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -10170,7 +10204,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -10398,7 +10433,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -10700,7 +10736,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       },
       "has_loadings": true
     },
@@ -10965,7 +11002,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     },
     {
@@ -11250,7 +11288,8 @@
           "12",
           "published"
         ],
-        "typicality_scale": 200
+        "typicality_scale": 200,
+        "rows": "rows.bin"
       }
     }
   ],

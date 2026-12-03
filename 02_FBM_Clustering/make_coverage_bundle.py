@@ -358,6 +358,18 @@ def write_typicality(rdir: Path, sweep_entry: dict, run: Path, sw: "pd.DataFrame
     sweep_entry["typicality_scale"] = 200
 
 
+def write_rows(rdir: Path, sweep_entry: dict, keys, co_keys) -> None:
+    """rows.bin: each contact's row in the run (uint16, 65535 = not in the run), the link from contacts.json to
+    the centroid bundle's rows (x_<set>.bin, <run>.w.bin), so the page can read a contact's full loadings on
+    every component - its membership in several clusters (2026-12-03)."""
+    row_of = {}
+    for i, k in enumerate(keys):
+        row_of.setdefault(k, i)
+    rows = np.array([row_of.get(k, 65535) for k in co_keys], dtype="<u2")
+    (rdir / "rows.bin").write_bytes(rows.tobytes())
+    sweep_entry["rows"] = "rows.bin"
+
+
 def typicality_only(out: Path) -> int:
     """typicality_by_k.bin for a bundle already built: every manifest run with a sweep; the manifest is rewritten."""
     man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
@@ -376,6 +388,7 @@ def typicality_only(out: Path) -> int:
         ccol = next(c for c in lab.columns if c.startswith("cluster_") and not c.endswith("_ranked"))
         keys = [f"{p}|{norm(e)}" for p, e in zip(lab["patient_id"], lab["electrode"])]
         write_typicality(out / r["dir"], r["sweep"], run, sw, lab, ccol, keys, co_keys, r["sweep"]["ks"])
+        write_rows(out / r["dir"], r["sweep"], keys, co_keys)
         n += 1
         print(f"    {r['id']}: {len(r['sweep']['typicality_rows'])} cuts")
     (out / "manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
@@ -641,7 +654,8 @@ def main() -> int:
     ap.add_argument("--dk-only", action="store_true",
                     help="add the Desikan-Killiany fields (dk, dk_regions, dk_colours) to the bundle's contacts.json")
     ap.add_argument("--typicality-only", action="store_true",
-                    help="write typicality_by_k.bin for every run of the bundle's manifest (the page's contact size)")
+                    help="write typicality_by_k.bin and rows.bin for every run of the bundle's manifest (the page's "
+                         "contact size, and its link to the centroid bundle's full loadings)")
     a = ap.parse_args()
     if a.out:
         OUT = FS / a.out
@@ -1019,6 +1033,7 @@ def main() -> int:
                         L["entry"]["sweep"]["loadings"] = "loadings_by_k.json"
                     write_typicality(rdir, L["entry"]["sweep"], L["run"], sw, L["lab"], L["ccol"], keys,
                                      co_all["key"].tolist(), sorted(ks_have))
+                    write_rows(rdir, L["entry"]["sweep"], keys, co_all["key"].tolist())
             else:
                 print(f"      !! {L['run'].name}: sweep has {len(sw)} rows vs "
                       f"{len(L['lab'])} labels - per-K labels skipped")
