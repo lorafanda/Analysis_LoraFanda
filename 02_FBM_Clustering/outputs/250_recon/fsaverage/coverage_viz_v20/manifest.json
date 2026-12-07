@@ -859,6 +859,336 @@
       }
     },
     {
+      "id": "hierarchical__concat_bands2__20261203_164714",
+      "track": "hierarchical/concat_bands2",
+      "track_label": "Ward \u00b7 2 bands (v16)",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164714",
+      "path": "hierarchical/concat_bands2/runs/20261203_164714",
+      "dir": "runs/hierarchical__concat_bands2__20261203_164714",
+      "k": 9,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 222,
+        "1": 100,
+        "2": 115,
+        "3": 117,
+        "4": 149,
+        "5": 90,
+        "6": 123,
+        "7": 231,
+        "8": 205
+      },
+      "cluster_patients": {
+        "0": 21,
+        "1": 13,
+        "2": 22,
+        "3": 21,
+        "4": 23,
+        "5": 14,
+        "6": 18,
+        "7": 20,
+        "8": 17
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_5533": 76,
+          "PAT_6854": 34,
+          "PAT_1327": 25,
+          "PAT_3975": 18,
+          "PAT_3780": 14,
+          "PAT_3066": 10,
+          "EL038": 9,
+          "EL056": 8,
+          "EL042": 6,
+          "PAT_3455": 4,
+          "EL035": 4,
+          "EL030": 2,
+          "EL037": 2,
+          "EL051": 2,
+          "PAT_3965": 2,
+          "EL033": 1,
+          "EL046": 1,
+          "EL052": 1,
+          "EL048": 1,
+          "PAT_6704": 1,
+          "PAT_6953": 1
+        },
+        "1": {
+          "EL052": 28,
+          "PAT_3965": 28,
+          "PAT_3455": 17,
+          "EL034": 10,
+          "EL037": 3,
+          "EL048": 3,
+          "PAT_3066": 3,
+          "PAT_3390": 2,
+          "EL043": 2,
+          "EL046": 1,
+          "EL056": 1,
+          "PAT_5533": 1,
+          "PAT_6619": 1
+        },
+        "2": {
+          "EL051": 24,
+          "EL030": 19,
+          "PAT_6717": 15,
+          "EL037": 10,
+          "EL046": 9,
+          "EL052": 6,
+          "EL036": 4,
+          "PAT_3066": 3,
+          "PAT_3975": 3,
+          "PAT_3965": 3,
+          "PAT_1327": 3,
+          "PAT_6619": 2,
+          "EL034": 2,
+          "PAT_6953": 2,
+          "EL056": 2,
+          "PAT_5533": 2,
+          "EL035": 1,
+          "EL033": 1,
+          "EL040": 1,
+          "EL038": 1,
+          "PAT_3455": 1,
+          "PAT_3780": 1
+        },
+        "3": {
+          "EL030": 18,
+          "EL042": 18,
+          "EL038": 11,
+          "PAT_5533": 11,
+          "EL043": 8,
+          "PAT_3975": 5,
+          "PAT_3965": 5,
+          "EL056": 5,
+          "EL033": 5,
+          "PAT_6854": 4,
+          "PAT_3780": 4,
+          "EL035": 3,
+          "PAT_6619": 3,
+          "EL045": 3,
+          "EL046": 3,
+          "EL048": 2,
+          "EL037": 2,
+          "PAT_1327": 2,
+          "EL040": 2,
+          "PAT_6953": 2,
+          "EL034": 1
+        },
+        "4": {
+          "PAT_6717": 51,
+          "EL035": 20,
+          "EL042": 14,
+          "EL052": 10,
+          "PAT_1327": 7,
+          "PAT_6619": 5,
+          "PAT_6953": 5,
+          "EL048": 5,
+          "EL045": 5,
+          "EL046": 4,
+          "PAT_5515": 3,
+          "EL043": 3,
+          "EL030": 3,
+          "PAT_6854": 3,
+          "EL034": 2,
+          "EL040": 2,
+          "EL037": 1,
+          "EL036": 1,
+          "EL033": 1,
+          "EL038": 1,
+          "EL051": 1,
+          "PAT_3455": 1,
+          "PAT_3390": 1
+        },
+        "5": {
+          "EL042": 26,
+          "PAT_6854": 15,
+          "PAT_6953": 14,
+          "PAT_6619": 10,
+          "PAT_5515": 9,
+          "PAT_3780": 3,
+          "PAT_3965": 3,
+          "EL045": 2,
+          "PAT_3975": 2,
+          "PAT_1327": 2,
+          "EL038": 1,
+          "EL037": 1,
+          "EL033": 1,
+          "PAT_5533": 1
+        },
+        "6": {
+          "PAT_3390": 33,
+          "PAT_6717": 22,
+          "PAT_6704": 10,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_6953": 6,
+          "EL045": 5,
+          "PAT_3455": 5,
+          "EL042": 5,
+          "PAT_6854": 4,
+          "EL040": 4,
+          "PAT_1327": 3,
+          "PAT_3780": 3,
+          "EL037": 2,
+          "PAT_6619": 2,
+          "PAT_3965": 2,
+          "EL052": 1,
+          "EL038": 1
+        },
+        "7": {
+          "EL045": 38,
+          "EL033": 36,
+          "EL030": 23,
+          "PAT_6704": 21,
+          "PAT_1327": 16,
+          "PAT_6619": 14,
+          "PAT_6717": 14,
+          "EL040": 13,
+          "PAT_6953": 10,
+          "EL048": 9,
+          "PAT_3390": 8,
+          "PAT_2868": 8,
+          "EL036": 7,
+          "PAT_3780": 4,
+          "PAT_3975": 3,
+          "EL051": 3,
+          "EL038": 1,
+          "EL046": 1,
+          "EL056": 1,
+          "PAT_6854": 1
+        },
+        "8": {
+          "PAT_3780": 63,
+          "PAT_6953": 36,
+          "EL048": 15,
+          "PAT_3965": 14,
+          "PAT_5533": 12,
+          "PAT_1327": 10,
+          "PAT_6619": 8,
+          "EL038": 8,
+          "PAT_6704": 8,
+          "EL040": 7,
+          "PAT_6854": 6,
+          "EL036": 5,
+          "EL033": 4,
+          "PAT_2868": 4,
+          "PAT_3066": 3,
+          "EL056": 1,
+          "EL043": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands5__20261203_151539",
       "track": "cnmf/concat_bands5",
       "track_label": "Convex NMF \u00b7 5 bands (v16)",
@@ -1382,6 +1712,288 @@
           "EL043": 1,
           "EL051": 1,
           "PAT_3455": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands5__20261203_164703",
+      "track": "hierarchical/concat_bands5",
+      "track_label": "Ward \u00b7 5 bands (v16)",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164703",
+      "path": "hierarchical/concat_bands5/runs/20261203_164703",
+      "dir": "runs/hierarchical__concat_bands5__20261203_164703",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 216,
+        "1": 127,
+        "2": 259,
+        "3": 127,
+        "4": 182,
+        "5": 93,
+        "6": 119,
+        "7": 229
+      },
+      "cluster_patients": {
+        "0": 26,
+        "1": 12,
+        "2": 17,
+        "3": 9,
+        "4": 17,
+        "5": 13,
+        "6": 10,
+        "7": 22
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "EL042": 35,
+          "EL035": 26,
+          "PAT_6717": 21,
+          "EL051": 21,
+          "EL030": 16,
+          "PAT_3965": 12,
+          "EL052": 11,
+          "EL046": 10,
+          "PAT_3975": 9,
+          "EL034": 8,
+          "PAT_6854": 6,
+          "EL037": 6,
+          "PAT_6953": 6,
+          "PAT_3066": 5,
+          "EL045": 4,
+          "PAT_3390": 4,
+          "PAT_5533": 3,
+          "PAT_1327": 3,
+          "EL033": 2,
+          "EL036": 2,
+          "EL038": 1,
+          "EL040": 1,
+          "EL043": 1,
+          "EL048": 1,
+          "EL056": 1,
+          "PAT_6619": 1
+        },
+        "1": {
+          "PAT_6704": 40,
+          "PAT_6717": 33,
+          "EL035": 8,
+          "EL051": 8,
+          "PAT_5533": 8,
+          "EL043": 7,
+          "PAT_6953": 6,
+          "EL045": 5,
+          "EL040": 4,
+          "PAT_6619": 4,
+          "PAT_1327": 3,
+          "EL052": 1
+        },
+        "2": {
+          "EL033": 42,
+          "EL045": 40,
+          "EL030": 37,
+          "PAT_6953": 35,
+          "PAT_3390": 34,
+          "EL048": 27,
+          "EL040": 18,
+          "PAT_2868": 7,
+          "EL036": 5,
+          "PAT_1327": 4,
+          "EL034": 3,
+          "EL046": 2,
+          "EL038": 1,
+          "EL043": 1,
+          "PAT_3780": 1,
+          "PAT_3965": 1,
+          "PAT_6717": 1
+        },
+        "3": {
+          "PAT_3965": 44,
+          "EL052": 31,
+          "PAT_3455": 26,
+          "PAT_3975": 17,
+          "EL034": 3,
+          "EL037": 3,
+          "EL043": 1,
+          "EL056": 1,
+          "PAT_3066": 1
+        },
+        "4": {
+          "PAT_5533": 74,
+          "PAT_6854": 47,
+          "EL038": 11,
+          "EL056": 8,
+          "EL046": 7,
+          "EL037": 6,
+          "PAT_3780": 6,
+          "PAT_3390": 4,
+          "PAT_3066": 3,
+          "PAT_1327": 3,
+          "EL052": 3,
+          "EL033": 2,
+          "EL035": 2,
+          "PAT_5515": 2,
+          "PAT_3455": 2,
+          "EL042": 1,
+          "PAT_3975": 1
+        },
+        "5": {
+          "PAT_6717": 45,
+          "EL043": 11,
+          "PAT_5515": 7,
+          "EL056": 6,
+          "EL048": 5,
+          "PAT_6953": 4,
+          "EL040": 4,
+          "PAT_6619": 3,
+          "EL030": 2,
+          "PAT_1327": 2,
+          "EL045": 2,
+          "EL036": 1,
+          "PAT_3780": 1
+        },
+        "6": {
+          "PAT_6619": 36,
+          "EL042": 31,
+          "PAT_5533": 15,
+          "PAT_6854": 11,
+          "EL036": 9,
+          "PAT_3066": 8,
+          "PAT_3780": 3,
+          "PAT_2868": 2,
+          "EL056": 2,
+          "PAT_5515": 2
+        },
+        "7": {
+          "PAT_3780": 81,
+          "PAT_1327": 53,
+          "PAT_6953": 25,
+          "EL038": 20,
+          "EL030": 10,
+          "EL037": 6,
+          "PAT_3975": 4,
+          "PAT_5533": 3,
+          "EL033": 3,
+          "PAT_2868": 3,
+          "PAT_6854": 3,
+          "EL040": 2,
+          "EL045": 2,
+          "EL042": 2,
+          "PAT_6717": 2,
+          "PAT_3390": 2,
+          "EL048": 2,
+          "PAT_3066": 2,
+          "EL034": 1,
+          "EL051": 1,
+          "PAT_5515": 1,
+          "PAT_6619": 1
         }
       },
       "patient_totals": {
@@ -2019,6 +2631,309 @@
           "PAT_3780": 1,
           "PAT_3390": 1,
           "PAT_5515": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands15__20261203_164656",
+      "track": "hierarchical/concat_bands15",
+      "track_label": "Ward \u00b7 15 bands (v16)",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164656",
+      "path": "hierarchical/concat_bands15/runs/20261203_164656",
+      "dir": "runs/hierarchical__concat_bands15__20261203_164656",
+      "k": 10,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 129,
+        "1": 173,
+        "2": 51,
+        "3": 151,
+        "4": 92,
+        "5": 218,
+        "6": 226,
+        "7": 67,
+        "8": 79,
+        "9": 166
+      },
+      "cluster_patients": {
+        "0": 7,
+        "1": 21,
+        "2": 6,
+        "3": 14,
+        "4": 7,
+        "5": 27,
+        "6": 13,
+        "7": 11,
+        "8": 13,
+        "9": 18
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_5533": 69,
+          "PAT_6854": 39,
+          "EL056": 7,
+          "PAT_3066": 5,
+          "EL038": 5,
+          "EL037": 2,
+          "PAT_1327": 2
+        },
+        "1": {
+          "PAT_3780": 64,
+          "PAT_3455": 18,
+          "PAT_3975": 18,
+          "EL038": 11,
+          "EL037": 7,
+          "PAT_6953": 7,
+          "PAT_5533": 7,
+          "EL033": 5,
+          "EL046": 5,
+          "PAT_3390": 5,
+          "EL052": 5,
+          "EL030": 4,
+          "PAT_5515": 3,
+          "EL042": 3,
+          "EL035": 2,
+          "EL040": 2,
+          "PAT_1327": 2,
+          "EL048": 2,
+          "EL045": 1,
+          "PAT_2868": 1,
+          "PAT_6854": 1
+        },
+        "2": {
+          "EL042": 19,
+          "PAT_6854": 11,
+          "EL035": 8,
+          "PAT_3066": 6,
+          "PAT_3455": 6,
+          "EL052": 1
+        },
+        "3": {
+          "PAT_1327": 49,
+          "PAT_3780": 26,
+          "PAT_6619": 14,
+          "PAT_6953": 13,
+          "EL038": 13,
+          "EL045": 10,
+          "PAT_3390": 6,
+          "EL030": 5,
+          "PAT_3975": 4,
+          "PAT_2868": 4,
+          "PAT_6854": 3,
+          "PAT_3066": 2,
+          "EL040": 1,
+          "PAT_6704": 1
+        },
+        "4": {
+          "PAT_3965": 47,
+          "EL052": 27,
+          "EL034": 7,
+          "EL037": 5,
+          "PAT_3455": 4,
+          "PAT_3066": 1,
+          "EL056": 1
+        },
+        "5": {
+          "EL042": 36,
+          "PAT_3390": 26,
+          "EL035": 25,
+          "EL030": 16,
+          "PAT_6717": 14,
+          "EL033": 13,
+          "EL052": 13,
+          "EL046": 10,
+          "PAT_3965": 9,
+          "EL034": 6,
+          "PAT_5515": 6,
+          "PAT_2868": 6,
+          "PAT_6854": 6,
+          "PAT_6953": 5,
+          "EL045": 4,
+          "EL048": 3,
+          "PAT_3066": 3,
+          "EL056": 3,
+          "EL036": 2,
+          "PAT_6619": 2,
+          "PAT_3975": 2,
+          "EL040": 2,
+          "PAT_1327": 2,
+          "EL043": 1,
+          "EL038": 1,
+          "EL051": 1,
+          "PAT_5533": 1
+        },
+        "6": {
+          "PAT_6953": 40,
+          "EL030": 37,
+          "EL033": 31,
+          "EL048": 30,
+          "EL045": 25,
+          "EL040": 18,
+          "PAT_6717": 18,
+          "EL036": 14,
+          "PAT_3390": 7,
+          "EL046": 2,
+          "EL043": 2,
+          "EL035": 1,
+          "PAT_3780": 1
+        },
+        "7": {
+          "PAT_6717": 42,
+          "PAT_1327": 7,
+          "EL030": 3,
+          "PAT_6953": 3,
+          "EL043": 3,
+          "PAT_6619": 3,
+          "EL046": 2,
+          "EL042": 1,
+          "EL036": 1,
+          "PAT_3780": 1,
+          "PAT_5515": 1
+        },
+        "8": {
+          "EL051": 24,
+          "PAT_6704": 20,
+          "EL043": 8,
+          "PAT_3975": 7,
+          "EL037": 5,
+          "PAT_6717": 3,
+          "PAT_1327": 3,
+          "EL038": 2,
+          "EL040": 2,
+          "EL045": 2,
+          "EL034": 1,
+          "PAT_2868": 1,
+          "PAT_3965": 1
+        },
+        "9": {
+          "PAT_6619": 26,
+          "PAT_5533": 26,
+          "PAT_6717": 25,
+          "PAT_6704": 19,
+          "EL045": 11,
+          "EL042": 10,
+          "PAT_6953": 8,
+          "PAT_6854": 7,
+          "EL043": 7,
+          "EL056": 7,
+          "EL051": 5,
+          "EL040": 4,
+          "PAT_1327": 3,
+          "EL037": 2,
+          "PAT_5515": 2,
+          "PAT_3066": 2,
+          "EL034": 1,
+          "EL038": 1
         }
       },
       "patient_totals": {
@@ -2765,6 +3680,324 @@
       }
     },
     {
+      "id": "hierarchical__concat_hfa__20261203_164718",
+      "track": "hierarchical/concat_hfa",
+      "track_label": "Ward \u00b7 HFA only (v16)",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164718",
+      "path": "hierarchical/concat_hfa/runs/20261203_164718",
+      "dir": "runs/hierarchical__concat_hfa__20261203_164718",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 144,
+        "1": 41,
+        "2": 72,
+        "3": 179,
+        "4": 98,
+        "5": 181,
+        "6": 151,
+        "7": 486
+      },
+      "cluster_patients": {
+        "0": 21,
+        "1": 16,
+        "2": 15,
+        "3": 23,
+        "4": 16,
+        "5": 24,
+        "6": 21,
+        "7": 26
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "EL052": 41,
+          "PAT_3965": 30,
+          "PAT_3455": 16,
+          "EL034": 12,
+          "EL037": 11,
+          "PAT_5533": 5,
+          "PAT_6854": 4,
+          "PAT_3390": 3,
+          "EL043": 3,
+          "PAT_6717": 3,
+          "PAT_3066": 3,
+          "EL046": 2,
+          "PAT_1327": 2,
+          "PAT_3975": 2,
+          "EL036": 1,
+          "EL030": 1,
+          "EL035": 1,
+          "EL056": 1,
+          "EL051": 1,
+          "EL042": 1,
+          "EL038": 1
+        },
+        "1": {
+          "EL051": 13,
+          "EL046": 4,
+          "EL042": 3,
+          "EL035": 3,
+          "PAT_3066": 3,
+          "EL052": 2,
+          "EL056": 2,
+          "EL036": 2,
+          "PAT_5533": 2,
+          "EL040": 1,
+          "EL034": 1,
+          "EL033": 1,
+          "EL037": 1,
+          "PAT_3965": 1,
+          "PAT_3975": 1,
+          "PAT_6717": 1
+        },
+        "2": {
+          "PAT_6717": 22,
+          "EL030": 10,
+          "EL043": 9,
+          "PAT_5533": 9,
+          "PAT_1327": 7,
+          "EL038": 3,
+          "EL040": 2,
+          "EL042": 2,
+          "EL048": 2,
+          "EL033": 1,
+          "EL034": 1,
+          "EL052": 1,
+          "EL046": 1,
+          "EL045": 1,
+          "PAT_6619": 1
+        },
+        "3": {
+          "PAT_6854": 28,
+          "PAT_6717": 21,
+          "PAT_5533": 17,
+          "PAT_6619": 15,
+          "PAT_5515": 12,
+          "EL030": 11,
+          "EL042": 10,
+          "EL056": 9,
+          "PAT_6953": 8,
+          "PAT_1327": 8,
+          "PAT_3066": 6,
+          "EL037": 6,
+          "EL048": 4,
+          "PAT_3975": 4,
+          "EL045": 4,
+          "PAT_3390": 4,
+          "EL046": 3,
+          "PAT_3780": 3,
+          "PAT_3965": 2,
+          "EL043": 1,
+          "EL038": 1,
+          "EL035": 1,
+          "PAT_3455": 1
+        },
+        "4": {
+          "PAT_5533": 26,
+          "EL035": 17,
+          "PAT_3975": 10,
+          "EL030": 7,
+          "PAT_2868": 6,
+          "EL033": 5,
+          "EL045": 5,
+          "EL042": 4,
+          "PAT_3455": 4,
+          "PAT_6854": 3,
+          "PAT_1327": 3,
+          "PAT_3066": 3,
+          "PAT_3965": 2,
+          "EL051": 1,
+          "EL052": 1,
+          "PAT_6953": 1
+        },
+        "5": {
+          "EL045": 29,
+          "PAT_6953": 28,
+          "EL048": 21,
+          "EL030": 17,
+          "PAT_6619": 12,
+          "PAT_6717": 10,
+          "PAT_6854": 9,
+          "EL040": 8,
+          "PAT_3780": 8,
+          "PAT_5533": 6,
+          "EL056": 5,
+          "EL046": 5,
+          "EL036": 5,
+          "PAT_2868": 4,
+          "EL042": 3,
+          "PAT_3975": 2,
+          "PAT_3066": 2,
+          "EL038": 1,
+          "EL033": 1,
+          "EL037": 1,
+          "PAT_3455": 1,
+          "PAT_3390": 1,
+          "PAT_1327": 1,
+          "PAT_3965": 1
+        },
+        "6": {
+          "EL042": 37,
+          "PAT_6717": 22,
+          "PAT_3965": 18,
+          "PAT_6953": 11,
+          "PAT_6704": 10,
+          "EL035": 9,
+          "EL043": 7,
+          "EL045": 7,
+          "PAT_3455": 6,
+          "EL040": 4,
+          "PAT_6854": 4,
+          "PAT_1327": 3,
+          "EL037": 2,
+          "PAT_6619": 2,
+          "PAT_5533": 2,
+          "PAT_3066": 2,
+          "EL038": 1,
+          "EL052": 1,
+          "EL048": 1,
+          "EL046": 1,
+          "PAT_3780": 1
+        },
+        "7": {
+          "PAT_3780": 80,
+          "PAT_1327": 44,
+          "EL033": 41,
+          "PAT_3390": 36,
+          "PAT_5533": 36,
+          "PAT_6704": 30,
+          "PAT_6953": 28,
+          "EL038": 26,
+          "PAT_6717": 23,
+          "EL030": 19,
+          "PAT_6854": 19,
+          "EL051": 15,
+          "PAT_6619": 15,
+          "EL040": 14,
+          "PAT_3975": 12,
+          "EL042": 9,
+          "EL036": 9,
+          "EL045": 7,
+          "EL048": 7,
+          "EL035": 5,
+          "EL046": 3,
+          "PAT_3965": 3,
+          "PAT_2868": 2,
+          "EL034": 1,
+          "EL043": 1,
+          "EL056": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands15z__20261203_152540",
       "track": "cnmf/concat_bands15z",
       "track_label": "Convex NMF \u00b7 15 bands, each z-scored (v17)",
@@ -3364,6 +4597,279 @@
       }
     },
     {
+      "id": "hierarchical__concat_bands15z__20261203_164722",
+      "track": "hierarchical/concat_bands15z",
+      "track_label": "Ward \u00b7 15 bands, each z-scored (v17)",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164722",
+      "path": "hierarchical/concat_bands15z/runs/20261203_164722",
+      "dir": "runs/hierarchical__concat_bands15z__20261203_164722",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 127,
+        "1": 169,
+        "2": 102,
+        "3": 227,
+        "4": 125,
+        "5": 215,
+        "6": 155,
+        "7": 232
+      },
+      "cluster_patients": {
+        "0": 7,
+        "1": 23,
+        "2": 7,
+        "3": 16,
+        "4": 7,
+        "5": 26,
+        "6": 18,
+        "7": 13
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_5533": 72,
+          "PAT_6854": 37,
+          "EL056": 7,
+          "EL052": 5,
+          "PAT_3066": 3,
+          "EL037": 2,
+          "PAT_3455": 1
+        },
+        "1": {
+          "PAT_6717": 50,
+          "EL030": 20,
+          "PAT_6953": 12,
+          "PAT_1327": 11,
+          "EL043": 11,
+          "EL048": 10,
+          "PAT_5515": 8,
+          "EL045": 8,
+          "EL056": 7,
+          "EL033": 6,
+          "EL046": 4,
+          "EL037": 3,
+          "PAT_6619": 3,
+          "EL035": 2,
+          "EL034": 2,
+          "PAT_6854": 2,
+          "EL038": 2,
+          "PAT_3965": 2,
+          "EL040": 2,
+          "EL036": 1,
+          "EL042": 1,
+          "PAT_3455": 1,
+          "PAT_3780": 1
+        },
+        "2": {
+          "PAT_3780": 84,
+          "PAT_6953": 7,
+          "EL037": 3,
+          "EL046": 3,
+          "EL040": 2,
+          "PAT_5515": 2,
+          "PAT_6854": 1
+        },
+        "3": {
+          "PAT_1327": 52,
+          "PAT_6619": 36,
+          "EL042": 25,
+          "EL038": 24,
+          "PAT_6854": 20,
+          "PAT_6717": 14,
+          "PAT_3066": 12,
+          "PAT_5533": 10,
+          "PAT_3780": 7,
+          "PAT_3390": 6,
+          "EL037": 6,
+          "EL030": 5,
+          "PAT_3975": 4,
+          "EL051": 2,
+          "PAT_5515": 2,
+          "PAT_6704": 2
+        },
+        "4": {
+          "PAT_3965": 45,
+          "EL052": 27,
+          "PAT_3975": 23,
+          "PAT_3455": 21,
+          "EL034": 7,
+          "EL056": 1,
+          "PAT_3066": 1
+        },
+        "5": {
+          "EL042": 42,
+          "EL035": 26,
+          "EL030": 19,
+          "PAT_5533": 15,
+          "PAT_6717": 14,
+          "EL052": 13,
+          "EL046": 10,
+          "PAT_3965": 10,
+          "PAT_3390": 8,
+          "PAT_2868": 7,
+          "EL036": 6,
+          "EL034": 6,
+          "PAT_6854": 6,
+          "PAT_6953": 5,
+          "EL037": 5,
+          "EL048": 3,
+          "EL056": 3,
+          "EL033": 3,
+          "PAT_3975": 3,
+          "PAT_3066": 3,
+          "EL040": 2,
+          "PAT_1327": 2,
+          "EL043": 1,
+          "EL038": 1,
+          "EL051": 1,
+          "PAT_6619": 1
+        },
+        "6": {
+          "PAT_6704": 38,
+          "EL051": 27,
+          "PAT_6717": 24,
+          "PAT_6953": 15,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_5533": 6,
+          "PAT_3455": 5,
+          "EL045": 5,
+          "EL040": 5,
+          "PAT_6619": 4,
+          "PAT_1327": 3,
+          "EL037": 2,
+          "EL038": 2,
+          "EL052": 1,
+          "EL042": 1,
+          "PAT_3975": 1,
+          "PAT_6854": 1
+        },
+        "7": {
+          "EL033": 40,
+          "EL045": 40,
+          "PAT_6953": 37,
+          "PAT_3390": 30,
+          "EL048": 22,
+          "EL030": 21,
+          "EL040": 18,
+          "EL036": 10,
+          "PAT_2868": 5,
+          "EL038": 4,
+          "EL043": 2,
+          "EL046": 2,
+          "PAT_6619": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands15s__20261203_153031",
       "track": "cnmf/concat_bands15s",
       "track_label": "Convex NMF \u00b7 15 bands, per-band shape (v17)",
@@ -3865,6 +5371,266 @@
           "PAT_3780": 1,
           "PAT_3390": 1,
           "PAT_3066": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands15s__20261203_164728",
+      "track": "hierarchical/concat_bands15s",
+      "track_label": "Ward \u00b7 15 bands, per-band shape (v17)",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164728",
+      "path": "hierarchical/concat_bands15s/runs/20261203_164728",
+      "dir": "runs/hierarchical__concat_bands15s__20261203_164728",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 161,
+        "1": 156,
+        "2": 269,
+        "3": 157,
+        "4": 167,
+        "5": 146,
+        "6": 163,
+        "7": 133
+      },
+      "cluster_patients": {
+        "0": 6,
+        "1": 19,
+        "2": 16,
+        "3": 16,
+        "4": 14,
+        "5": 5,
+        "6": 22,
+        "7": 6
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_5533": 77,
+          "PAT_6854": 54,
+          "EL056": 14,
+          "EL037": 12,
+          "EL035": 2,
+          "PAT_3455": 2
+        },
+        "1": {
+          "PAT_6717": 65,
+          "EL048": 12,
+          "PAT_1327": 11,
+          "EL043": 11,
+          "PAT_5515": 10,
+          "EL030": 10,
+          "EL045": 8,
+          "PAT_6953": 4,
+          "EL037": 4,
+          "EL046": 4,
+          "PAT_6619": 3,
+          "EL040": 3,
+          "EL034": 2,
+          "PAT_6854": 2,
+          "EL038": 2,
+          "PAT_3066": 2,
+          "EL033": 1,
+          "EL036": 1,
+          "PAT_3780": 1
+        },
+        "2": {
+          "PAT_3780": 91,
+          "PAT_1327": 48,
+          "PAT_6619": 36,
+          "EL038": 29,
+          "PAT_6953": 20,
+          "EL042": 7,
+          "PAT_3390": 6,
+          "EL030": 5,
+          "EL033": 5,
+          "PAT_3066": 5,
+          "PAT_6854": 4,
+          "PAT_3975": 4,
+          "PAT_5533": 3,
+          "EL040": 2,
+          "EL046": 2,
+          "PAT_5515": 2
+        },
+        "3": {
+          "PAT_6704": 40,
+          "EL051": 29,
+          "EL042": 18,
+          "PAT_6717": 17,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_5533": 6,
+          "PAT_3066": 6,
+          "PAT_6619": 6,
+          "PAT_3455": 5,
+          "PAT_6953": 4,
+          "EL040": 4,
+          "PAT_1327": 3,
+          "EL045": 2,
+          "EL052": 1,
+          "EL038": 1
+        },
+        "4": {
+          "PAT_6953": 47,
+          "EL045": 43,
+          "EL048": 22,
+          "EL040": 20,
+          "EL036": 14,
+          "PAT_2868": 5,
+          "EL056": 3,
+          "PAT_3066": 3,
+          "EL046": 3,
+          "EL043": 2,
+          "PAT_3975": 2,
+          "EL033": 1,
+          "EL042": 1,
+          "PAT_6854": 1
+        },
+        "5": {
+          "EL033": 42,
+          "EL042": 40,
+          "EL030": 30,
+          "PAT_3390": 30,
+          "PAT_1327": 4
+        },
+        "6": {
+          "EL035": 26,
+          "EL030": 20,
+          "PAT_6717": 20,
+          "PAT_5533": 17,
+          "EL052": 11,
+          "EL046": 10,
+          "PAT_3965": 9,
+          "PAT_3390": 8,
+          "PAT_2868": 7,
+          "EL034": 6,
+          "PAT_6854": 6,
+          "EL037": 5,
+          "EL042": 3,
+          "PAT_3066": 3,
+          "PAT_3975": 3,
+          "EL036": 2,
+          "PAT_1327": 2,
+          "EL038": 1,
+          "EL051": 1,
+          "EL048": 1,
+          "EL043": 1,
+          "PAT_6953": 1
+        },
+        "7": {
+          "PAT_3965": 48,
+          "EL052": 34,
+          "PAT_3975": 22,
+          "PAT_3455": 21,
+          "EL034": 7,
+          "EL056": 1
         }
       },
       "patient_totals": {
@@ -4569,6 +6335,324 @@
       }
     },
     {
+      "id": "hierarchical__concat_bands15t__20261203_164732",
+      "track": "hierarchical/concat_bands15t",
+      "track_label": "Ward \u00b7 15 bands, ternary map",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164732",
+      "path": "hierarchical/concat_bands15t/runs/20261203_164732",
+      "dir": "runs/hierarchical__concat_bands15t__20261203_164732",
+      "k": 12,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 134,
+        "1": 38,
+        "2": 27,
+        "3": 88,
+        "4": 104,
+        "5": 62,
+        "6": 213,
+        "7": 85,
+        "8": 153,
+        "9": 160,
+        "10": 69,
+        "11": 219
+      },
+      "cluster_patients": {
+        "0": 9,
+        "1": 5,
+        "2": 3,
+        "3": 11,
+        "4": 19,
+        "5": 10,
+        "6": 19,
+        "7": 5,
+        "8": 10,
+        "9": 13,
+        "10": 15,
+        "11": 23
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_5533": 74,
+          "PAT_6854": 37,
+          "EL056": 7,
+          "EL038": 5,
+          "PAT_3066": 3,
+          "EL052": 3,
+          "EL037": 2,
+          "PAT_1327": 2,
+          "EL042": 1
+        },
+        "1": {
+          "PAT_1327": 23,
+          "PAT_3780": 7,
+          "PAT_3975": 4,
+          "PAT_6854": 3,
+          "PAT_6704": 1
+        },
+        "2": {
+          "EL042": 18,
+          "PAT_3066": 5,
+          "PAT_6854": 4
+        },
+        "3": {
+          "PAT_3780": 18,
+          "PAT_6854": 13,
+          "PAT_6619": 13,
+          "EL037": 10,
+          "EL038": 10,
+          "EL042": 6,
+          "EL033": 5,
+          "PAT_3390": 5,
+          "EL046": 3,
+          "PAT_5533": 3,
+          "PAT_5515": 2
+        },
+        "4": {
+          "PAT_6717": 45,
+          "EL030": 19,
+          "PAT_1327": 8,
+          "EL048": 3,
+          "PAT_6619": 3,
+          "EL038": 3,
+          "EL043": 3,
+          "EL046": 3,
+          "EL035": 2,
+          "PAT_6854": 2,
+          "EL040": 2,
+          "EL037": 2,
+          "EL045": 2,
+          "PAT_5515": 2,
+          "EL034": 1,
+          "EL052": 1,
+          "PAT_3455": 1,
+          "PAT_3780": 1,
+          "PAT_6953": 1
+        },
+        "5": {
+          "PAT_6717": 14,
+          "PAT_6704": 12,
+          "EL035": 8,
+          "PAT_6953": 6,
+          "EL045": 5,
+          "EL043": 5,
+          "EL040": 4,
+          "PAT_6619": 4,
+          "EL051": 3,
+          "EL052": 1
+        },
+        "6": {
+          "PAT_6953": 33,
+          "PAT_6704": 23,
+          "PAT_6619": 20,
+          "PAT_6717": 18,
+          "EL048": 18,
+          "PAT_3390": 17,
+          "EL045": 12,
+          "PAT_3780": 12,
+          "EL040": 11,
+          "EL036": 11,
+          "EL038": 10,
+          "EL051": 7,
+          "EL056": 5,
+          "PAT_2868": 5,
+          "PAT_5533": 4,
+          "PAT_3066": 3,
+          "EL037": 2,
+          "PAT_3975": 1,
+          "PAT_3965": 1
+        },
+        "7": {
+          "EL033": 42,
+          "EL030": 21,
+          "PAT_3390": 14,
+          "EL040": 5,
+          "PAT_6953": 3
+        },
+        "8": {
+          "PAT_3780": 54,
+          "EL045": 30,
+          "PAT_1327": 30,
+          "PAT_6953": 23,
+          "EL030": 5,
+          "PAT_5533": 4,
+          "EL040": 3,
+          "EL043": 2,
+          "EL038": 1,
+          "EL056": 1
+        },
+        "9": {
+          "PAT_3965": 47,
+          "EL052": 29,
+          "PAT_3455": 27,
+          "PAT_3975": 24,
+          "EL048": 12,
+          "EL034": 7,
+          "EL037": 5,
+          "EL056": 3,
+          "EL043": 2,
+          "EL038": 1,
+          "EL036": 1,
+          "EL046": 1,
+          "PAT_3066": 1
+        },
+        "10": {
+          "EL051": 19,
+          "PAT_6717": 16,
+          "PAT_2868": 7,
+          "PAT_1327": 5,
+          "PAT_6704": 4,
+          "PAT_6854": 4,
+          "EL034": 3,
+          "EL038": 2,
+          "PAT_3975": 2,
+          "EL048": 2,
+          "EL030": 1,
+          "EL035": 1,
+          "EL033": 1,
+          "PAT_3390": 1,
+          "PAT_5533": 1
+        },
+        "11": {
+          "EL042": 44,
+          "EL035": 25,
+          "EL030": 19,
+          "PAT_5533": 17,
+          "EL052": 12,
+          "EL046": 12,
+          "PAT_6953": 10,
+          "PAT_3965": 9,
+          "PAT_6717": 9,
+          "EL043": 9,
+          "PAT_5515": 8,
+          "PAT_3066": 7,
+          "PAT_3390": 7,
+          "EL036": 5,
+          "PAT_6619": 5,
+          "EL045": 4,
+          "PAT_6854": 4,
+          "EL034": 4,
+          "EL040": 4,
+          "EL056": 2,
+          "EL033": 1,
+          "EL038": 1,
+          "EL051": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands15n__20261203_153955",
       "track": "cnmf/concat_bands15n",
       "track_label": "Convex NMF \u00b7 15 bands, noise-normalised",
@@ -5164,6 +7248,298 @@
       }
     },
     {
+      "id": "hierarchical__concat_bands15n__20261203_164738",
+      "track": "hierarchical/concat_bands15n",
+      "track_label": "Ward \u00b7 15 bands, noise-normalised",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164738",
+      "path": "hierarchical/concat_bands15n/runs/20261203_164738",
+      "dir": "runs/hierarchical__concat_bands15n__20261203_164738",
+      "k": 12,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 37,
+        "1": 94,
+        "2": 143,
+        "3": 97,
+        "4": 130,
+        "5": 84,
+        "6": 133,
+        "7": 98,
+        "8": 80,
+        "9": 62,
+        "10": 162,
+        "11": 232
+      },
+      "cluster_patients": {
+        "0": 1,
+        "1": 6,
+        "2": 12,
+        "3": 10,
+        "4": 7,
+        "5": 2,
+        "6": 7,
+        "7": 5,
+        "8": 13,
+        "9": 3,
+        "10": 23,
+        "11": 27
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_6854": 37
+        },
+        "1": {
+          "PAT_5533": 75,
+          "EL056": 7,
+          "EL052": 5,
+          "PAT_3066": 3,
+          "EL042": 2,
+          "EL037": 2
+        },
+        "2": {
+          "PAT_1327": 52,
+          "EL038": 29,
+          "PAT_6619": 20,
+          "PAT_6953": 11,
+          "PAT_3780": 7,
+          "PAT_3390": 6,
+          "EL030": 5,
+          "PAT_3975": 4,
+          "PAT_6854": 3,
+          "EL051": 2,
+          "PAT_3066": 2,
+          "PAT_6704": 2
+        },
+        "3": {
+          "EL042": 24,
+          "PAT_6854": 19,
+          "PAT_6619": 16,
+          "EL037": 11,
+          "PAT_3066": 8,
+          "PAT_5533": 7,
+          "EL046": 5,
+          "PAT_5515": 4,
+          "PAT_3780": 2,
+          "PAT_3975": 1
+        },
+        "4": {
+          "PAT_3965": 48,
+          "EL052": 29,
+          "PAT_3975": 23,
+          "PAT_3455": 21,
+          "EL034": 7,
+          "EL056": 1,
+          "PAT_3066": 1
+        },
+        "5": {
+          "PAT_3780": 82,
+          "EL040": 2
+        },
+        "6": {
+          "PAT_6953": 47,
+          "EL045": 40,
+          "EL048": 22,
+          "EL036": 12,
+          "EL040": 9,
+          "EL043": 2,
+          "EL046": 1
+        },
+        "7": {
+          "EL033": 41,
+          "PAT_3390": 30,
+          "EL030": 21,
+          "EL040": 5,
+          "EL046": 1
+        },
+        "8": {
+          "PAT_6704": 17,
+          "PAT_6717": 15,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_5533": 6,
+          "EL045": 5,
+          "PAT_3455": 5,
+          "PAT_6619": 4,
+          "EL040": 4,
+          "PAT_6953": 4,
+          "PAT_1327": 3,
+          "EL038": 1,
+          "EL052": 1
+        },
+        "9": {
+          "EL051": 27,
+          "PAT_6704": 21,
+          "PAT_6717": 14
+        },
+        "10": {
+          "PAT_6717": 51,
+          "EL030": 20,
+          "EL043": 11,
+          "PAT_1327": 11,
+          "EL048": 10,
+          "PAT_5515": 8,
+          "EL056": 7,
+          "EL045": 6,
+          "EL033": 6,
+          "PAT_6953": 6,
+          "PAT_6619": 3,
+          "EL037": 3,
+          "PAT_3965": 3,
+          "EL035": 2,
+          "EL034": 2,
+          "PAT_6854": 2,
+          "EL038": 2,
+          "EL040": 2,
+          "EL046": 2,
+          "PAT_3455": 2,
+          "EL036": 1,
+          "EL042": 1,
+          "PAT_3780": 1
+        },
+        "11": {
+          "EL042": 42,
+          "EL035": 26,
+          "PAT_6717": 22,
+          "EL030": 19,
+          "PAT_5533": 15,
+          "PAT_2868": 12,
+          "EL052": 11,
+          "EL046": 10,
+          "PAT_6953": 8,
+          "PAT_3390": 8,
+          "EL040": 7,
+          "PAT_3965": 6,
+          "PAT_6854": 6,
+          "EL034": 6,
+          "PAT_3066": 5,
+          "EL037": 5,
+          "EL036": 4,
+          "EL048": 3,
+          "EL056": 3,
+          "PAT_3975": 3,
+          "PAT_1327": 2,
+          "EL045": 2,
+          "EL033": 2,
+          "PAT_6619": 2,
+          "EL038": 1,
+          "EL043": 1,
+          "EL051": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands15nu__20261203_154435",
       "track": "cnmf/concat_bands15nu",
       "track_label": "Convex NMF \u00b7 15 bands, noise-normalised, unit length",
@@ -5664,6 +8040,298 @@
           "EL043": 1,
           "EL033": 1,
           "PAT_3455": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands15nu__20261203_164743",
+      "track": "hierarchical/concat_bands15nu",
+      "track_label": "Ward \u00b7 15 bands, noise-normalised, unit length",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164743",
+      "path": "hierarchical/concat_bands15nu/runs/20261203_164743",
+      "dir": "runs/hierarchical__concat_bands15nu__20261203_164743",
+      "k": 12,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 37,
+        "1": 94,
+        "2": 143,
+        "3": 97,
+        "4": 130,
+        "5": 84,
+        "6": 133,
+        "7": 98,
+        "8": 80,
+        "9": 62,
+        "10": 162,
+        "11": 232
+      },
+      "cluster_patients": {
+        "0": 1,
+        "1": 6,
+        "2": 12,
+        "3": 10,
+        "4": 7,
+        "5": 2,
+        "6": 7,
+        "7": 5,
+        "8": 13,
+        "9": 3,
+        "10": 23,
+        "11": 27
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_6854": 37
+        },
+        "1": {
+          "PAT_5533": 75,
+          "EL056": 7,
+          "EL052": 5,
+          "PAT_3066": 3,
+          "EL042": 2,
+          "EL037": 2
+        },
+        "2": {
+          "PAT_1327": 52,
+          "EL038": 29,
+          "PAT_6619": 20,
+          "PAT_6953": 11,
+          "PAT_3780": 7,
+          "PAT_3390": 6,
+          "EL030": 5,
+          "PAT_3975": 4,
+          "PAT_6854": 3,
+          "EL051": 2,
+          "PAT_3066": 2,
+          "PAT_6704": 2
+        },
+        "3": {
+          "EL042": 24,
+          "PAT_6854": 19,
+          "PAT_6619": 16,
+          "EL037": 11,
+          "PAT_3066": 8,
+          "PAT_5533": 7,
+          "EL046": 5,
+          "PAT_5515": 4,
+          "PAT_3780": 2,
+          "PAT_3975": 1
+        },
+        "4": {
+          "PAT_3965": 48,
+          "EL052": 29,
+          "PAT_3975": 23,
+          "PAT_3455": 21,
+          "EL034": 7,
+          "EL056": 1,
+          "PAT_3066": 1
+        },
+        "5": {
+          "PAT_3780": 82,
+          "EL040": 2
+        },
+        "6": {
+          "PAT_6953": 47,
+          "EL045": 40,
+          "EL048": 22,
+          "EL036": 12,
+          "EL040": 9,
+          "EL043": 2,
+          "EL046": 1
+        },
+        "7": {
+          "EL033": 41,
+          "PAT_3390": 30,
+          "EL030": 21,
+          "EL040": 5,
+          "EL046": 1
+        },
+        "8": {
+          "PAT_6704": 17,
+          "PAT_6717": 15,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_5533": 6,
+          "EL045": 5,
+          "PAT_3455": 5,
+          "PAT_6619": 4,
+          "EL040": 4,
+          "PAT_6953": 4,
+          "PAT_1327": 3,
+          "EL038": 1,
+          "EL052": 1
+        },
+        "9": {
+          "EL051": 27,
+          "PAT_6704": 21,
+          "PAT_6717": 14
+        },
+        "10": {
+          "PAT_6717": 51,
+          "EL030": 20,
+          "EL043": 11,
+          "PAT_1327": 11,
+          "EL048": 10,
+          "PAT_5515": 8,
+          "EL056": 7,
+          "EL045": 6,
+          "EL033": 6,
+          "PAT_6953": 6,
+          "PAT_6619": 3,
+          "EL037": 3,
+          "PAT_3965": 3,
+          "EL035": 2,
+          "EL034": 2,
+          "PAT_6854": 2,
+          "EL038": 2,
+          "EL040": 2,
+          "EL046": 2,
+          "PAT_3455": 2,
+          "EL036": 1,
+          "EL042": 1,
+          "PAT_3780": 1
+        },
+        "11": {
+          "EL042": 42,
+          "EL035": 26,
+          "PAT_6717": 22,
+          "EL030": 19,
+          "PAT_5533": 15,
+          "PAT_2868": 12,
+          "EL052": 11,
+          "EL046": 10,
+          "PAT_6953": 8,
+          "PAT_3390": 8,
+          "EL040": 7,
+          "PAT_3965": 6,
+          "PAT_6854": 6,
+          "EL034": 6,
+          "PAT_3066": 5,
+          "EL037": 5,
+          "EL036": 4,
+          "EL048": 3,
+          "EL056": 3,
+          "PAT_3975": 3,
+          "PAT_1327": 2,
+          "EL045": 2,
+          "EL033": 2,
+          "PAT_6619": 2,
+          "EL038": 1,
+          "EL043": 1,
+          "EL051": 1
         }
       },
       "patient_totals": {
@@ -6402,6 +9070,265 @@
       }
     },
     {
+      "id": "hierarchical__concat_bands5s__20261203_164748",
+      "track": "hierarchical/concat_bands5s",
+      "track_label": "Ward \u00b7 5 bands, per-band shape",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164748",
+      "path": "hierarchical/concat_bands5s/runs/20261203_164748",
+      "dir": "runs/hierarchical__concat_bands5s__20261203_164748",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 225,
+        "1": 209,
+        "2": 79,
+        "3": 124,
+        "4": 130,
+        "5": 291,
+        "6": 110,
+        "7": 184
+      },
+      "cluster_patients": {
+        "0": 19,
+        "1": 10,
+        "2": 2,
+        "3": 10,
+        "4": 17,
+        "5": 14,
+        "6": 12,
+        "7": 19
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_3965": 57,
+          "EL052": 45,
+          "PAT_3975": 27,
+          "PAT_3455": 25,
+          "PAT_5533": 16,
+          "EL034": 13,
+          "PAT_6854": 8,
+          "PAT_3066": 7,
+          "EL037": 7,
+          "EL035": 3,
+          "EL030": 3,
+          "EL043": 3,
+          "EL045": 3,
+          "PAT_3390": 2,
+          "EL048": 2,
+          "EL056": 1,
+          "EL046": 1,
+          "EL042": 1,
+          "PAT_6619": 1
+        },
+        "1": {
+          "PAT_3780": 91,
+          "PAT_1327": 51,
+          "EL038": 32,
+          "PAT_6619": 8,
+          "EL042": 7,
+          "PAT_3390": 6,
+          "EL030": 5,
+          "PAT_3975": 4,
+          "PAT_6854": 3,
+          "EL040": 2
+        },
+        "2": {
+          "PAT_5533": 72,
+          "EL056": 7
+        },
+        "3": {
+          "PAT_6854": 51,
+          "PAT_6619": 28,
+          "EL037": 11,
+          "PAT_5533": 10,
+          "PAT_3066": 7,
+          "EL046": 6,
+          "EL056": 5,
+          "EL035": 2,
+          "PAT_3455": 2,
+          "PAT_5515": 2
+        },
+        "4": {
+          "PAT_6717": 65,
+          "PAT_1327": 11,
+          "EL043": 11,
+          "PAT_5515": 10,
+          "EL030": 6,
+          "EL033": 5,
+          "EL048": 3,
+          "EL037": 3,
+          "PAT_6953": 3,
+          "PAT_6619": 3,
+          "EL040": 2,
+          "PAT_6854": 2,
+          "EL045": 2,
+          "EL042": 1,
+          "EL036": 1,
+          "EL034": 1,
+          "PAT_3780": 1
+        },
+        "5": {
+          "PAT_6953": 65,
+          "EL045": 46,
+          "EL033": 42,
+          "PAT_3390": 35,
+          "EL030": 30,
+          "EL048": 29,
+          "EL040": 20,
+          "EL036": 12,
+          "PAT_5533": 4,
+          "PAT_2868": 3,
+          "EL056": 2,
+          "EL038": 1,
+          "EL046": 1,
+          "PAT_6619": 1
+        },
+        "6": {
+          "PAT_6704": 40,
+          "EL042": 18,
+          "PAT_6717": 17,
+          "EL035": 8,
+          "EL043": 7,
+          "EL040": 4,
+          "PAT_1327": 4,
+          "PAT_6619": 4,
+          "PAT_6953": 4,
+          "EL045": 2,
+          "PAT_3455": 1,
+          "EL052": 1
+        },
+        "7": {
+          "EL042": 42,
+          "EL051": 30,
+          "EL035": 23,
+          "EL030": 21,
+          "PAT_6717": 20,
+          "EL046": 11,
+          "PAT_2868": 9,
+          "PAT_3066": 5,
+          "EL036": 4,
+          "PAT_6953": 4,
+          "PAT_6854": 3,
+          "EL056": 3,
+          "EL033": 2,
+          "PAT_1327": 2,
+          "EL034": 1,
+          "EL048": 1,
+          "EL040": 1,
+          "PAT_3390": 1,
+          "PAT_5533": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands5n__20261203_155105",
       "track": "cnmf/concat_bands5n",
       "track_label": "Convex NMF \u00b7 5 bands, noise-normalised",
@@ -7031,6 +9958,273 @@
       }
     },
     {
+      "id": "hierarchical__concat_bands5n__20261203_164752",
+      "track": "hierarchical/concat_bands5n",
+      "track_label": "Ward \u00b7 5 bands, noise-normalised",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164752",
+      "path": "hierarchical/concat_bands5n/runs/20261203_164752",
+      "dir": "runs/hierarchical__concat_bands5n__20261203_164752",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 146,
+        "1": 116,
+        "2": 220,
+        "3": 130,
+        "4": 108,
+        "5": 297,
+        "6": 110,
+        "7": 225
+      },
+      "cluster_patients": {
+        "0": 10,
+        "1": 16,
+        "2": 25,
+        "3": 6,
+        "4": 13,
+        "5": 17,
+        "6": 13,
+        "7": 11
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_3965": 48,
+          "EL052": 32,
+          "PAT_3455": 26,
+          "PAT_3975": 26,
+          "EL034": 7,
+          "EL037": 3,
+          "EL035": 1,
+          "EL043": 1,
+          "EL056": 1,
+          "PAT_3066": 1
+        },
+        "1": {
+          "PAT_6717": 48,
+          "EL043": 11,
+          "PAT_1327": 11,
+          "EL030": 9,
+          "PAT_6953": 9,
+          "EL033": 5,
+          "PAT_5515": 4,
+          "EL037": 3,
+          "PAT_6619": 3,
+          "EL048": 3,
+          "EL034": 2,
+          "EL042": 2,
+          "PAT_6854": 2,
+          "EL045": 2,
+          "EL036": 1,
+          "PAT_3780": 1
+        },
+        "2": {
+          "EL042": 41,
+          "EL035": 26,
+          "PAT_6717": 23,
+          "EL030": 21,
+          "EL051": 16,
+          "EL046": 11,
+          "EL052": 11,
+          "PAT_2868": 9,
+          "PAT_3066": 7,
+          "PAT_6953": 7,
+          "PAT_5515": 6,
+          "PAT_6854": 6,
+          "PAT_3965": 6,
+          "EL034": 6,
+          "EL036": 5,
+          "PAT_3390": 3,
+          "EL056": 3,
+          "PAT_5533": 3,
+          "PAT_1327": 2,
+          "EL037": 2,
+          "EL033": 2,
+          "EL043": 1,
+          "EL040": 1,
+          "EL045": 1,
+          "EL048": 1
+        },
+        "3": {
+          "PAT_5533": 72,
+          "PAT_6854": 45,
+          "EL056": 7,
+          "EL052": 3,
+          "EL037": 2,
+          "PAT_3455": 1
+        },
+        "4": {
+          "PAT_6704": 17,
+          "PAT_6717": 15,
+          "PAT_6953": 15,
+          "EL051": 14,
+          "EL035": 7,
+          "PAT_3390": 7,
+          "EL043": 7,
+          "EL045": 5,
+          "EL048": 5,
+          "PAT_5533": 5,
+          "EL040": 4,
+          "PAT_6619": 4,
+          "PAT_1327": 3
+        },
+        "5": {
+          "EL045": 45,
+          "EL033": 42,
+          "PAT_6953": 41,
+          "EL030": 30,
+          "EL048": 26,
+          "EL040": 24,
+          "PAT_3390": 23,
+          "PAT_6704": 23,
+          "PAT_6717": 16,
+          "EL036": 11,
+          "EL056": 6,
+          "PAT_2868": 3,
+          "EL038": 2,
+          "EL046": 2,
+          "EL043": 1,
+          "PAT_3965": 1,
+          "PAT_6619": 1
+        },
+        "6": {
+          "EL042": 24,
+          "PAT_5533": 23,
+          "PAT_6619": 20,
+          "EL037": 11,
+          "PAT_6854": 11,
+          "EL046": 6,
+          "PAT_3066": 6,
+          "PAT_3965": 2,
+          "EL035": 2,
+          "PAT_5515": 2,
+          "EL056": 1,
+          "PAT_3975": 1,
+          "PAT_3455": 1
+        },
+        "7": {
+          "PAT_3780": 91,
+          "PAT_1327": 52,
+          "EL038": 31,
+          "PAT_6619": 17,
+          "PAT_3390": 11,
+          "PAT_3066": 5,
+          "EL030": 5,
+          "PAT_6953": 4,
+          "PAT_3975": 4,
+          "PAT_6854": 3,
+          "EL042": 2
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands5nu__20261203_155412",
       "track": "cnmf/concat_bands5nu",
       "track_label": "Convex NMF \u00b7 5 bands, noise-normalised, unit length",
@@ -7565,6 +10759,273 @@
           "EL043": 1,
           "EL042": 1,
           "EL033": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands5nu__20261203_164756",
+      "track": "hierarchical/concat_bands5nu",
+      "track_label": "Ward \u00b7 5 bands, noise-normalised, unit length",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164756",
+      "path": "hierarchical/concat_bands5nu/runs/20261203_164756",
+      "dir": "runs/hierarchical__concat_bands5nu__20261203_164756",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 146,
+        "1": 116,
+        "2": 220,
+        "3": 130,
+        "4": 108,
+        "5": 297,
+        "6": 110,
+        "7": 225
+      },
+      "cluster_patients": {
+        "0": 10,
+        "1": 16,
+        "2": 25,
+        "3": 6,
+        "4": 13,
+        "5": 17,
+        "6": 13,
+        "7": 11
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_3965": 48,
+          "EL052": 32,
+          "PAT_3455": 26,
+          "PAT_3975": 26,
+          "EL034": 7,
+          "EL037": 3,
+          "EL035": 1,
+          "EL043": 1,
+          "EL056": 1,
+          "PAT_3066": 1
+        },
+        "1": {
+          "PAT_6717": 48,
+          "EL043": 11,
+          "PAT_1327": 11,
+          "EL030": 9,
+          "PAT_6953": 9,
+          "EL033": 5,
+          "PAT_5515": 4,
+          "EL037": 3,
+          "PAT_6619": 3,
+          "EL048": 3,
+          "EL034": 2,
+          "EL042": 2,
+          "PAT_6854": 2,
+          "EL045": 2,
+          "EL036": 1,
+          "PAT_3780": 1
+        },
+        "2": {
+          "EL042": 41,
+          "EL035": 26,
+          "PAT_6717": 23,
+          "EL030": 21,
+          "EL051": 16,
+          "EL046": 11,
+          "EL052": 11,
+          "PAT_2868": 9,
+          "PAT_3066": 7,
+          "PAT_6953": 7,
+          "PAT_5515": 6,
+          "PAT_6854": 6,
+          "PAT_3965": 6,
+          "EL034": 6,
+          "EL036": 5,
+          "PAT_3390": 3,
+          "EL056": 3,
+          "PAT_5533": 3,
+          "PAT_1327": 2,
+          "EL037": 2,
+          "EL033": 2,
+          "EL043": 1,
+          "EL040": 1,
+          "EL045": 1,
+          "EL048": 1
+        },
+        "3": {
+          "PAT_5533": 72,
+          "PAT_6854": 45,
+          "EL056": 7,
+          "EL052": 3,
+          "EL037": 2,
+          "PAT_3455": 1
+        },
+        "4": {
+          "PAT_6704": 17,
+          "PAT_6717": 15,
+          "PAT_6953": 15,
+          "EL051": 14,
+          "EL035": 7,
+          "PAT_3390": 7,
+          "EL043": 7,
+          "EL045": 5,
+          "EL048": 5,
+          "PAT_5533": 5,
+          "EL040": 4,
+          "PAT_6619": 4,
+          "PAT_1327": 3
+        },
+        "5": {
+          "EL045": 45,
+          "EL033": 42,
+          "PAT_6953": 41,
+          "EL030": 30,
+          "EL048": 26,
+          "EL040": 24,
+          "PAT_3390": 23,
+          "PAT_6704": 23,
+          "PAT_6717": 16,
+          "EL036": 11,
+          "EL056": 6,
+          "PAT_2868": 3,
+          "EL038": 2,
+          "EL046": 2,
+          "EL043": 1,
+          "PAT_3965": 1,
+          "PAT_6619": 1
+        },
+        "6": {
+          "EL042": 24,
+          "PAT_5533": 23,
+          "PAT_6619": 20,
+          "EL037": 11,
+          "PAT_6854": 11,
+          "EL046": 6,
+          "PAT_3066": 6,
+          "PAT_3965": 2,
+          "EL035": 2,
+          "PAT_5515": 2,
+          "EL056": 1,
+          "PAT_3975": 1,
+          "PAT_3455": 1
+        },
+        "7": {
+          "PAT_3780": 91,
+          "PAT_1327": 52,
+          "EL038": 31,
+          "PAT_6619": 17,
+          "PAT_3390": 11,
+          "PAT_3066": 5,
+          "EL030": 5,
+          "PAT_6953": 4,
+          "PAT_3975": 4,
+          "PAT_6854": 3,
+          "EL042": 2
         }
       },
       "patient_totals": {
@@ -8311,6 +11772,324 @@
       }
     },
     {
+      "id": "hierarchical__concat_hfas__20261203_164800",
+      "track": "hierarchical/concat_hfas",
+      "track_label": "Ward \u00b7 HFA only, shape",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164800",
+      "path": "hierarchical/concat_hfas/runs/20261203_164800",
+      "dir": "runs/hierarchical__concat_hfas__20261203_164800",
+      "k": 8,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 144,
+        "1": 41,
+        "2": 72,
+        "3": 179,
+        "4": 98,
+        "5": 181,
+        "6": 151,
+        "7": 486
+      },
+      "cluster_patients": {
+        "0": 21,
+        "1": 16,
+        "2": 15,
+        "3": 23,
+        "4": 16,
+        "5": 24,
+        "6": 21,
+        "7": 26
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "EL052": 41,
+          "PAT_3965": 30,
+          "PAT_3455": 16,
+          "EL034": 12,
+          "EL037": 11,
+          "PAT_5533": 5,
+          "PAT_6854": 4,
+          "PAT_3390": 3,
+          "EL043": 3,
+          "PAT_6717": 3,
+          "PAT_3066": 3,
+          "EL046": 2,
+          "PAT_1327": 2,
+          "PAT_3975": 2,
+          "EL036": 1,
+          "EL030": 1,
+          "EL035": 1,
+          "EL056": 1,
+          "EL051": 1,
+          "EL042": 1,
+          "EL038": 1
+        },
+        "1": {
+          "EL051": 13,
+          "EL046": 4,
+          "EL042": 3,
+          "EL035": 3,
+          "PAT_3066": 3,
+          "EL052": 2,
+          "EL056": 2,
+          "EL036": 2,
+          "PAT_5533": 2,
+          "EL040": 1,
+          "EL034": 1,
+          "EL033": 1,
+          "EL037": 1,
+          "PAT_3965": 1,
+          "PAT_3975": 1,
+          "PAT_6717": 1
+        },
+        "2": {
+          "PAT_6717": 22,
+          "EL030": 10,
+          "EL043": 9,
+          "PAT_5533": 9,
+          "PAT_1327": 7,
+          "EL038": 3,
+          "EL040": 2,
+          "EL042": 2,
+          "EL048": 2,
+          "EL033": 1,
+          "EL034": 1,
+          "EL052": 1,
+          "EL046": 1,
+          "EL045": 1,
+          "PAT_6619": 1
+        },
+        "3": {
+          "PAT_6854": 28,
+          "PAT_6717": 21,
+          "PAT_5533": 17,
+          "PAT_6619": 15,
+          "PAT_5515": 12,
+          "EL030": 11,
+          "EL042": 10,
+          "EL056": 9,
+          "PAT_6953": 8,
+          "PAT_1327": 8,
+          "PAT_3066": 6,
+          "EL037": 6,
+          "EL048": 4,
+          "PAT_3975": 4,
+          "EL045": 4,
+          "PAT_3390": 4,
+          "EL046": 3,
+          "PAT_3780": 3,
+          "PAT_3965": 2,
+          "EL043": 1,
+          "EL038": 1,
+          "EL035": 1,
+          "PAT_3455": 1
+        },
+        "4": {
+          "PAT_5533": 26,
+          "EL035": 17,
+          "PAT_3975": 10,
+          "EL030": 7,
+          "PAT_2868": 6,
+          "EL033": 5,
+          "EL045": 5,
+          "EL042": 4,
+          "PAT_3455": 4,
+          "PAT_6854": 3,
+          "PAT_1327": 3,
+          "PAT_3066": 3,
+          "PAT_3965": 2,
+          "EL051": 1,
+          "EL052": 1,
+          "PAT_6953": 1
+        },
+        "5": {
+          "EL045": 29,
+          "PAT_6953": 28,
+          "EL048": 21,
+          "EL030": 17,
+          "PAT_6619": 12,
+          "PAT_6717": 10,
+          "PAT_6854": 9,
+          "EL040": 8,
+          "PAT_3780": 8,
+          "PAT_5533": 6,
+          "EL056": 5,
+          "EL046": 5,
+          "EL036": 5,
+          "PAT_2868": 4,
+          "EL042": 3,
+          "PAT_3975": 2,
+          "PAT_3066": 2,
+          "EL038": 1,
+          "EL033": 1,
+          "EL037": 1,
+          "PAT_3455": 1,
+          "PAT_3390": 1,
+          "PAT_1327": 1,
+          "PAT_3965": 1
+        },
+        "6": {
+          "EL042": 37,
+          "PAT_6717": 22,
+          "PAT_3965": 18,
+          "PAT_6953": 11,
+          "PAT_6704": 10,
+          "EL035": 9,
+          "EL043": 7,
+          "EL045": 7,
+          "PAT_3455": 6,
+          "EL040": 4,
+          "PAT_6854": 4,
+          "PAT_1327": 3,
+          "EL037": 2,
+          "PAT_6619": 2,
+          "PAT_5533": 2,
+          "PAT_3066": 2,
+          "EL038": 1,
+          "EL052": 1,
+          "EL048": 1,
+          "EL046": 1,
+          "PAT_3780": 1
+        },
+        "7": {
+          "PAT_3780": 80,
+          "PAT_1327": 44,
+          "EL033": 41,
+          "PAT_3390": 36,
+          "PAT_5533": 36,
+          "PAT_6704": 30,
+          "PAT_6953": 28,
+          "EL038": 26,
+          "PAT_6717": 23,
+          "EL030": 19,
+          "PAT_6854": 19,
+          "EL051": 15,
+          "PAT_6619": 15,
+          "EL040": 14,
+          "PAT_3975": 12,
+          "EL042": 9,
+          "EL036": 9,
+          "EL045": 7,
+          "EL048": 7,
+          "EL035": 5,
+          "EL046": 3,
+          "PAT_3965": 3,
+          "PAT_2868": 2,
+          "EL034": 1,
+          "EL043": 1,
+          "EL056": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
       "id": "cnmf__concat_bands15dct__20261203_155922",
       "track": "cnmf/concat_bands15dct",
       "track_label": "Convex NMF \u00b7 15 bands, 2D DCT block",
@@ -8795,6 +12574,279 @@
           "EL033": 1,
           "EL043": 1,
           "PAT_6619": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands15dct__20261203_164804",
+      "track": "hierarchical/concat_bands15dct",
+      "track_label": "Ward \u00b7 15 bands, 2D DCT block",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164804",
+      "path": "hierarchical/concat_bands15dct/runs/20261203_164804",
+      "dir": "runs/hierarchical__concat_bands15dct__20261203_164804",
+      "k": 10,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 110,
+        "1": 37,
+        "2": 142,
+        "3": 82,
+        "4": 123,
+        "5": 114,
+        "6": 57,
+        "7": 146,
+        "8": 294,
+        "9": 247
+      },
+      "cluster_patients": {
+        "0": 3,
+        "1": 4,
+        "2": 19,
+        "3": 7,
+        "4": 6,
+        "5": 10,
+        "6": 8,
+        "7": 19,
+        "8": 16,
+        "9": 15
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_5533": 68,
+          "PAT_6854": 39,
+          "PAT_3066": 3
+        },
+        "1": {
+          "PAT_1327": 23,
+          "PAT_3780": 7,
+          "PAT_3975": 4,
+          "PAT_6854": 3
+        },
+        "2": {
+          "PAT_3975": 26,
+          "PAT_6619": 19,
+          "EL037": 17,
+          "PAT_6854": 14,
+          "EL056": 14,
+          "PAT_5515": 12,
+          "PAT_1327": 9,
+          "EL042": 4,
+          "PAT_5533": 3,
+          "EL043": 3,
+          "EL046": 3,
+          "PAT_6953": 3,
+          "PAT_3455": 3,
+          "EL045": 3,
+          "EL034": 2,
+          "PAT_3066": 2,
+          "EL035": 2,
+          "PAT_3965": 2,
+          "EL036": 1
+        },
+        "3": {
+          "PAT_6717": 49,
+          "EL030": 19,
+          "EL043": 8,
+          "EL048": 3,
+          "EL037": 1,
+          "EL046": 1,
+          "PAT_1327": 1
+        },
+        "4": {
+          "PAT_3780": 71,
+          "EL038": 29,
+          "PAT_5533": 8,
+          "EL033": 5,
+          "PAT_3390": 5,
+          "EL052": 5
+        },
+        "5": {
+          "PAT_3965": 49,
+          "EL052": 27,
+          "PAT_3455": 19,
+          "EL034": 7,
+          "EL037": 3,
+          "PAT_3066": 3,
+          "EL043": 2,
+          "EL046": 2,
+          "EL056": 1,
+          "PAT_3975": 1
+        },
+        "6": {
+          "EL042": 24,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_3066": 6,
+          "PAT_3455": 6,
+          "PAT_6854": 4,
+          "EL033": 1,
+          "EL052": 1
+        },
+        "7": {
+          "EL042": 41,
+          "EL035": 26,
+          "EL030": 21,
+          "EL052": 13,
+          "EL034": 6,
+          "PAT_6854": 6,
+          "PAT_3965": 6,
+          "PAT_6717": 5,
+          "PAT_6953": 4,
+          "PAT_3066": 3,
+          "EL051": 3,
+          "PAT_3390": 3,
+          "PAT_1327": 2,
+          "EL036": 2,
+          "EL033": 1,
+          "EL043": 1,
+          "EL046": 1,
+          "EL040": 1,
+          "PAT_5533": 1
+        },
+        "8": {
+          "EL045": 45,
+          "EL033": 42,
+          "EL048": 32,
+          "PAT_3390": 29,
+          "EL030": 25,
+          "PAT_1327": 24,
+          "EL040": 22,
+          "PAT_6953": 21,
+          "PAT_6717": 16,
+          "EL036": 12,
+          "PAT_3780": 11,
+          "EL038": 4,
+          "PAT_5533": 4,
+          "EL056": 3,
+          "PAT_3066": 2,
+          "PAT_6619": 2
+        },
+        "9": {
+          "PAT_6953": 48,
+          "PAT_6704": 40,
+          "PAT_6717": 32,
+          "EL051": 27,
+          "PAT_6619": 24,
+          "PAT_5533": 19,
+          "EL046": 12,
+          "PAT_2868": 12,
+          "PAT_1327": 9,
+          "PAT_3390": 7,
+          "EL040": 6,
+          "EL045": 5,
+          "PAT_3780": 3,
+          "EL036": 2,
+          "PAT_6854": 1
         }
       },
       "patient_totals": {
@@ -9377,6 +13429,286 @@
           "EL037": 2,
           "EL052": 1,
           "PAT_1327": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands15grad__20261203_164808",
+      "track": "hierarchical/concat_bands15grad",
+      "track_label": "Ward \u00b7 15 bands, smoothed map + gradients",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164808",
+      "path": "hierarchical/concat_bands15grad/runs/20261203_164808",
+      "dir": "runs/hierarchical__concat_bands15grad__20261203_164808",
+      "k": 10,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 115,
+        "1": 178,
+        "2": 131,
+        "3": 128,
+        "4": 270,
+        "5": 121,
+        "6": 151,
+        "7": 118,
+        "8": 33,
+        "9": 107
+      },
+      "cluster_patients": {
+        "0": 8,
+        "1": 20,
+        "2": 7,
+        "3": 13,
+        "4": 12,
+        "5": 14,
+        "6": 6,
+        "7": 14,
+        "8": 4,
+        "9": 16
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "PAT_3965": 53,
+          "EL052": 27,
+          "PAT_3455": 20,
+          "EL034": 7,
+          "EL037": 3,
+          "EL043": 3,
+          "EL046": 1,
+          "EL056": 1
+        },
+        "1": {
+          "EL042": 47,
+          "EL035": 26,
+          "EL030": 21,
+          "EL052": 13,
+          "PAT_6717": 12,
+          "EL046": 10,
+          "PAT_2868": 9,
+          "EL034": 6,
+          "PAT_6854": 6,
+          "PAT_3066": 6,
+          "EL036": 4,
+          "PAT_6953": 3,
+          "PAT_3390": 3,
+          "PAT_3975": 3,
+          "EL033": 2,
+          "PAT_1327": 2,
+          "PAT_5533": 2,
+          "EL040": 1,
+          "EL051": 1,
+          "PAT_3965": 1
+        },
+        "2": {
+          "PAT_5533": 75,
+          "PAT_6854": 37,
+          "EL056": 7,
+          "EL052": 5,
+          "PAT_3066": 3,
+          "EL037": 2,
+          "PAT_1327": 2
+        },
+        "3": {
+          "PAT_6704": 31,
+          "EL051": 27,
+          "PAT_6717": 25,
+          "EL035": 8,
+          "EL043": 7,
+          "PAT_3455": 5,
+          "EL045": 5,
+          "EL037": 4,
+          "EL040": 4,
+          "PAT_6953": 4,
+          "PAT_6619": 4,
+          "PAT_1327": 3,
+          "EL038": 1
+        },
+        "4": {
+          "PAT_6953": 50,
+          "EL045": 43,
+          "EL033": 42,
+          "PAT_3390": 30,
+          "EL048": 29,
+          "EL030": 21,
+          "EL040": 20,
+          "PAT_6717": 14,
+          "EL036": 12,
+          "EL046": 4,
+          "EL037": 3,
+          "PAT_5515": 2
+        },
+        "5": {
+          "PAT_6717": 51,
+          "EL030": 18,
+          "EL043": 11,
+          "PAT_1327": 9,
+          "PAT_5515": 7,
+          "EL048": 6,
+          "PAT_6953": 6,
+          "PAT_6619": 3,
+          "EL045": 3,
+          "EL040": 2,
+          "EL046": 2,
+          "EL036": 1,
+          "EL037": 1,
+          "PAT_3780": 1
+        },
+        "6": {
+          "PAT_3780": 83,
+          "EL038": 30,
+          "PAT_1327": 24,
+          "EL030": 5,
+          "EL033": 5,
+          "PAT_3390": 4
+        },
+        "7": {
+          "PAT_1327": 28,
+          "PAT_6619": 20,
+          "PAT_6854": 13,
+          "PAT_6953": 13,
+          "PAT_6704": 9,
+          "PAT_3390": 7,
+          "PAT_3780": 7,
+          "PAT_5533": 6,
+          "PAT_3975": 5,
+          "PAT_2868": 3,
+          "PAT_3066": 2,
+          "EL051": 2,
+          "EL040": 2,
+          "PAT_3965": 1
+        },
+        "8": {
+          "EL042": 22,
+          "PAT_3066": 6,
+          "PAT_6854": 4,
+          "EL052": 1
+        },
+        "9": {
+          "PAT_3975": 23,
+          "PAT_5533": 20,
+          "PAT_6619": 18,
+          "EL056": 10,
+          "EL037": 8,
+          "PAT_6854": 7,
+          "PAT_5515": 3,
+          "PAT_3455": 3,
+          "PAT_3066": 2,
+          "EL046": 2,
+          "EL045": 2,
+          "EL038": 2,
+          "EL034": 2,
+          "EL035": 2,
+          "PAT_3965": 2,
+          "PAT_3780": 1
         }
       },
       "patient_totals": {
@@ -10078,6 +14410,348 @@
           "PAT_5515": 1,
           "PAT_3455": 1,
           "PAT_6704": 1
+        }
+      },
+      "patient_totals": {
+        "PAT_5533": 103,
+        "PAT_6717": 102,
+        "PAT_3780": 92,
+        "PAT_6953": 76,
+        "EL042": 69,
+        "PAT_1327": 68,
+        "PAT_6854": 67,
+        "EL030": 65,
+        "PAT_3965": 57,
+        "EL045": 53,
+        "EL033": 49,
+        "EL052": 46,
+        "PAT_6619": 45,
+        "PAT_3390": 44,
+        "PAT_6704": 40,
+        "EL035": 36,
+        "EL048": 35,
+        "EL038": 33,
+        "PAT_3975": 31,
+        "EL051": 30,
+        "EL040": 29,
+        "PAT_3455": 28,
+        "EL037": 21,
+        "EL043": 21,
+        "PAT_3066": 19,
+        "EL046": 19,
+        "EL056": 18,
+        "EL036": 17,
+        "EL034": 15,
+        "PAT_2868": 12,
+        "PAT_5515": 12
+      },
+      "counts": {
+        "6": {
+          "lh": {
+            "file": "clusters_r6_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r6_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "10": {
+          "lh": {
+            "file": "clusters_r10_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r10_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        },
+        "15": {
+          "lh": {
+            "file": "clusters_r15_lh_u8.bin",
+            "dtype": "uint8"
+          },
+          "rh": {
+            "file": "clusters_r15_rh_u8.bin",
+            "dtype": "uint8"
+          }
+        }
+      },
+      "figures": {
+        "per_cluster": {},
+        "overview": []
+      },
+      "sweep": {
+        "ks": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": "labels_by_k.json",
+        "stats": "sweep_stats.json",
+        "typicality": "typicality_by_k.bin",
+        "typicality_rows": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "published"
+        ],
+        "typicality_scale": 200,
+        "rows": "rows.bin"
+      }
+    },
+    {
+      "id": "hierarchical__concat_bands15mom__20261203_164816",
+      "track": "hierarchical/concat_bands15mom",
+      "track_label": "Ward \u00b7 15 bands, moments per phase and sign",
+      "cohort": "1352-electrode gated concat cohort",
+      "cohort_id": "cohort1_n31",
+      "run": "20261203_164816",
+      "path": "hierarchical/concat_bands15mom/runs/20261203_164816",
+      "dir": "runs/hierarchical__concat_bands15mom__20261203_164816",
+      "k": 12,
+      "clusters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "n_electrodes": 1352,
+      "n_contacts_with_cluster": 1232,
+      "n_samples_with_cluster": 1232,
+      "unit": "electrode",
+      "n_electrodes_multilabel": 0,
+      "n_patients_run": 31,
+      "cluster_sizes": {
+        "0": 104,
+        "1": 87,
+        "2": 27,
+        "3": 195,
+        "4": 194,
+        "5": 173,
+        "6": 198,
+        "7": 58,
+        "8": 63,
+        "9": 76,
+        "10": 40,
+        "11": 137
+      },
+      "cluster_patients": {
+        "0": 18,
+        "1": 20,
+        "2": 5,
+        "3": 27,
+        "4": 21,
+        "5": 17,
+        "6": 17,
+        "7": 5,
+        "8": 8,
+        "9": 8,
+        "10": 6,
+        "11": 14
+      },
+      "cluster_patient_counts": {
+        "0": {
+          "EL042": 27,
+          "PAT_6717": 23,
+          "PAT_6619": 11,
+          "EL035": 8,
+          "PAT_6953": 7,
+          "EL048": 4,
+          "EL043": 3,
+          "EL034": 3,
+          "EL045": 3,
+          "EL036": 3,
+          "PAT_5515": 3,
+          "EL033": 2,
+          "PAT_3780": 2,
+          "EL038": 1,
+          "EL046": 1,
+          "PAT_1327": 1,
+          "EL051": 1,
+          "PAT_5533": 1
+        },
+        "1": {
+          "EL030": 15,
+          "PAT_6717": 15,
+          "PAT_2868": 7,
+          "PAT_3965": 7,
+          "PAT_3975": 6,
+          "PAT_6953": 6,
+          "EL052": 5,
+          "EL043": 4,
+          "EL042": 4,
+          "PAT_6854": 3,
+          "EL056": 3,
+          "EL034": 2,
+          "PAT_3066": 2,
+          "EL035": 2,
+          "EL033": 1,
+          "EL040": 1,
+          "EL048": 1,
+          "EL036": 1,
+          "PAT_3455": 1,
+          "PAT_6619": 1
+        },
+        "2": {
+          "PAT_6717": 22,
+          "PAT_6854": 2,
+          "EL037": 1,
+          "PAT_5515": 1,
+          "EL046": 1
+        },
+        "3": {
+          "EL042": 20,
+          "EL035": 16,
+          "PAT_5533": 15,
+          "PAT_3975": 15,
+          "EL051": 14,
+          "EL046": 12,
+          "EL030": 11,
+          "EL037": 10,
+          "PAT_3780": 9,
+          "EL043": 9,
+          "PAT_1327": 8,
+          "EL056": 7,
+          "EL052": 6,
+          "PAT_6854": 5,
+          "PAT_3066": 5,
+          "PAT_6717": 5,
+          "PAT_6619": 4,
+          "PAT_5515": 4,
+          "EL038": 3,
+          "PAT_6953": 3,
+          "PAT_3390": 3,
+          "EL040": 2,
+          "EL034": 2,
+          "PAT_2868": 2,
+          "EL048": 2,
+          "PAT_3965": 2,
+          "EL036": 1
+        },
+        "4": {
+          "PAT_6704": 37,
+          "PAT_6717": 25,
+          "PAT_3780": 21,
+          "EL051": 15,
+          "EL048": 11,
+          "EL045": 11,
+          "PAT_1327": 9,
+          "EL035": 8,
+          "EL040": 8,
+          "PAT_6619": 8,
+          "PAT_5533": 7,
+          "PAT_3390": 7,
+          "EL036": 6,
+          "PAT_6953": 6,
+          "PAT_6854": 5,
+          "PAT_2868": 3,
+          "EL037": 2,
+          "EL038": 2,
+          "PAT_3066": 1,
+          "EL046": 1,
+          "EL052": 1
+        },
+        "5": {
+          "EL033": 41,
+          "EL030": 28,
+          "PAT_3390": 28,
+          "PAT_6953": 23,
+          "EL040": 14,
+          "EL045": 9,
+          "PAT_6717": 8,
+          "EL036": 6,
+          "PAT_1327": 4,
+          "PAT_3780": 3,
+          "PAT_6704": 2,
+          "PAT_6619": 2,
+          "EL038": 1,
+          "EL048": 1,
+          "EL046": 1,
+          "EL043": 1,
+          "PAT_5533": 1
+        },
+        "6": {
+          "PAT_1327": 45,
+          "PAT_3780": 41,
+          "EL038": 26,
+          "PAT_6953": 20,
+          "PAT_6619": 14,
+          "PAT_3975": 9,
+          "PAT_5533": 9,
+          "EL042": 6,
+          "EL030": 5,
+          "PAT_6854": 5,
+          "PAT_3066": 5,
+          "PAT_3390": 4,
+          "EL056": 2,
+          "EL043": 2,
+          "PAT_5515": 2,
+          "PAT_6717": 2,
+          "PAT_6704": 1
+        },
+        "7": {
+          "EL045": 30,
+          "PAT_6953": 11,
+          "PAT_3780": 9,
+          "EL030": 4,
+          "EL040": 4
+        },
+        "8": {
+          "PAT_3455": 25,
+          "EL048": 16,
+          "PAT_3965": 14,
+          "EL034": 2,
+          "EL037": 2,
+          "EL043": 2,
+          "EL046": 1,
+          "PAT_3066": 1
+        },
+        "9": {
+          "PAT_3965": 32,
+          "EL052": 31,
+          "EL034": 6,
+          "PAT_3390": 2,
+          "PAT_6717": 2,
+          "EL037": 1,
+          "EL056": 1,
+          "PAT_3975": 1
+        },
+        "10": {
+          "EL042": 12,
+          "PAT_6854": 12,
+          "PAT_5533": 5,
+          "PAT_3066": 5,
+          "PAT_6619": 5,
+          "EL030": 1
+        },
+        "11": {
+          "PAT_5533": 65,
+          "PAT_6854": 35,
+          "PAT_3780": 7,
+          "EL056": 5,
+          "EL033": 5,
+          "EL037": 5,
+          "EL052": 3,
+          "PAT_5515": 2,
+          "EL035": 2,
+          "EL046": 2,
+          "PAT_3965": 2,
+          "PAT_3455": 2,
+          "EL030": 1,
+          "PAT_1327": 1
         }
       },
       "patient_totals": {
