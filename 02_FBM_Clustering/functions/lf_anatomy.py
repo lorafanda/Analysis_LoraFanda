@@ -740,3 +740,55 @@ def dk_region_of(tokens) -> Optional[str]:
             if weight > best[m.group(1)][1]:
                 best[m.group(1)] = (m.group(3), weight)
     return best["ctx"][0] or best["wm"][0]
+
+# ---- Lora's 14 ROIs: her grouping of the Desikan-Killiany labels (2026-12-08) ---------------------------------
+# Shared by member_measures/19_region_bars.py --rois (the ROI bars), make_roi_fill.py (the cluster visualizer's ROI
+# balloons and the exploded view's ellipsoids) and the ROI figure. The hippocampus and amygdala are aseg structures,
+# not aparc labels; they belong to "medial temporal" (Lora, 2026-12-08). ROI_ORDER = her table's order = the ids.
+ROI_ORDER = ["superior temporal", "middle temporal", "inferior temporal", "medial temporal", "inferior frontal",
+             "middle frontal", "superior frontal", "orbitofrontal", "insula", "cingulate", "central",
+             "superior parietal", "inferior parietal", "occipital"]
+ROI_LABELS = {
+    "superior temporal": ["bankssts", "superiortemporal", "transversetemporal"],
+    "middle temporal": ["middletemporal", "temporalpole"],
+    "inferior temporal": ["inferiortemporal", "fusiform"],
+    "medial temporal": ["entorhinal", "parahippocampal"],
+    "inferior frontal": ["parsopercularis", "parsorbitalis", "parstriangularis"],
+    "middle frontal": ["caudalmiddlefrontal", "rostralmiddlefrontal"],
+    "superior frontal": ["superiorfrontal"],
+    "orbitofrontal": ["lateralorbitofrontal", "medialorbitofrontal", "frontalpole"],
+    "insula": ["insula"],
+    "cingulate": ["caudalanteriorcingulate", "isthmuscingulate", "posteriorcingulate", "rostralanteriorcingulate"],
+    "central": ["paracentral", "postcentral", "precentral"],
+    "superior parietal": ["precuneus", "superiorparietal"],
+    "inferior parietal": ["inferiorparietal", "supramarginal"],
+    "occipital": ["cuneus", "lateraloccipital", "lingual", "pericalcarine"],
+}
+ROI_ASEG = {"medial temporal": ["Hippocampus", "Amygdala"]}           # aseg structures of a ROI (FreeSurfer names)
+ROI_OF_DK = {dk: roi for roi, dks in ROI_LABELS.items() for dk in dks}
+ROI_COLOURS = {"superior temporal": [44, 160, 44], "middle temporal": [152, 223, 138],       # the region figure's
+               "inferior temporal": [23, 190, 207], "medial temporal": [227, 119, 194],       # colours, RGB 0-255
+               "inferior frontal": [214, 39, 40], "middle frontal": [31, 119, 180],
+               "superior frontal": [148, 103, 189], "orbitofrontal": [174, 199, 232], "insula": [140, 86, 75],
+               "cingulate": [255, 187, 120], "central": [255, 127, 14], "superior parietal": [127, 127, 127],
+               "inferior parietal": [188, 189, 34], "occipital": [255, 152, 150]}
+assert set(ROI_OF_DK) == set(DK_ORDER), "the ROI table must cover the 34 DK regions once"
+
+
+def roi_of(tokens) -> Optional[str]:
+    """The ROI of a contact from its electrodes.tsv tokens (Lora's grouping, 2026-12-08): dk_region_of's cortical
+    label or white-matter parcel, mapped to its ROI. With neither, the token with the largest weight if it is a
+    hippocampus or amygdala label ('Left-Hippocampus 1.00' -> 'medial temporal'). None otherwise."""
+    import re
+    dk = dk_region_of(tokens)
+    if dk:
+        return ROI_OF_DK.get(dk)
+    words = str(tokens).split()
+    top, best = None, -1.0
+    for i, word in enumerate(words):
+        if re.match(r"^[0-9.]+$", word) or i + 1 >= len(words) or not re.match(r"^[0-9.]+$", words[i + 1]):
+            continue
+        if float(words[i + 1]) > best:
+            top, best = word, float(words[i + 1])
+    m = re.match(r"(Left|Right)-(Hippocampus|Amygdala)$", str(top))
+    return next((roi for roi, structs in ROI_ASEG.items() if m and m.group(2) in structs), None)

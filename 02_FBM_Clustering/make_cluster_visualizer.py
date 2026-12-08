@@ -3920,7 +3920,159 @@ function figureOrder(runId, k, ids) {""", "centroid panel js")
     left = re.findall(r"\b(covShots|covSpin|densSpin|covStats|covMax)\b", s)
     if left:
         raise SystemExit(f"coverage report variables still referenced: {sorted(set(left))}")
+    s, n_roi = add_roi_blocks(s)          # the ROI balloons (2026-12-08)
+    n_patch += n_roi
     return s, n_patch
+
+
+# ── ROI BALLOONS (2026-12-08, Lora: "shapes that hover in the air like balloons but have higher transparency as
+# you go away from the center"; the shape = the ROI's own surface patch; "build the balloons on the live
+# three-view page"). The blocks below go into every visualizer page (the cohort pages are this page with another
+# bundle, patched the same way); add_roi_blocks() places them. Data: outputs/250_recon/fsaverage/activity_viz/
+# rois.json + roi_fill_{lh,rh}_u8.bin + roi_layer_{lh,rh}_u8.bin, written by make_roi_fill.py from
+# functions/lf_anatomy.ROI_LABELS (her 14 ROIs, the grouping of the Desikan-Killiany labels).
+ROI_CSS = r"""  /* the ROI balloons' chips (2026-12-08) */
+  #ui2 .roichips { display:grid; grid-template-columns:repeat(2, 1fr); gap:3px; margin-top:4px; }
+  #ui2 .roichips button { display:flex; align-items:center; gap:6px; padding:3px 6px; font:inherit; font-size:11px;
+    text-align:left; background:#15161b; color:var(--muted); border:1px solid #2a2d35; border-radius:6px; cursor:pointer; }
+  #ui2 .roichips button .sw { width:10px; height:10px; border-radius:3px; flex:none; }
+  #ui2 .roichips button.off { opacity:.38; }
+"""
+ROI_HTML = r"""    <div class="u2g" id="u2roiwrap"><div class="u2t">ROI balloons <span class="u2sub">key b</span></div>
+      <div class="segs"><button type="button" id="u2roiBtn" title="the 14 ROIs as translucent patches lifted off the cortex, strongest at each ROI's centre (key b)">ROIs</button></div>
+      <div class="roichips" id="u2roichips"></div>
+      <div class="cohort" id="u2roinote">off; the 14 ROIs of the region figure, lifted off the cortex (key b)</div>
+    </div>
+"""
+ROI_JS = r"""// ── ROI BALLOONS (2026-12-08, Lora: "shapes that hover in the air like balloons but have higher transparency
+// as you go away from the center"; the shape = the ROI's own surface patch). Her 14 ROIs - the grouping of the
+// Desikan-Killiany labels in functions/lf_anatomy.ROI_LABELS, written per fsaverage vertex by make_roi_fill.py -
+// as translucent patches lifted ROI_LIFT mm off the cortex. The fade: each vertex carries its ring (0 inner, 1
+// middle, 2 outer, by Mahalanobis distance from its ROI's centre) and the three rings are three meshes per
+// hemisphere at falling opacity, since Niivue's alpha is per mesh. The lateral views show one hemisphere's
+// patches, the top view both, as the contacts; the single view both. The contacts are re-added after the
+// patches, so they stay on top. Key b.
+const ROI = { on:false, data:null, off:new Set(), meshes:{ lh:[], rh:[] } };
+const ROI_LIFT = 1.5, ROI_ALPHA = [0.55, 0.32, 0.14];
+async function roiLoad() {
+  if (ROI.data) return true;
+  try {
+    const u8 = async u => new Uint8Array(await (await fetch(u, { cache: "no-store" })).arrayBuffer());
+    const rois = await (await fetch(FSAVG + "activity_viz/rois.json", { cache: "no-store" })).json();
+    const fill = {}, layer = {};
+    for (const h of ["lh", "rh"]) {
+      fill[h] = await u8(FSAVG + `activity_viz/roi_fill_${h}_u8.bin`);
+      layer[h] = await u8(FSAVG + `activity_viz/roi_layer_${h}_u8.bin`);
+    }
+    ROI.data = { rois: Object.values(rois.regions).sort((a, b) => a.id - b.id), fill, layer };
+    return true;
+  } catch (e) { console.error("ROI balloons:", e); return false; }
+}
+function roiDrop() {
+  for (const h of ["lh", "rh"]) {
+    for (const m of ROI.meshes[h]) if (nv.meshes.includes(m)) { try { nv.removeMesh(m); } catch (e) {} }
+    ROI.meshes[h] = [];
+  }
+}
+// one hemisphere's three rings as three meshes. A triangle is in a ROI when its three vertices are, and in the
+// ring of its outermost vertex, so the rings tile the patch without gaps; vertices are shared within a ring.
+function roiBuild(h) {
+  const hm = hemis[h] && hemis[h].mesh;
+  if (!hm || !ROI.data) return [];
+  const pts = hm.pts, tris = hm.tris, fill = ROI.data.fill[h], layer = ROI.data.layer[h], n = pts.length / 3;
+  if (fill.length !== n) { console.warn(`ROI balloons: ${fill.length} ids for ${n} vertices`); return []; }
+  const col = {};
+  for (const r of ROI.data.rois) if (!ROI.off.has(r.id)) col[r.id] = r.colour;
+  let cx = 0, cy = 0, cz = 0;                 // lifted away from the hemisphere's centroid, as region_overlays.js does
+  for (let k = 0; k < pts.length; k += 3) { cx += pts[k]; cy += pts[k + 1]; cz += pts[k + 2]; }
+  cx /= n; cy /= n; cz /= n;
+  const sets = ROI_ALPHA.map(() => ({ p: [], t: [], c: [], at: new Int32Array(n).fill(-1) }));
+  for (let t = 0; t < tris.length; t += 3) {
+    const a = tris[t], b = tris[t + 1], c = tris[t + 2], id = fill[a];
+    if (!id || fill[b] !== id || fill[c] !== id || !col[id]) continue;
+    const S = sets[Math.max(layer[a], layer[b], layer[c])], rgb = col[id];
+    for (const i of [a, b, c]) {
+      if (S.at[i] < 0) {
+        const o = i * 3, x = pts[o], y = pts[o + 1], z = pts[o + 2];
+        const dx = x - cx, dy = y - cy, dz = z - cz, s = ROI_LIFT / (Math.hypot(dx, dy, dz) || 1);
+        S.at[i] = S.p.length / 3;
+        S.p.push(x + dx * s, y + dy * s, z + dz * s); S.c.push(rgb[0], rgb[1], rgb[2], 255);
+      }
+      S.t.push(S.at[i]);
+    }
+  }
+  const out = [];
+  sets.forEach((S, k) => {
+    if (S.p.length) out.push(new NVMesh(new Float32Array(S.p), new Uint32Array(S.t), `roi_${h}_${k}`,
+                                        new Uint8Array(S.c), ROI_ALPHA[k], true, nv.gl));
+  });
+  return out;
+}
+function roiApply() {
+  roiDrop();
+  if (ROI.on && ROI.data)
+    for (const h of ["lh", "rh"]) { ROI.meshes[h] = roiBuild(h); for (const m of ROI.meshes[h]) nv.addMesh(m); }
+  const bt = $("u2roiBtn"); if (bt) bt.classList.toggle("on", ROI.on);
+  roiChips();
+  try { updateElectrodes(); } catch (e) { try { nv.drawScene(); } catch (e2) {} }   // the contacts back on top
+}
+function roiChips() {
+  const box = $("u2roichips"), note = $("u2roinote");
+  if (!box || !ROI.data) return;
+  box.innerHTML = ROI.data.rois.map(r =>
+    `<button type="button" data-roi="${r.id}" class="${ROI.off.has(r.id) ? "off" : ""}" title="click: this ROI on or off">` +
+    `<span class="sw" style="background:${u2CSS(r.colour)}"></span>${r.id} ${u2esc(r.name)}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const id = Number(b.dataset.roi);
+    if (ROI.off.has(id)) ROI.off.delete(id); else ROI.off.add(id);
+    if (ROI.on) roiApply(); else roiToggle();
+  });
+  if (note) note.textContent = ROI.on
+    ? `${ROI.data.rois.length - ROI.off.size} of ${ROI.data.rois.length} ROIs drawn: three rings per ROI, strongest at its centre; the lateral views show their own side`
+    : "off; the 14 ROIs of the region figure, lifted off the cortex (key b)";
+}
+async function roiToggle() {
+  if (!ROI.on && !(await roiLoad())) return;
+  ROI.on = !ROI.on;
+  roiApply();
+}
+// a surface swap (pial / inflated, glass) empties the scene: the patches go back onto the new meshes
+const roiLoadSurface = loadSurface;
+loadSurface = async function (...args) { const r = await roiLoadSurface(...args); if (ROI.on) roiApply(); return r; };
+
+"""
+ROI_WIRE = r"""  const roiBtn = $("u2roiBtn"); if (roiBtn) roiBtn.onclick = roiToggle;   // the ROI balloons (2026-12-08)
+  roiLoad().then(ok => { if (ok) roiChips(); });                            // the chips, once the table is fetched
+"""
+ROI_KEY = r"""  } else if (e.key === "b") {
+    roiToggle();
+"""
+ROI_VIEW = r"""    for (const h of ["lh", "rh"]) for (const m of ROI.meshes[h]) m.visible = (v.hemi === "both" || h === v.hemi);   // the ROI balloons follow the side
+"""
+ROI_CLOSE = r"""  for (const h of ["lh", "rh"]) for (const m of ROI.meshes[h]) m.visible = true;
+"""
+ROI_ANCHORS = [   # (anchor, block, where): the block goes before or after the anchor, which must occur once
+    ("  #u2views { position:fixed;", ROI_CSS, "before"),
+    ('    <div class="u2g" id="u2btns"></div>`;', ROI_HTML, "before"),
+    ("// ── THE TOUR (2026-12-03", ROI_JS, "before"),
+    ("  u2vBuild();                                 // the three live views' canvases\n", ROI_WIRE, "after"),
+    ('  } else if (e.key === "r") {', ROI_KEY, "before"),
+    ("    for (const [h, ms] of Object.entries(U2V.meshes)) for (const m of ms) m.visible = (h === v.hemi);\n", ROI_VIEW, "after"),
+    ('  for (const h of ["lh", "rh"]) { const m = hemis[h] && hemis[h].mesh; if (m) m.visible = true; }\n', ROI_CLOSE, "after"),
+]
+
+
+def add_roi_blocks(s: str):
+    """The ROI balloon blocks into a visualizer page (this one or a cohort page); returns (html, n_patches)."""
+    nl = "\r\n" if "\r\n" in s else "\n"
+    assert "const ROI = {" not in s, "the ROI blocks are already in this page"
+    for anchor, block, where in ROI_ANCHORS:
+        a, b = anchor.replace("\n", nl), block.replace("\n", nl)
+        c = s.count(a)
+        if c != 1:
+            raise SystemExit(f"ROI anchor matches {c} times, not once:\n{anchor[:100]}")
+        s = s.replace(a, b + a if where == "before" else a + b)
+    return s, len(ROI_ANCHORS)
 
 
 def main() -> int:
