@@ -63,14 +63,14 @@
           "lh": {
             "file": "coverage_cohort1_n31_r6_lh_u8.bin",
             "dtype": "uint8",
-            "pct_vertices_sampled": 53.9,
+            "pct_vertices_sampled": 53.8,
             "max_patients_at_a_vertex": 23,
             "max_contacts_at_a_vertex": 77
           },
           "rh": {
             "file": "coverage_cohort1_n31_r6_rh_u8.bin",
             "dtype": "uint8",
-            "pct_vertices_sampled": 62.1,
+            "pct_vertices_sampled": 62.2,
             "max_patients_at_a_vertex": 22,
             "max_contacts_at_a_vertex": 73
           }
@@ -79,14 +79,14 @@
           "lh": {
             "file": "coverage_cohort1_n31_r10_lh_u8.bin",
             "dtype": "uint8",
-            "pct_vertices_sampled": 74.5,
+            "pct_vertices_sampled": 74.2,
             "max_patients_at_a_vertex": 25,
             "max_contacts_at_a_vertex": 157
           },
           "rh": {
             "file": "coverage_cohort1_n31_r10_rh_u8.bin",
             "dtype": "uint8",
-            "pct_vertices_sampled": 79.3,
+            "pct_vertices_sampled": 79.2,
             "max_patients_at_a_vertex": 24,
             "max_contacts_at_a_vertex": 194
           }
@@ -95,14 +95,14 @@
           "lh": {
             "file": "coverage_cohort1_n31_r15_lh_u8.bin",
             "dtype": "uint8",
-            "pct_vertices_sampled": 89.1,
+            "pct_vertices_sampled": 88.7,
             "max_patients_at_a_vertex": 25,
             "max_contacts_at_a_vertex": 253
           },
           "rh": {
             "file": "coverage_cohort1_n31_r15_rh_u16.bin",
             "dtype": "uint16",
-            "pct_vertices_sampled": 89.7,
+            "pct_vertices_sampled": 89.6,
             "max_patients_at_a_vertex": 24,
             "max_contacts_at_a_vertex": 351
           }
@@ -119,7 +119,7 @@
           "nbr_r6_lh_idx.p00.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 1063154
+        "nnz": 1069385
       },
       "rh": {
         "off": "nbr_r6_rh_off.bin",
@@ -127,7 +127,7 @@
           "nbr_r6_rh_idx.p00.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 1113623
+        "nnz": 1114694
       }
     },
     "10": {
@@ -138,7 +138,7 @@
           "nbr_r10_lh_idx.p01.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 3298024
+        "nnz": 3311997
       },
       "rh": {
         "off": "nbr_r10_rh_off.bin",
@@ -147,7 +147,7 @@
           "nbr_r10_rh_idx.p01.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 3358921
+        "nnz": 3361225
       }
     },
     "15": {
@@ -161,7 +161,7 @@
           "nbr_r15_lh_idx.p04.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 9212325
+        "nnz": 9232750
       },
       "rh": {
         "off": "nbr_r15_rh_off.bin",
@@ -173,7 +173,7 @@
           "nbr_r15_rh_idx.p04.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 9254906
+        "nnz": 9258159
       }
     }
   },
@@ -205,8 +205,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -532,8 +532,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -878,8 +878,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -1190,8 +1190,8 @@
         8
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -1523,8 +1523,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -1832,8 +1832,8 @@
         8
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -2165,8 +2165,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -2481,8 +2481,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -2810,8 +2810,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -3106,8 +3106,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -3415,8 +3415,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -3719,8 +3719,8 @@
         8
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -4044,8 +4044,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -4336,8 +4336,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -4644,8 +4644,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -4942,8 +4942,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -5251,8 +5251,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -5549,8 +5549,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -5858,8 +5858,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -6165,8 +6165,8 @@
         9
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -6503,8 +6503,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -6808,8 +6808,8 @@
         9
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -7142,8 +7142,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -7447,8 +7447,8 @@
         9
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -7781,8 +7781,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -8097,8 +8097,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -8426,8 +8426,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -8722,8 +8722,8 @@
         11
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -9052,8 +9052,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -9345,8 +9345,8 @@
         7
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -9646,8 +9646,8 @@
         6
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
@@ -9968,8 +9968,8 @@
         11
       ],
       "n_electrodes": 1352,
-      "n_contacts_with_cluster": 1249,
-      "n_samples_with_cluster": 1249,
+      "n_contacts_with_cluster": 1250,
+      "n_samples_with_cluster": 1250,
       "unit": "electrode",
       "n_electrodes_multilabel": 0,
       "n_patients_run": 31,
