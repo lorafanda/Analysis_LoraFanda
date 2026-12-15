@@ -72,7 +72,7 @@
             "dtype": "uint8",
             "pct_vertices_sampled": 62.8,
             "max_patients_at_a_vertex": 23,
-            "max_contacts_at_a_vertex": 78
+            "max_contacts_at_a_vertex": 77
           }
         },
         "10": {
@@ -88,7 +88,7 @@
             "dtype": "uint8",
             "pct_vertices_sampled": 79.5,
             "max_patients_at_a_vertex": 25,
-            "max_contacts_at_a_vertex": 209
+            "max_contacts_at_a_vertex": 207
           }
         },
         "15": {
@@ -102,9 +102,9 @@
           "rh": {
             "file": "coverage_cohort1_n31_r15_rh_u16.bin",
             "dtype": "uint16",
-            "pct_vertices_sampled": 89.8,
+            "pct_vertices_sampled": 89.7,
             "max_patients_at_a_vertex": 25,
-            "max_contacts_at_a_vertex": 377
+            "max_contacts_at_a_vertex": 378
           }
         }
       }
@@ -127,7 +127,7 @@
           "nbr_r6_rh_idx.p00.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 1151423
+        "nnz": 1149379
       }
     },
     "10": {
@@ -147,7 +147,7 @@
           "nbr_r10_rh_idx.p01.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 3483822
+        "nnz": 3485000
       }
     },
     "15": {
@@ -173,7 +173,7 @@
           "nbr_r15_rh_idx.p04.bin"
         ],
         "n_vertices": 163842,
-        "nnz": 9629918
+        "nnz": 9635769
       }
     }
   },
