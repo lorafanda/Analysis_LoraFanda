@@ -95,7 +95,9 @@ FSETS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa",
          "concat_bands15z", "concat_bands15s",          # + the two band-equalised variants, 2026-11-03
          "concat_bands15t", "concat_bands15n", "concat_bands15nu",     # + the scaling grid, 2026-11-20
          "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",
-         "concat_bands15dct", "concat_bands15grad", "concat_bands15mom"]   # the 2D shape sets, 2026-11-23
+         "concat_bands15dct", "concat_bands15grad", "concat_bands15mom",   # the 2D shape sets, 2026-11-23
+         "concat_bands15momw", "concat_bands15mom3", "concat_bands15mom6",  # moments over the whole window / three / six windows, 2026-12-10
+         "concat_bands15thr"]                                               # the clipped map, 2026-12-17
 METHODS = ["cnmf", "kmeans", "hierarchical"]          # archetypal analysis dropped 2026-09-06
 COHORT_FALLBACK = "cohort1_n29"   # only used if a manifest carries several cohorts
 
@@ -567,7 +569,11 @@ const U2_FSETS   = [["concat_bands2", "2 bands"], ["concat_bands5", "5 bands"],
                     ["concat_bands5n", "5 bands noise"], ["concat_bands5nu", "5 bands noise, unit"],
                     ["concat_hfas", "HFA shape"],
                     ["concat_bands15dct", "15 bands DCT"], ["concat_bands15grad", "15 bands gradients"],
-                    ["concat_bands15mom", "15 bands moments"]];
+                    ["concat_bands15mom", "15 bands moments"],
+                    ["concat_bands15momw", "15 bands moments, whole window"],
+                    ["concat_bands15mom3", "15 bands moments, three windows"],
+                    ["concat_bands15mom6", "15 bands moments, six windows"],
+                    ["concat_bands15thr", "15 bands thresholded"]];
 const u2esc = t => String(t == null ? "" : t)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const u2Split = id => { const p = String(id).split("__"); return { method:p[0], fset:p[1] }; };
@@ -1103,16 +1109,19 @@ function u2Reps() {
   if (!box) return;
   if (!CEN || !CEN_INDEX) { box.innerHTML = ""; $("u2cennote").textContent = ""; return; }
   const own = CEN.meta.feature_set;
-  const have = Object.keys(CEN_INDEX.feature_sets).filter(f => f === own || CEN_INDEX.rows_aligned);
+  const have = Object.keys(CEN_INDEX.feature_sets).filter(f => (f === own || CEN_INDEX.rows_aligned)
+                                                         && (!f.startsWith("feat:") || f === "feat:" + own));
   // the listed sets and nothing else. This used to append every set the centroid
   // bundle happened to carry but U2_FSETS did not list, unlabelled, which is how
   // raw "concat_b..." keys ended up as chips next to the named ones.
-  const order = U2_FSETS.map(x => x[0]).filter(f => have.includes(f));
+  const fv = "feat:" + own;
+  const order = (have.includes(fv) ? [fv] : []).concat(U2_FSETS.map(x => x[0]).filter(f => have.includes(f)));
   box.innerHTML = order.map(f => {
-    const short = (U2_FSETS.find(x => x[0] === f) || [f, f])[1];
+    const short = f === fv ? "features" : (U2_FSETS.find(x => x[0] === f) || [f, f])[1];
+    const mine = f === own || f === fv;
     return `<button type="button" class="u2rp${f === CEN_REP ? " on" : ""}`
-         + `${f === own ? " own" : ""}" data-rep="${u2esc(f)}" `
-         + `title="${u2esc(REP_LABEL[f] || f)}${f === own ? " — this run's own features" : ""}">`
+         + `${mine ? " own" : ""}" data-rep="${u2esc(f)}" `
+         + `title="${u2esc(repLabel(f))}${mine ? " — this run's own features" : ""}">`
          + `${u2esc(short)}</button>`;
   }).join("");
   box.querySelectorAll("button[data-rep]").forEach(b => { b.onclick = () => u2SetRep(b.dataset.rep); });
@@ -1126,6 +1135,7 @@ async function u2SetRep(rep) {
   u2Lock(true);
   try {
     CEN_REP = rep;
+    if (CEN && CEN_INDEX.feature_sets["feat:" + CEN.meta.feature_set]) CEN_FEAT = rep.startsWith("feat:");
     const sel = $("cpRep"); if (sel) sel.value = rep;    // the hidden select stays in step
     await cenX(rep);
   } catch (e) {
@@ -1155,6 +1165,7 @@ function u2Preview(cid) {
     const st = renderCentroid(cv.getContext("2d"), cv.width, cv.height, Number(KSEL),
                               Number(cid), CEN_REP, state.minLoad, false, cv.width / 380);
     if (!st) return;
+    cpHover(cv, st, cv.width / 380);
   } catch (e) { return; }
   const pos = u2Defs().findIndex(d => Number(d.cluster) === Number(cid));
   const dm = u2DomOf(Number(cid));
@@ -1234,8 +1245,14 @@ function u2Cens() {
   box.querySelectorAll(".u2cen").forEach((el, i) => {
     const cv = el.querySelector("canvas");
     try {
-      renderCentroid(cv.getContext("2d"), cv.width, cv.height, Number(KSEL),
-                     Number(items[i].d.cluster), CEN_REP, state.minLoad, false, cv.width / 380);
+      const st = renderCentroid(cv.getContext("2d"), cv.width, cv.height, Number(KSEL),
+                                Number(items[i].d.cluster), CEN_REP, state.minLoad, false, cv.width / 380);
+      if (st && st.cfvGeom && window.CFV) cv.addEventListener("mousemove", e => {   // the value under the pointer, as the card's tooltip
+        const r = cv.getBoundingClientRect();
+        const p = window.CFV.probe((e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height,
+                                   cv.width, cv.height, st.mean, st.cfvGeom, { scale: cv.width / 380 });
+        if (p) el.title = p.text;
+      });
     } catch (e) { console.warn("overlay centroid:", e); }
     u2Drag(el, items[i].d);
   });
@@ -3000,6 +3017,7 @@ def build_html(order):
         "  #centroidPanel #cpTitle { font-size:12px; font-weight:600; color:var(--fg); margin:0 0 6px; }\n"
         "  #centroidPanel canvas { display:block; width:380px; height:170px; border-radius:6px; background:#ffffff; }\n"
         "  #centroidPanel #cpNote { color:var(--muted); margin:6px 0 0; }\n"
+        "  #centroidPanel #cpHover { color:var(--fg,#1b232c); font-size:11px; line-height:13px; height:26px; overflow:hidden; margin:4px 0 0; }\n"   # a fixed two-line box: the panel must not grow under the pointer
         "  #centroidPanel label { display:block; color:var(--muted); margin:6px 0 0; cursor:pointer; }\n"
         "  #centroidPanel select { width:auto; display:inline-block; padding:2px 6px; font-size:11px; margin:0 4px; }\n"
         "  #centroidPanel .hint { color:var(--muted); opacity:.8; }",
@@ -3049,10 +3067,19 @@ const REP_LABEL = { concat_bands2: "2 bands (30-50, 70-150 Hz)",
                     concat_hfas: "HFA only, shape within each electrode",
                     concat_bands15dct: "15 bands, 2D DCT low block of the noise-normalised image (6 x 10 per condition)",
                     concat_bands15grad: "15 bands, smoothed noise-normalised image + d/dt + d/df",
-                    concat_bands15mom: "15 bands, moments of the activity per phase and sign (mass, centre, spread, tilt)" };
+                    concat_bands15mom: "15 bands, moments of the activity per phase and sign (mass, centre, spread, tilt)",
+                    concat_bands15momw: "15 bands, moments of the activity per sign over the whole window, no stimulus / response split",
+                    concat_bands15mom3: "15 bands, moments of the activity per sign in three time windows (bins 1-10 / 11-20 / 21-30)",
+                    concat_bands15mom6: "15 bands, moments of the activity per sign in six windows of 5 bins",
+                    concat_bands15thr: "15 bands, the smoothed noise-normalised map clipped to its excess over 1 noise sd, signed" };
 let CEN = null;                 // {meta, W: Uint16Array|null} for RUN0
 let CEN_INDEX = null;           // index.json: geometry per feature set, the alignment proof
 let CEN_REP = null;             // the feature set the centroid is drawn ON
+let CEN_FEAT = true;            // a run with a feature view opens on it; clicking another representation turns this off
+function repLabel(f) {
+  if (String(f).startsWith("feat:")) return "features: " + (REP_LABEL[f.slice(5)] || f.slice(5));
+  return REP_LABEL[f] || f;
+}
 const _cenX = new Map();        // feature set -> Int16Array, shared by every run
 const _cenLim = new Map();      // FIG 1's colour limits per run, representation and K
 async function cenIndex() {
@@ -3071,7 +3098,7 @@ async function cenX(fset) {
     // forget. make_centroid_bundle.py publishes that sha for exactly this.
     const m = CEN_INDEX && CEN_INDEX.feature_sets && CEN_INDEX.feature_sets[fset];
     const v = m && m.sha ? "?v=" + encodeURIComponent(m.sha) : "";
-    X = new Int16Array(await (await fetch(CENTROIDS + "x_" + fset + ".bin" + v)).arrayBuffer());
+    X = new Int16Array(await (await fetch(CENTROIDS + (m && m.file ? m.file : "x_" + fset + ".bin") + v)).arrayBuffer());
     _cenX.set(fset, X);
   }
   return X;
@@ -3091,13 +3118,18 @@ async function loadCentroids(runId) {
                        cenX: (...a) => cenX(...a), reps: KROW_REPS };
     // "shown on": the run's own representation, plus every other one the bundle proved
     // row-aligned with it. The choice is kept across runs.
-    const own = meta.feature_set;
-    const fsets = Object.keys(idx.feature_sets).filter(f => f === own || idx.rows_aligned);
+    const own = meta.feature_set, fv = "feat:" + own;
+    // the feature views of OTHER sets are not offered: they are another run's features, not a representation
+    const fsets = Object.keys(idx.feature_sets).filter(f => (f === own || idx.rows_aligned) && (!f.startsWith("feat:") || f === fv));
     const sel = $("cpRep");
-    sel.innerHTML = fsets.map(f => `<option value="${f}">${REP_LABEL[f] || f}</option>`).join("");
+    sel.innerHTML = fsets.map(f => `<option value="${f}">${repLabel(f)}</option>`).join("");
     // a run whose own set has no matrix in the bundle (grad, mom) is drawn on the first available
     // representation instead of hiding the panel (2026-11-23)
-    if (!fsets.includes(CEN_REP)) CEN_REP = fsets.includes(own) ? own : (fsets[0] || own);
+    // 2026-12-14: a set with a feature view (moments, gradient, DCT) opens on it - the centroid in the
+    // features the run was fitted to - unless "features" was switched off for the session (CEN_FEAT)
+    if (fsets.includes(fv) && CEN_FEAT) CEN_REP = fv;
+    else if (!fsets.includes(CEN_REP) || String(CEN_REP).startsWith("feat:"))
+      CEN_REP = fsets.includes(own) ? own : (fsets.find(f => !f.startsWith("feat:")) || own);
     sel.value = CEN_REP;
     $("cpRepRow").style.display = fsets.length > 1 ? "" : "none";
     await cenX(CEN_REP);
@@ -3114,14 +3146,14 @@ async function loadCentroids(runId) {
 // missing from every exported report.
 const KROW_REPS = ["concat_bands2", "concat_bands5", "concat_bands15", "concat_hfa", "concat_bands15z", "concat_bands15s",
                    "concat_bands15t", "concat_bands15n", "concat_bands15nu", "concat_bands5s", "concat_bands5n", "concat_bands5nu", "concat_hfas",
-                   "concat_bands15dct"];
+                   "concat_bands15dct", "concat_bands15thr"];
 function cenGeom(rep) {
   const r = rep || CEN_REP, g = CEN_INDEX.feature_sets[r];
   if (!g) return null;
   return { rep: r, n: g.n, nc: g.conds.length, nb: g.bands.length, nt: g.nt, conds: g.conds,
            bands: g.bands,
            F: g.conds.length * g.bands.length * g.nt,
-           unit: g.unit || "dB", unitLong: g.unit_long || "" };
+           unit: g.unit || "dB", unitLong: g.unit_long || "", view: g.view || null };
 }
 // weights per electrode for cluster j at K: the loading (graded) or membership (hard).
 // `min` is the minimum loading applied - the slider's, or the copy a report froze.
@@ -3205,6 +3237,14 @@ function renderCentroid(ctx, Wd, Hd, k, j, rep, min, paper, scale, stIn) {
   const unit = g.unit;
   ctx.font = font(9); ctx.fillStyle = T.muted;
   if (st.empty) { ctx.font = font(11); ctx.textAlign = "left"; ctx.fillText("no electrode passes the minimum", padL + 8 * S, Hd / 2); return st; }
+  // the run's own features (moments / gradient / DCT, 2026-12-14): cluster_featview.js draws them
+  if (g.view && window.CFV) { window.CFV.draw(ctx, Wd, Hd, st.mean, g, { scale: S }); st.cfvGeom = g; return st; }
+  // the plain band x time map through the same drawer: every band and the time in % of the trial on the
+  // axes, the colour bar, and the value under the pointer (Lora, 2026-12-21: "I want to see the values")
+  if (!line && window.CFV) {
+    const gm = { conds: g.conds, unit: g.unit, bands: g.bands, view: { kind: "map", nb_img: nb, nt_img: nt, band_labels: g.bands, vlim: lim.vlim } };
+    if (window.CFV.draw(ctx, Wd, Hd, st.mean, gm, { scale: S })) { st.cfvGeom = gm; return st; }
+  }
   if (!line) {
     const img = ctx.createImageData(ncol, nb);
     for (let b = 0; b < nb; b++) for (let c = 0; c < nc; c++) for (let t = 0; t < nt; t++) {
@@ -3298,6 +3338,27 @@ function centroidCells(three, fallback) {
     return three.map((im, q) => cellImg(im, REP_LABEL[KROW_REPS[q]] || KROW_REPS[q])).join("");
   return cellImg(fallback, "centroid") + "<div></div>".repeat(KROW_REPS.length - 1);
 }
+// the value under the pointer on the centroid panel's canvas, written under the canvas (2026-12-21)
+let CP_HOVER = null;
+function cpHover(cv, st, scale) {
+  CP_HOVER = st && st.cfvGeom ? { mean: st.mean, g: st.cfvGeom, scale } : null;
+  let out = $("cpHover");
+  if (!out) {
+    out = document.createElement("div"); out.id = "cpHover";
+    const n = $("cpNote"); if (n && n.parentNode) n.parentNode.insertBefore(out, n.nextSibling); else cv.parentNode.appendChild(out);
+  }
+  const idle = () => CP_HOVER ? "hover the centroid: the value of the cell under the pointer" : "";
+  out.textContent = idle();
+  if (cv.dataset.hover) return;
+  cv.dataset.hover = "1";
+  cv.addEventListener("mousemove", e => {
+    if (!CP_HOVER || !window.CFV) return;
+    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height;
+    const p = window.CFV.probe(x, y, cv.width, cv.height, CP_HOVER.mean, CP_HOVER.g, { scale: CP_HOVER.scale });
+    out.textContent = p ? p.text : idle();
+  });
+  cv.addEventListener("mouseleave", () => { out.textContent = idle(); });
+}
 function drawCentroid() {
   const P = $("centroidPanel"); if (!P) return;
   const d = curDef();
@@ -3309,13 +3370,15 @@ function drawCentroid() {
   const st = renderCentroid(cv.getContext("2d"), cv.width, cv.height, k, j, CEN_REP,
                             state.minLoad, paper, cv.width / 380);
   if (!st) { P.classList.add("hidden"); return; }
+  cpHover(cv, st, cv.width / 380);
   P.classList.remove("hidden");
   const g = st.g, own = m.feature_set, cross = CEN_REP !== own;
   const pos = (RUN && RUN.clusters) ? RUN.clusters.map(Number).indexOf(j) + 1 : 0;
   $("cpTitle").textContent = `#${pos || "?"} · Cluster ${j} · ` + (st.weighted
     ? `${st.nPass} contacts at loading ≥ ${state.minLoad.toFixed(2)} · ${st.nMembers} argmax members`
-    : `n = ${st.nMembers} members`) + (cross ? ` · on ${REP_LABEL[CEN_REP]}` : "");
-  const sdTxt = g.nb <= 2 ? " · band = ±1 SD" + (paper ? "" : " (weighted)") : "";
+    : `n = ${st.nMembers} members`) + (cross && !g.view ? ` · on ${REP_LABEL[CEN_REP]}` : "");
+  const sdTxt = (g.view && window.CFV) ? " · " + window.CFV.describe(g)
+              : g.nb <= 2 ? " · band = ±1 SD" + (paper ? "" : " (weighted)") : "";
   $("cpNote").textContent = (paper
     ? "paper definition: mean over argmax members, unweighted — FIG 1's centroid"
     : CEN.W ? "loading-weighted mean over every electrode with loading ≥ the minimum"
@@ -3596,6 +3659,7 @@ function figureOrder(runId, k, ids) {""", "centroid panel js")
         "  console.error(e);\n});",
         "compare UI: boot failure")
     sub("<script type=\"module\">",
+        "<script src=\"cluster_featview.js\"></script>\n"   # the centroid in the run's own features (2026-12-14)
         "<script type=\"module\" onerror=\"document.getElementById('statusText').textContent="
         "'The viewer library did not load (unpkg.com unreachable?) \u2014 reload, or check the network'\">",
         "compare UI: module load failure")
@@ -3930,7 +3994,7 @@ function figureOrder(runId, k, ids) {""", "centroid panel js")
 # three-view page"). The blocks below go into every visualizer page (the cohort pages are this page with another
 # bundle, patched the same way); add_roi_blocks() places them. Data: outputs/250_recon/fsaverage/activity_viz/
 # rois.json + roi_fill_{lh,rh}_u8.bin + roi_layer_{lh,rh}_u8.bin, written by make_roi_fill.py from
-# functions/lf_anatomy.ROI_LABELS (her 14 ROIs, the grouping of the Desikan-Killiany labels).
+# functions/lf_anatomy.ROI_LABELS (her 13 ROIs, the grouping of the Desikan-Killiany labels).
 ROI_CSS = r"""  /* the ROI balloons' chips (2026-12-08) */
   #ui2 .roichips { display:grid; grid-template-columns:repeat(2, 1fr); gap:3px; margin-top:4px; }
   #ui2 .roichips button { display:flex; align-items:center; gap:6px; padding:3px 6px; font:inherit; font-size:11px;
@@ -3939,13 +4003,13 @@ ROI_CSS = r"""  /* the ROI balloons' chips (2026-12-08) */
   #ui2 .roichips button.off { opacity:.38; }
 """
 ROI_HTML = r"""    <div class="u2g" id="u2roiwrap"><div class="u2t">ROI balloons <span class="u2sub">key b</span></div>
-      <div class="segs"><button type="button" id="u2roiBtn" title="the 14 ROIs as translucent patches lifted off the cortex, strongest at each ROI's centre (key b)">ROIs</button></div>
+      <div class="segs"><button type="button" id="u2roiBtn" title="the 13 ROIs as translucent patches lifted off the cortex, strongest at each ROI's centre (key b)">ROIs</button></div>
       <div class="roichips" id="u2roichips"></div>
-      <div class="cohort" id="u2roinote">off; the 14 ROIs of the region figure, lifted off the cortex (key b)</div>
+      <div class="cohort" id="u2roinote">off; the 13 ROIs of the region figure, lifted off the cortex (key b)</div>
     </div>
 """
 ROI_JS = r"""// ── ROI BALLOONS (2026-12-08, Lora: "shapes that hover in the air like balloons but have higher transparency
-// as you go away from the center"; the shape = the ROI's own surface patch). Her 14 ROIs - the grouping of the
+// as you go away from the center"; the shape = the ROI's own surface patch). Her 13 ROIs - the grouping of the
 // Desikan-Killiany labels in functions/lf_anatomy.ROI_LABELS, written per fsaverage vertex by make_roi_fill.py -
 // as translucent patches lifted ROI_LIFT mm off the cortex. The fade: each vertex carries its ring (0 inner, 1
 // middle, 2 outer, by Mahalanobis distance from its ROI's centre) and the three rings are three meshes per
@@ -4029,7 +4093,7 @@ function roiChips() {
   });
   if (note) note.textContent = ROI.on
     ? `${ROI.data.rois.length - ROI.off.size} of ${ROI.data.rois.length} ROIs drawn: three rings per ROI, strongest at its centre; the lateral views show their own side`
-    : "off; the 14 ROIs of the region figure, lifted off the cortex (key b)";
+    : "off; the 13 ROIs of the region figure, lifted off the cortex (key b)";
 }
 async function roiToggle() {
   if (!ROI.on && !(await roiLoad())) return;
